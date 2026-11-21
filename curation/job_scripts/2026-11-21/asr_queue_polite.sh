@@ -12,14 +12,11 @@ SYNC="python3 agent_sync.py"
 PY=.venv-batchasr/bin/python
 export HF_HUB_OFFLINE=1 PYTHONPATH=.
 # dir | model | revision | language
+# Mac podcast/archive sets and Bikol DZGB are being transcribed by Antigravity (lang:bik/ceb/ilo claims, 2026-11-21)
+# and are deliberately not in this queue. Each item below is also guarded by its own data:<dir> claim.
 QUEUE="
 remote-ceb-asr-v5-v1|sapinsapin/whisper-large-v3-pld-ceb-norm|109c7f42e40bfa071d53270115734dc2d88fb521|ceb
 remote-ilo-asr-v5-v1|sapinsapin/whisper-large-v3-pld-ilo-norm|00f3c4812849d7abfc0bb3519741b466457368ab|ilo
-remote-ceb-asr-mac-podcasts-v1|sapinsapin/whisper-large-v3-pld-ceb-norm|109c7f42e40bfa071d53270115734dc2d88fb521|ceb
-remote-ceb-asr-mac-archive-v1|sapinsapin/whisper-large-v3-pld-ceb-norm|109c7f42e40bfa071d53270115734dc2d88fb521|ceb
-remote-ilo-asr-mac-podcasts-v1|sapinsapin/whisper-large-v3-pld-ilo-norm|00f3c4812849d7abfc0bb3519741b466457368ab|ilo
-remote-ilo-asr-mac-archive-v1|sapinsapin/whisper-large-v3-pld-ilo-norm|00f3c4812849d7abfc0bb3519741b466457368ab|ilo
-remote-bik-asr-dzgb-v1|sapinsapin/whisper-large-v3-pld-bcl-norm|a35847d1db75e5c72409be4cc7f8b03775b45fb7|bik
 "
 gpu_free() {
   local mine foreign mem
