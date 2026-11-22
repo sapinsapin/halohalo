@@ -11,7 +11,8 @@ ssh dwnd 'cd ~/chika-curation && python3 agent_sync.py status'          # who ho
 ssh dwnd 'cd ~/chika-curation && python3 agent_sync.py log -n 30'        # what happened recently
 ```
 
-Then claim what you will use. `claim` fails (exit 1) if someone else holds it — pick other work or wait; never
+Read the log as well as the claims: notes carry decisions (for example, Tim reserved the dwnd-01 GB10 for TTS/MOSS on
+2026-11-21; Whisper batch ASR runs on the reth5et WSL RTX 3070). Then claim what you will use. `claim` fails (exit 1) if someone else holds it — pick other work or wait; never
 work around a claim.
 
 ```sh

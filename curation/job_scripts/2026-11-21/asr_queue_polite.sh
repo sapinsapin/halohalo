@@ -6,6 +6,10 @@
 #
 # Usage (dwnd-01): nohup curation/job_scripts/2026-11-21/asr_queue_polite.sh > curation/outputs/asr_queue_polite.log 2>&1 &
 set -u
+# 2026-11-21: Tim reserved the dwnd-01 GB10 for TTS/MOSS work; Whisper batch ASR goes to the reth5et WSL RTX 3070.
+if [ "$(hostname)" = "dwnd-01" ] && [ "${ALLOW_GB10_ASR:-0}" != "1" ]; then
+  echo "GB10 is reserved for TTS/MOSS; run Whisper ASR on reth5et (or set ALLOW_GB10_ASR=1 with Tim's OK)"; exit 1
+fi
 cd /home/iotim/chika-curation
 O=curation/outputs
 SYNC="python3 agent_sync.py"
