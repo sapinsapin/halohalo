@@ -1,0 +1,1129 @@
+{
+ "checked_at": "2026-11-28",
+ "window_utc": "11:26-11:50 (19:26-19:50 PHT, Saturday evening)",
+ "method": "three 30 s snippets per 600 s test capture (radio_snippets.py), one Gemini request per station (radio_lid.py); gemini-3.5-flash (served as gemini-3.6-flash) for the first 6, gemini-3.5-flash-lite after the flash free-tier limit (20 requests/day) was hit",
+ "caveat": "One evening slot per station; daytime programming may differ. probe = keep sampling (radio_loop.py probe captures), not captured in radio-ilo-v1.",
+ "stations": {
+  "aksyon-radyo-la-union": {
+   "decision": "probe",
+   "reason": "2/3 music, 1/3 Tagalog ads in the evening; recheck daytime",
+   "capture_stamp": "20261128T112612.043693Z",
+   "model": "gemini-3.6-flash",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "5a439f9d28a8ef34646fdc4d5099be75ca3b8df9d694450144395f4596beb90b"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "b5b66564b7608100386f9c05ad6562f3319c0f537797b0575a5df1842cb0f0a1"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "40a25260d7aebe465e60bea7d30ca2b3daf6e02b0ba435d8487cfc4fabe66c66"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "eng",
+     "languages_spoken": [
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "eng",
+     "languages_spoken": [
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 40,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 60,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "aksyon-radyo-laoag": {
+   "decision": "accepted",
+   "reason": "2/3 Ilocano talk, 1/3 Tagalog ads",
+   "capture_stamp": "20261128T112612.062592Z",
+   "model": "gemini-3.6-flash",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "5c5f4693a7e961fbb8f4249ab506ac175c06147662daefc8e552012f85af084a"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "4e0c1e2faa504572ca50668078e326f2ccd02b8242e9a420f83aefa2dd24092a"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "a9014c3f32d82d8237d27290325e8106ff5fc65ad127258a1f203a85eb9f4105"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 20,
+     "music_or_singing_pct": 40,
+     "ads_or_jingles_pct": 80,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "amianan-laoag": {
+   "decision": "rejected",
+   "reason": "2/3 music, 1/3 Tagalog talk",
+   "capture_stamp": "20261128T112612.054129Z",
+   "model": "gemini-3.6-flash",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "93366f8db80531c1a8c010d2a7ca76da00fb141b1269bec840ab42324dd185e3"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "d492971bc11f11ed49bc025dd885e2de296e20e1066685c7c747fd05748d8703"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "303e669c0d640c1b0d00e43b1776d957bec0b413dd7a896d7f78f47a53f7b79c"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "eng",
+     "languages_spoken": [
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 80,
+     "music_or_singing_pct": 20,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "bombo-vigan": {
+   "decision": "accepted",
+   "reason": "3/3 snippets Ilocano news/talk (one with ads)",
+   "capture_stamp": "20261128T112612.015677Z",
+   "model": "gemini-3.6-flash",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "5e8256db457c6c9394de757568ec2dba1366510c5e24a6a831fa85b1c8eb6b65"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "771a2aa4a2dcfadace801cdbcbc01f84ddc4e53343b8ae26187a2b61f56bf9fa"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "8df091e706189f0948a3101617804af112fadbcfe9911771f353a45751bd5c61"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo",
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 45,
+     "speech_pct": 95,
+     "music_or_singing_pct": 20,
+     "ads_or_jingles_pct": 55,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 95,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "news",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 95,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "news",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "brigada-cauayan": {
+   "decision": "rejected",
+   "reason": "3/3 music; feed noted as Filipino mix",
+   "capture_stamp": "20261128T112612.045530Z",
+   "model": "gemini-3.6-flash",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "b353f5bc9e10cb570b87e68a2664f9d14a6ccd5386a5f69242d91a5214757b97"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "c878105f65452adc1bb1354006fdc1dade3000e701bd6ce55688c1e6d53f1cc7"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "f747005601df664926d309bbe5c6736dbec3d5937469dfa9d617acf765f05c13"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "rpn-dzbs-baguio": {
+   "decision": "probe",
+   "reason": "1/3 Ilocano (religious), 1/3 music, 1/3 Tagalog ads; recheck daytime",
+   "capture_stamp": "20261128T112612.043686Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "fb4335b8f3dceb5888d9485e0a7a4f27657f11ff89ff5e36caf140a50714fdd4"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "a6ef9543372df78a738391e9582333076dec209f3acbe6c526206960771b9225"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "44cf1091a69f7eea942d01225f882a4969e2d3ed0683b5dc9f271f214a5fdec1"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "other",
+     "languages_spoken": [
+      "other"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 75,
+     "music_or_singing_pct": 10,
+     "ads_or_jingles_pct": 15,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "religious",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "bombo-baguio": {
+   "decision": "probe",
+   "reason": "1/3 Ilocano news, 2/3 Tagalog ads/network relay; recheck daytime",
+   "capture_stamp": "20261128T113956.516326Z",
+   "model": "gemini-3.6-flash",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "df9ae48a9b556fdc98f497af03a2b159f71b1eccca7bd91b8cadf70c02db4ebd"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "bafd2cd4634db830d03d2e6d5efeece7602d4a507e761e018b5c4510a8000e57"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "760c462d376fad1da4cb5103680c6baf323107f974d1dcd296ce0e0af72e577c"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 85,
+     "music_or_singing_pct": 15,
+     "ads_or_jingles_pct": 90,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 90,
+     "music_or_singing_pct": 10,
+     "ads_or_jingles_pct": 90,
+     "content": "ads",
+     "national_network_relay": true,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo",
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 90,
+     "speech_pct": 85,
+     "music_or_singing_pct": 15,
+     "ads_or_jingles_pct": 10,
+     "content": "news",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "bombo-cauayan": {
+   "decision": "probe",
+   "reason": "3/3 Tagalog talk/ads on Saturday evening; recheck daytime",
+   "capture_stamp": "20261128T113956.514504Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "15949e5ee54b37dc490278ce4b0535c70f4375e2b8d9900d3b56ad83cb7b50e0"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "4a26be3cda25229a8272ebf33de352af5579e5fd77323af8ba015e593f85ecb8"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "6511e3f0ff6a8864f636eb72344edaee999479dee15b7235b91aaa7cef4fe1aa"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 30,
+     "music_or_singing_pct": 70,
+     "ads_or_jingles_pct": 0,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "bombo-dagupan": {
+   "decision": "rejected",
+   "reason": "3/3 Tagalog talk (Dagupan is Pangasinan/Tagalog market)",
+   "capture_stamp": "20261128T113956.497451Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "760e5df0c4420017b1a2eeffd9f4c51d7637c5cc4c8a8de7a2bdea5cdeb883d8"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "fc5ad3f6a0fbd39a694118f52737c4313596487a99cb448fd7e861da1c19de33"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "d88da56544b492ecc6ce5b5aa290b2b7a59866111bd485c3eee65a6f4e5ddb2f"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 98,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 98,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 95,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "bombo-la-union": {
+   "decision": "probe",
+   "reason": "3/3 Tagalog talk on Saturday evening; recheck daytime",
+   "capture_stamp": "20261128T113956.497451Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "74c98c1d05d09365c89c574924a7a3d54ef2a1a4d6d9cdfc733554197f5b70f3"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "6d1527c72fef6bcc8f54d9d87c2b995b4552ddc2f2304d8f4ee1fa51f8b89886"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "500f31c83a695f2eef9e793bb86b1c2e4720730aca50454593b2a03cd5dba54f"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 95,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 95,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 95,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "bombo-laoag": {
+   "decision": "accepted",
+   "reason": "3/3 Ilocano talk",
+   "capture_stamp": "20261128T113956.498097Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "afbcce8a9f7f6b77b53074355e60976ae38893bcc7e40b2da006f418905629ad"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "a4a41b4525139128d31cf929726d85ed057b9a35106d2189feb7929c04fee39d"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "ee2f112bae461d4b1bde0b47325e8cb0b47b28b3060eda15d976e911d92fab5d"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 100,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "talk_or_commentary",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "dwiz-dagupan": {
+   "decision": "rejected",
+   "reason": "music/ads, DZRH network relay (Tagalog/English)",
+   "capture_stamp": "20261128T113956.512638Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "77a040b744a3e236e6f8c5cc0c17a7d7dd1b7cc1974dd38f0ecb3e3e526f43e4"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "10d53cb7dfff4d830a3e49d430dc1877a8870d71b5b448b720e1581bdbaca186"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "8af2bc8c7ea0cc66cdf9924a778d6d7da2fc203b5fe71ccc4a87f82bd9f804ff"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "eng",
+     "languages_spoken": [
+      "eng",
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 30,
+     "music_or_singing_pct": 60,
+     "ads_or_jingles_pct": 10,
+     "content": "ads",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 20,
+     "music_or_singing_pct": 80,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "eng",
+     "languages_spoken": [
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 30,
+     "music_or_singing_pct": 70,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "radyo-natin-bangued": {
+   "decision": "rejected",
+   "reason": "3/3 music",
+   "capture_stamp": "20261128T113956.514902Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "c069105004f0f62a1d1b19a2153e6683f5ef619f27ed4d06524287817822d51c"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "bdc81a945c7586791ff2566b1d8d0bf32811fa98d651b271d9542bebd01131fa"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "517c7ff28cac41f86e7f8bb51599e172699fccf7ea71104964f14771c0d35832"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "other",
+     "languages_spoken": [
+      "other"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "other",
+     "languages_spoken": [
+      "other"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "other",
+     "languages_spoken": [
+      "other"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "radyo-natin-bayombong": {
+   "decision": "rejected",
+   "reason": "music and Tagalog ads, network relay",
+   "capture_stamp": "20261128T113956.513470Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "c62430ca0120317f0902c0a69800ed2134893a03895bcf8d2d35684e4db34eb2"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "46cf4ec1c0c66ff3f0d239fb52d29185c96ac4d0a8866c014133594b87a5de4d"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "bfb490563759acdc2bb425100868909df6b8f9086b8a357c2fcca05c5bc42f4c"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil",
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 50,
+     "music_or_singing_pct": 40,
+     "ads_or_jingles_pct": 10,
+     "content": "ads",
+     "national_network_relay": true,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "fil",
+     "languages_spoken": [
+      "fil"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "radyo-natin-candon": {
+   "decision": "rejected",
+   "reason": "silence and English music",
+   "capture_stamp": "20261128T113956.513842Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "d4455e9be54bfd30367aa20223f11f054fa90077f8051c6a9c450449f0c028fc"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "cc697b123097b4dea2a32deab048c2f26dcfdcc99c8e4618d95bbc65259be75d"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "b3ed950f3ea29b60084392ba96f53996adb28c8b2a9bcaf115ea69e1e20a704f"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "none",
+     "languages_spoken": [
+      "none"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "silence_or_noise",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "none",
+     "languages_spoken": [
+      "none"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 0,
+     "ads_or_jingles_pct": 0,
+     "content": "silence_or_noise",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "eng",
+     "languages_spoken": [
+      "eng"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "radyo-natin-tabuk": {
+   "decision": "rejected",
+   "reason": "3/3 music (Ilocano songs, no speech)",
+   "capture_stamp": "20261128T113956.497847Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 60.0,
+     "seconds": 30,
+     "sha256": "bb8b51c22cb99ccf485e6980505768d4b207bdb66e6dc2aba8cece19a558889a"
+    },
+    {
+     "start_s": 270.0,
+     "seconds": 30,
+     "sha256": "a2c929e253c4d69c2f91db7fb5173790660aeb65d7d984ccccef9782170c0a01"
+    },
+    {
+     "start_s": 480.0,
+     "seconds": 30,
+     "sha256": "530f2e41de5942a991843ec8a8d5ffd2fd5e9ce53522d627157776ffac93b9e0"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 1,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    },
+    {
+     "snippet": 2,
+     "primary_language": "ilo",
+     "languages_spoken": [
+      "ilo"
+     ],
+     "ilocano_share_of_speech_pct": 100,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  },
+  "rpn-dzrl-batac": {
+   "decision": "rejected",
+   "reason": "stream dropped after 32 s (connection timed out); 32 s was music",
+   "capture_stamp": "20261128T113956.513030Z",
+   "model": "gemini-3.5-flash-lite",
+   "snippets": [
+    {
+     "start_s": 0.0,
+     "seconds": 30,
+     "sha256": "92afc1f6d0356a3676c4c7d9aab3cae217f0362b96b5d254bff91f08cfd9e400"
+    }
+   ],
+   "results": [
+    {
+     "snippet": 0,
+     "primary_language": "none",
+     "languages_spoken": [
+      "none"
+     ],
+     "ilocano_share_of_speech_pct": 0,
+     "speech_pct": 0,
+     "music_or_singing_pct": 100,
+     "ads_or_jingles_pct": 0,
+     "content": "music",
+     "national_network_relay": false,
+     "confidence": "high"
+    }
+   ]
+  }
+ }
+}
