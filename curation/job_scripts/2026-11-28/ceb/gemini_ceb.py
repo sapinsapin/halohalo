@@ -114,8 +114,8 @@ class QuotaError(RuntimeError):
 class Client:
     """At most `concurrency` requests in flight and at least `min_interval` seconds between request starts."""
 
-    def __init__(self, key, model, concurrency=2, min_interval=4.0):
-        self.key, self.model = key, model
+    def __init__(self, key, model, concurrency=2, min_interval=4.0, thinking='minimal'):
+        self.key, self.model, self.thinking = key, model, thinking
         self.sem = threading.Semaphore(concurrency)
         self.min_interval = min_interval
         self.lock = threading.Lock()
@@ -124,6 +124,8 @@ class Client:
     def generate(self, parts, schema, timeout=300):
         body = {'contents': [{'parts': parts}],
                 'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': schema}}
+        if self.thinking != 'default':
+            body['generationConfig']['thinkingConfig'] = {'thinkingLevel': self.thinking}
         url = f'https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent'
         data = json.dumps(body).encode()
         with self.sem:
@@ -141,9 +143,12 @@ class Client:
             except urllib.error.HTTPError as exc:
                 text = exc.read().decode(errors='replace')
                 if exc.code == 429:
-                    retry = re.search(r'"retryDelay":\s*"(\d+)s"', text)
-                    ids = re.findall(r'"quotaId":\s*"([^"]+)"', text)
-                    raise QuotaError(f'HTTP 429 {ids}', int(retry.group(1)) if retry else 60, ids) from None
+                    retry = re.search(r'"retryDelay":\s*"(\d+)(?:\.\d+)?s"', text)
+                    ids = re.findall(r'"quotaId":\s*"([^"]+)"', text) or [text[:200]]
+                    vals = re.findall(r'"quotaValue":\s*"(\d+)"', text)
+                    err = QuotaError(f'HTTP 429 {ids} {vals}', int(retry.group(1)) if retry else 60, ids)
+                    err.quota_values = vals
+                    raise err from None
                 raise RuntimeError(f'HTTP {exc.code}: {text[:400]}') from None
             resp['_elapsed_s'] = round(time.monotonic() - began, 2)
             resp['_request_bytes'] = len(data)
@@ -232,7 +237,7 @@ def transcribe_batch(client, clips):
 # ---------------------------------------------------------------- snippets (station / feed language checks)
 
 def cmd_snippets(a):
-    client = Client(read_key(), a.model, concurrency=1, min_interval=a.min_interval)
+    client = Client(read_key(), a.model, concurrency=1, min_interval=a.min_interval, thinking=a.thinking)
     done = set()
     if a.out.exists():
         done = {json.loads(l)['snippet'] for l in a.out.read_text().splitlines() if l.strip()}
@@ -248,6 +253,7 @@ def cmd_snippets(a):
                     row = dict(snippet=path.name, model=resp.get('modelVersion', a.model), **json.loads(response_text(resp)[0]))
                     break
                 except QuotaError as e:
+                    print(f'429 {e.quota_ids} retry {e.retry_s}s', flush=True)
                     time.sleep(min(600, e.retry_s + 5))
                 except Exception as e:
                     row = dict(snippet=path.name, error=str(e)[:300])
@@ -258,17 +264,54 @@ def cmd_snippets(a):
                   (row.get('transcript') or row.get('error') or '')[:160], flush=True)
 
 
+def cmd_groups(a):
+    """One batch request per <group>__<k>.(opus|mp3) prefix: transcript + LID of each clip, for station/feed checks."""
+    client = Client(read_key(), a.model, concurrency=1, min_interval=a.min_interval, thinking=a.thinking)
+    done = set()
+    if a.out.exists():
+        done = {json.loads(l)['group'] for l in a.out.read_text().splitlines() if l.strip()}
+    groups = {}
+    for path in sorted(a.dir.iterdir()):
+        if path.suffix in ('.opus', '.mp3') and '__' in path.stem:
+            groups.setdefault(path.stem.rsplit('__', 1)[0], []).append(path)
+    with a.out.open('a') as out:
+        for g, paths in sorted(groups.items()):
+            if g in done:
+                continue
+            clips = [(p.stem, p) for p in paths]
+            for attempt in range(4):
+                try:
+                    records, resp = transcribe_batch(client, clips)
+                    row = dict(group=g, model=resp.get('modelVersion', a.model), clips=records)
+                    break
+                except QuotaError as e:
+                    print(f'429 {e.quota_ids} retry {e.retry_s}s', flush=True)
+                    if any('PerDay' in q for q in e.quota_ids):
+                        raise SystemExit('daily quota exhausted for ' + a.model)
+                    time.sleep(min(600, e.retry_s + 5))
+                except Exception as e:
+                    row = dict(group=g, error=str(e)[:300])
+                    time.sleep(10)
+            out.write(json.dumps(row, ensure_ascii=False) + '\n')
+            out.flush()
+            for r in row.get('clips', []):
+                print(r['id'], r['lid']['primary_language'], r['lid']['audio_type'], r['hypothesis'][:150], flush=True)
+            if 'error' in row:
+                print(g, row['error'], flush=True)
+
+
 # ---------------------------------------------------------------- batch worker
 
 class Worker:
     def __init__(self, a):
         self.a, self.work = a, a.work
         self.plan = json.loads((a.work / 'plan.json').read_text())
-        self.client = Client(read_key(), a.model, concurrency=a.concurrency, min_interval=a.min_interval)
+        self.client = Client(read_key(), a.model, concurrency=a.concurrency, min_interval=a.min_interval, thinking=a.thinking)
         self.lock = threading.Lock()
+        self.fetching = {}
         self.status_path = a.work / 'status.json'
         self.status = json.loads(self.status_path.read_text()) if self.status_path.exists() else {}
-        self.status.update(model=a.model, batch_size=a.batch_size, concurrency=a.concurrency, min_interval=a.min_interval,
+        self.status.update(model=a.model, thinking=a.thinking, batch_size=a.batch_size, concurrency=a.concurrency, min_interval=a.min_interval,
                            pid=os.getpid(), state='running', started_at=utcnow(), prompt_version=PROMPT_VERSION)
         self.status.setdefault('requests', 0)
         self.status.setdefault('quota_429', 0)
@@ -288,14 +331,35 @@ class Worker:
             f.write(json.dumps(dict(at=utcnow(), **kw)) + '\n')
             self.status['errors'] += 1
 
+    def wait_daily_budget(self):
+        """Self-imposed requests/day cap so the shared free-tier key keeps room for the other agents."""
+        if not self.a.daily_requests:
+            return
+        while not self.stop_requested():
+            day = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).strftime('%Y-%m-%d')
+            with self.lock:
+                used = self.status.setdefault('requests_by_pt_day', {}).get(day, 0)
+                if used < self.a.daily_requests:
+                    self.status['requests_by_pt_day'][day] = used + 1
+                    return
+                self.status['state'] = f'daily cap {self.a.daily_requests} reached for {day} (PT)'
+            self.save()
+            time.sleep(900)
+
     def stop_requested(self):
         return (self.work / 'STOP').exists()
 
     def fetch_chunk(self, n):
         """Ask dwnd to pack chunk n (idempotent there) and copy the tar here."""
         tar = self.work / 'chunks' / f'{n:05d}.tar'
-        if tar.exists():
-            return tar
+        with self.lock:
+            ev = self.fetching.setdefault(n, threading.Lock())
+        with ev:
+            if tar.exists():
+                return tar
+            return self._fetch(n, tar)
+
+    def _fetch(self, n, tar):
         tar.parent.mkdir(exist_ok=True)
         remote = self.plan['remote_work']
         subprocess.run(['ssh', self.plan['remote_host'], f'cd ~/chika-curation/repo && nice -n 15 python3 '
@@ -306,6 +370,12 @@ class Worker:
         part.replace(tar)
         return tar
 
+    def prefetch(self, n):
+        try:
+            self.fetch_chunk(n)
+        except Exception as e:
+            self.log_error(chunk=n, kind='prefetch', error=str(e)[:300])
+
     def run_batch(self, n, clips, results_f, raw_dir):
         """clips: list of (id, path). Splits on malformed responses; returns False on quota stop."""
         queue = [clips]
@@ -313,12 +383,14 @@ class Worker:
             if self.stop_requested():
                 return False
             group = queue.pop(0)
+            self.wait_daily_budget()
             try:
                 records, resp = transcribe_batch(self.client, group)
             except QuotaError as e:
                 with self.lock:
                     self.status['quota_429'] += 1
-                    self.status['last_429'] = dict(at=utcnow(), quota_ids=e.quota_ids, retry_s=e.retry_s)
+                    self.status['last_429'] = dict(at=utcnow(), quota_ids=e.quota_ids, retry_s=e.retry_s,
+                                                   quota_values=getattr(e, 'quota_values', []))
                 self.save()
                 daily = any('PerDay' in q for q in e.quota_ids)
                 time.sleep(min(3600 if daily else 900, max(30, e.retry_s + random.uniform(5, 20))))
@@ -405,7 +477,10 @@ class Worker:
             if self.stop_requested():
                 break
             self.status['chunk'] = n
+            self.status['state'] = 'running'
             self.save()
+            if n + 1 < len(self.plan['chunks']):
+                threading.Thread(target=self.prefetch, args=(n + 1,), daemon=True).start()
             if not self.run_chunk(n):
                 break
             if self.a.sync:
@@ -427,17 +502,26 @@ def main():
     s.add_argument('out', type=Path)
     s.add_argument('--model', default='gemini-3.5-flash')
     s.add_argument('--min-interval', type=float, default=4.0)
+    s.add_argument('--thinking', default='minimal', help='thinkingLevel, or "default" to send none')
+    g = sub.add_parser('groups')
+    g.add_argument('dir', type=Path)
+    g.add_argument('out', type=Path)
+    g.add_argument('--model', default='gemini-3.5-flash-lite')
+    g.add_argument('--min-interval', type=float, default=4.0)
+    g.add_argument('--thinking', default='default')
     w = sub.add_parser('worker')
     w.add_argument('--work', type=Path, required=True)
-    w.add_argument('--model', default='gemini-3.5-flash')
+    w.add_argument('--model', default='gemini-3.5-flash-lite')
     w.add_argument('--batch-size', type=int, default=10)
     w.add_argument('--concurrency', type=int, default=2, choices=(1, 2))
     w.add_argument('--min-interval', type=float, default=4.0)
+    w.add_argument('--thinking', default='minimal', help='thinkingLevel, or "default" to send none')
     w.add_argument('--first-chunk', type=int, default=0)
     w.add_argument('--last-chunk', type=int, default=10**9)
     w.add_argument('--sync', action='store_true', help='copy results to dwnd after each chunk')
+    w.add_argument('--daily-requests', type=int, default=0, help='own cap per Pacific day (free-tier quota day); 0 = none')
     a = p.parse_args()
-    {'snippets': cmd_snippets, 'worker': cmd_worker}[a.cmd](a)
+    {'snippets': cmd_snippets, 'groups': cmd_groups, 'worker': cmd_worker}[a.cmd](a)
 
 
 if __name__ == '__main__':
