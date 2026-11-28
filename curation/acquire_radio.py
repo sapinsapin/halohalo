@@ -69,6 +69,9 @@ LANGUAGES = {
 }
 
 
+USER_AGENT = 'curl/8.5.0'
+
+
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
@@ -97,8 +100,10 @@ def capture(station, seconds, root, min_free_gib=25):
                   rights={'training':'unknown','commercial':'unknown','redistribution':'unknown'},
                   transcript_status='not_started', state='starting', audio_path=str(audio.resolve()))
     atomic(status_path, status)
-    command = ['ffmpeg', '-hide_banner', '-nostdin', '-loglevel', 'warning',
-               '-rw_timeout', '20000000', '-i', url, '-t', str(seconds),
+    # Several Shoutcast hosts (amfmph, Radyo Bandera) refuse ffmpeg's default "Lavf" agent and zeno.fm refuses browser
+    # agents; a curl agent works for all stations tested on 2026-11-28.
+    command = ['ffmpeg', '-hide_banner', '-nostdin', '-loglevel', 'warning', '-user_agent', USER_AGENT,
+               '-fflags', '+discardcorrupt', '-rw_timeout', '20000000', '-i', url, '-t', str(seconds),
                '-map', '0:a:0', '-vn', '-c:a', 'copy', '-f', 'matroska', str(audio)]
     reason = None
     with (directory / 'ffmpeg.log').open('w') as log:
