@@ -1,0 +1,10 @@
+[
+  {"id": "newsline-cl-1031", "url": "https://gvamaudio.tail160f79.ts.net/stream", "source_page": "https://www.radio-browser.info/ (Newsline Central Luzon 103.1 FM, San Fernando, Pampanga; tags music,news,talk; languages filipino,kapampangan)", "language": "pam"},
+  {"id": "fmr-central-luzon", "url": "http://de3.amfmph.com:8715/live", "source_page": "https://www.radio-browser.info/ (FMR Central Luzon 105.5, Angeles City; tags music,news,talk; homepage pcmc.com.ph)", "language": "pam"},
+  {"id": "star-fm-pampanga", "url": "https://stream.zeno.fm/g1pmt17nz9duv", "source_page": "https://www.radio-browser.info/ (Star FM 92.7 Pampanga, San Fernando; tags music,news)", "language": "pam"},
+  {"id": "fm-radio-pampanga-1055", "url": "http://209.126.124.126:8872/stream", "source_page": "https://zeno.fm/radio/fm-radio-105-5-pampanga/", "language": "pam"},
+  {"id": "radio-libertas-pampanga", "url": "https://stream.zeno.fm/9td2da86gg8uv", "source_page": "https://www.radio-browser.info/ (Radio Libertas Pampanga, Holy Cross College Pampanga)", "language": "pam"},
+  {"id": "channel-a-arayat", "url": "https://stream.zeno.fm/0u5t2mwu3zntv", "source_page": "https://onlineradiobox.com/ph/channelamedia/ (channel A media, Arayat, Pampanga; variety)", "language": "pam"},
+  {"id": "hot-fm-dwcl", "url": "http://148.251.43.231:8162/stream", "source_page": "https://www.radio-browser.info/ (92.7 Hot FM DWCL San Fernando; same URL also listed as Love Radio Tarlac; tags music,opm)", "language": "pam"},
+  {"id": "dztc-tarlac", "url": "http://uk19freenew.listen2myradio.com:3965/", "source_page": "https://www.radio-browser.info/ and https://onlineradiobox.com/ph/dztc/ (DZTC 828 Radyo Pilipino Tarlac; Tarlac is mixed pam/ilo/tgl/pag)", "language": "pam"}
+]
