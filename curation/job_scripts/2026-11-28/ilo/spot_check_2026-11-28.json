@@ -1,0 +1,106 @@
+{
+ "date": "2026-11-28",
+ "clips": 20,
+ "clip_seconds": 75.58,
+ "pool": "remote-ilo-asr-rss-v1 plan chunk 0 (first 20, hash-shuffled; awr 11, ttb 5, norma 2, subtle 1, 1 English)",
+ "model": "gemini-3.5-flash-lite (thinking minimal)",
+ "reference": "gemini-3.8-flash unavailable (free tier 20 requests/day, used up); gemini-pro-latest free-tier quota 0",
+ "measured_limits": {
+  "gemini-3.5-flash-lite": "15 requests/minute (GenerateRequestsPerMinutePerProjectPerModel-FreeTier); daily value not yet observed",
+  "gemini-3.6-flash (gemini-3.5-flash alias)": "20 requests/day",
+  "gemini-3.8-flash": "20 requests/day",
+  "gemini-3.1-pro": "0 (free tier)"
+ },
+ "run1_prompt": "ilo-batch-v1 (markers without lengths)",
+ "run1_pairs": {
+  "lite-batch~lite-single": {
+   "mean_cer": 2.65,
+   "median_cer": 0.871,
+   "n": 20,
+   "aligned_le_0.5cer": 7
+  },
+  "lite-batch~lite-b5": {
+   "mean_cer": 7.319,
+   "median_cer": 1.0,
+   "n": 20
+  },
+  "lite-single~lite-b5": {
+   "mean_cer": 4.497,
+   "median_cer": 0.257,
+   "n": 20,
+   "aligned_le_0.5cer": 12
+  }
+ },
+ "run2_prompt": "ilo-batch-v2 (markers carry clip length; no completing sentences across clips)",
+ "run2_pairs": {
+  "lite-single~lite-b5": {
+   "mean_cer": 0.269,
+   "median_cer": 0.169,
+   "n": 20,
+   "aligned_le_0.5cer": 17
+  },
+  "lite-single~lite-b10": {
+   "mean_cer": 1.658,
+   "median_cer": 0.159,
+   "n": 20,
+   "aligned_le_0.5cer": 16
+  },
+  "lite-b5~lite-b10": {
+   "mean_cer": 1.642,
+   "median_cer": 0.19,
+   "n": 20
+  }
+ },
+ "requests": {
+  "run1:lite-batch": {
+   "requests": 1,
+   "clips_per_request": 20,
+   "mean_elapsed_s": 19.35,
+   "prompt_tokens_per_request": 2627,
+   "output_tokens_per_request": 2535,
+   "flagged_by_merge_check": null
+  },
+  "run1:lite-single": {
+   "requests": 20,
+   "clips_per_request": 1,
+   "mean_elapsed_s": 1.52,
+   "prompt_tokens_per_request": 749,
+   "output_tokens_per_request": 119,
+   "flagged_by_merge_check": null
+  },
+  "run1:lite-b5": {
+   "requests": 4,
+   "clips_per_request": 5,
+   "mean_elapsed_s": 4.24,
+   "prompt_tokens_per_request": 1141,
+   "output_tokens_per_request": 645,
+   "flagged_by_merge_check": null
+  },
+  "run2:lite-b5": {
+   "requests": 4,
+   "clips_per_request": 5,
+   "mean_elapsed_s": 4.62,
+   "prompt_tokens_per_request": 1240,
+   "output_tokens_per_request": 646,
+   "flagged_by_merge_check": 1
+  },
+  "run2:lite-b10": {
+   "requests": 2,
+   "clips_per_request": 10,
+   "mean_elapsed_s": 7.48,
+   "prompt_tokens_per_request": 1765,
+   "output_tokens_per_request": 1282,
+   "flagged_by_merge_check": 1
+  }
+ },
+ "findings": [
+  "v1, 20 clips/request: 7/20 aligned with single-clip output; flash-lite merged neighbouring clips and shifted later ones.",
+  "v1, 5 clips/request: 12/20 aligned; 2 of 4 batches had a merge.",
+  "v2, 5 clips/request: 17/20 within CER 0.5 of single-clip and all 20 aligned on reading; the remaining differences are spelling variants or a clip the single run left empty.",
+  "v2, 10 clips/request: one merge (3 clips shifted), caught by the chars-per-second merge check.",
+  "Merge check (transcript > 21 chars/s * duration + 8) flags every merged clip seen and no single-clip output.",
+  "Language: Ilocano function words (ti, iti, nga, ket, dagiti, saan, adda, daytoy, kenkuana) throughout; 19/20 ilo, 1 English (conversational show). Spelling is phonetic and inconsistent; drafts only."
+ ],
+ "decision": "Run flash-lite with prompt ilo-batch-v2, 5 clips (max 40 s) per request, merge check on; one request in flight, 12 s between starts, own cap 250 requests per Pacific day.",
+ "note": "No transcript text is stored here (rights unknown); outputs stay on the Mac scratch and dwnd."
+}
