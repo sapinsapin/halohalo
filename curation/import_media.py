@@ -30,7 +30,7 @@ def acquisition_record(row):
                 url=row['provenance']['source_url'], canonical_record=row)
 
 
-def verify_record(metadata, kind, language='hil'):
+def verify_record(metadata, kind, language='hil', partial_min_seconds=None):
     if not isinstance(language, str) or not language.isalpha() or not 2 <= len(language) <= 3:
         raise ValueError('explicit language code required')
     raw = metadata.read_bytes()
@@ -38,7 +38,11 @@ def verify_record(metadata, kind, language='hil'):
     declared = record.get('language') if kind == 'archive' else record.get('candidate_language')
     if declared and declared != language:
         raise ValueError('source language conflicts with requested import language')
-    if (record.get('status') if kind == 'archive' else record.get('state')) != ('downloaded' if kind == 'archive' else 'acquired'):
+    state = record.get('status') if kind == 'archive' else record.get('state')
+    # A radio capture cut short by a stream drop is still a finished, checksummed file; accept it only when asked.
+    accepted_partial = (kind == 'radio' and state == 'partial' and partial_min_seconds is not None
+                        and float(record.get('duration') or 0) >= partial_min_seconds)
+    if state != ('downloaded' if kind == 'archive' else 'acquired') and not accepted_partial:
         raise ValueError('not completed')
     path = Path(record['audio_path']).resolve(strict=True)
     if not path.is_file() or any(s in path.name for s in ('.part', '.tmp')):
@@ -74,12 +78,13 @@ def verify_record(metadata, kind, language='hil'):
         provenance=dict(source_url=record.get('page_url') or record.get('source_url') or record.get('download_url'),
             import_kind=kind, acquisition_metadata_path=str(metadata.resolve()),
             acquisition_metadata_sha256=hashlib.sha256(raw).hexdigest(),
-            acquisition_status='downloaded' if kind == 'archive' else 'acquired'),
+            acquisition_status='downloaded' if kind == 'archive' else state),
         asr_status='pending', llm_status='pending', synthetic=False,
-        flags=['speech_presence_unverified','speaker_unknown','language_unverified','rights_unknown','alignment_required_for_tts']))
+        flags=['speech_presence_unverified','speaker_unknown','language_unverified','rights_unknown','alignment_required_for_tts']
+              + (['partial_capture'] if accepted_partial else [])))
 
 
-def build(archive_root=None, radio_root=None, language='hil'):
+def build(archive_root=None, radio_root=None, language='hil', partial_min_seconds=None):
     rows, excluded = [], []
     for kind, root in [('archive', archive_root), ('radio', radio_root)]:
         if root is None:
@@ -93,7 +98,7 @@ def build(archive_root=None, radio_root=None, language='hil'):
                 record = json.loads(path.read_bytes())
                 if not isinstance(record, dict) or ('status' not in record if kind == 'archive' else 'state' not in record):
                     continue
-                rows.append(verify_record(path, kind, language))
+                rows.append(verify_record(path, kind, language, partial_min_seconds))
             except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 excluded.append(dict(metadata_path=str(path), reason=str(exc) if not isinstance(exc, subprocess.SubprocessError) else type(exc).__name__))
     rows.sort(key=lambda r:(r['source_id'], r['recording_id'], r['provenance']['import_kind'], r['provenance']['acquisition_metadata_path']))
@@ -119,12 +124,12 @@ def build(archive_root=None, radio_root=None, language='hil'):
     return unique, report
 
 
-def run(output, archive_root=None, radio_root=None, language='hil'):
+def run(output, archive_root=None, radio_root=None, language='hil', partial_min_seconds=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (output/'import.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        rows, report = build(archive_root, radio_root, language)
+        rows, report = build(archive_root, radio_root, language, partial_min_seconds)
         manifest = b''.join(encoded(r) for r in rows)
         report_bytes = encoded(report)
         snapshot = hashlib.sha256(manifest + report_bytes).hexdigest()
@@ -156,10 +161,13 @@ def main():
     parser.add_argument('--radio-root', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--language', default='hil', help='provisional language code for this acquisition root')
+    parser.add_argument('--accept-partial-radio-seconds', type=float, default=None,
+                        help='also import radio captures marked partial (stream dropped) that are at least this long')
     args = parser.parse_args()
     if args.archive_root is None and args.radio_root is None:
         parser.error('at least one acquisition root is required')
-    print(json.dumps(run(args.output, args.archive_root, args.radio_root, args.language), sort_keys=True))
+    print(json.dumps(run(args.output, args.archive_root, args.radio_root, args.language,
+                         args.accept_partial_radio_seconds), sort_keys=True))
 
 
 if __name__ == '__main__':

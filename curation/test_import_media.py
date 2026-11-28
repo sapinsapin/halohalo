@@ -89,6 +89,18 @@ class ImportMediaTests(unittest.TestCase):
         metadata.write_text(json.dumps(row))
         self.assertIn('duration', build(self.archive)[1]['excluded'][0]['reason'])
 
+    def test_partial_radio_is_opt_in(self):
+        metadata, audio = self.record('b', 'partial', 'radio', 'partial')
+        rows, report = build(radio_root=self.radio)
+        self.assertEqual(rows, [])
+        self.assertIn('not completed', report['excluded'][0]['reason'])
+        rows, _ = build(radio_root=self.radio, partial_min_seconds=2)
+        self.assertEqual(rows, [])
+        rows, _ = build(radio_root=self.radio, partial_min_seconds=1)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['provenance']['acquisition_status'], 'partial')
+        self.assertIn('partial_capture', rows[0]['flags'])
+
     def test_partial_filename_and_missing_file(self):
         metadata, audio = self.record()
         partial = audio.with_suffix('.part.wav'); audio.rename(partial)
