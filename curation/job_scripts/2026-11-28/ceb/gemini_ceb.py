@@ -104,6 +104,10 @@ def read_key():
     return (Path.home() / 'gemini-key').read_text().strip()
 
 
+class FatalError(RuntimeError):
+    """Model gone or key refused: stop instead of retrying."""
+
+
 class QuotaError(RuntimeError):
     def __init__(self, msg, retry_s, quota_ids):
         super().__init__(msg)
@@ -121,7 +125,7 @@ class Client:
         self.lock = threading.Lock()
         self.next_start = 0.0
 
-    def generate(self, parts, schema, timeout=300):
+    def generate(self, parts, schema, timeout=600):
         body = {'contents': [{'parts': parts}],
                 'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': schema}}
         if self.thinking != 'default':
@@ -149,6 +153,10 @@ class Client:
                     err = QuotaError(f'HTTP 429 {ids} {vals}', int(retry.group(1)) if retry else 60, ids)
                     err.quota_values = vals
                     raise err from None
+                if exc.code == 400:
+                    raise ValueError(f'HTTP 400: {text[:300]}') from None  # bad clip or prompt: split the group
+                if exc.code in (401, 403, 404):
+                    raise FatalError(f'HTTP {exc.code}: {text[:300]}') from None
                 raise RuntimeError(f'HTTP {exc.code}: {text[:400]}') from None
             resp['_elapsed_s'] = round(time.monotonic() - began, 2)
             resp['_request_bytes'] = len(data)
@@ -404,6 +412,10 @@ class Worker:
                 else:
                     self.log_error(chunk=n, kind='clip_failed', id=group[0][0], error=str(e)[:300])
                 continue
+            except FatalError as e:
+                self.log_error(chunk=n, kind='fatal', error=str(e)[:300])
+                (self.work / 'STOP').write_text(f'fatal: {e}\n')
+                return False
             except Exception as e:  # network or 5xx: wait and retry the same group
                 self.log_error(chunk=n, kind='transport', size=len(group), error=str(e)[:300])
                 time.sleep(60)
