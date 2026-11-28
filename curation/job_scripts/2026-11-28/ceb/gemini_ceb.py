@@ -35,7 +35,7 @@ AUDIO_TYPES = ('speech', 'music_or_singing', 'noisy_or_overlap', 'no_speech')
 TRANSLATION_RULES = ('Translate `sentence` into faithful English. Keep names, places and numbers; keep meaning and tone; '
                      'parts already in English stay as they are; no notes or explanations; keep unclear or untranslatable '
                      'words in [square brackets]. Never change `sentence` itself. An empty sentence gets an empty translation.')
-PROMPT_VERSION = 'ceb-batch-v1'
+PROMPT_VERSION = 'ceb-batch-v2'  # v2: END OF CLIP k markers in multi-clip requests
 
 LID_SCHEMA = {
     'type': 'OBJECT',
@@ -230,6 +230,8 @@ def batch_parts(clips, prompt=None):
     for k, (_, path) in enumerate(clips, 1):
         parts.append({'text': f'CLIP {k}'})
         parts.append({'inline_data': {'mime_type': MIME[Path(path).suffix], 'data': base64.b64encode(Path(path).read_bytes()).decode()}})
+        if len(clips) > 1:
+            parts.append({'text': f'END OF CLIP {k}'})
     parts.append({'text': f'End of clips. Return exactly {len(clips)} objects, clips 1 to {len(clips)}.'})
     return parts
 
@@ -339,6 +341,9 @@ class Worker:
         self.status = json.loads(self.status_path.read_text()) if self.status_path.exists() else {}
         self.status.update(model=a.model, thinking=a.thinking, batch_size=a.batch_size, concurrency=a.concurrency, min_interval=a.min_interval,
                            pid=os.getpid(), state='running', started_at=utcnow(), prompt_version=PROMPT_VERSION)
+        stop = a.work / 'STOP'
+        if stop.exists() and stop.read_text().startswith('quota'):
+            stop.unlink()  # a new run after a quota stop; a manual STOP (other text) is kept
         self.status.setdefault('requests', 0)
         self.status.setdefault('quota_429', 0)
         self.status.setdefault('clips_done', 0)
@@ -418,8 +423,14 @@ class Worker:
                     self.status['last_429'] = dict(at=utcnow(), quota_ids=e.quota_ids, retry_s=e.retry_s,
                                                    quota_values=getattr(e, 'quota_values', []))
                 self.save()
-                daily = any('PerDay' in q for q in e.quota_ids)
-                time.sleep(min(3600 if daily else 900, max(30, e.retry_s + random.uniform(5, 20))))
+                if e.retry_s > 600 or any('PerDay' in q for q in e.quota_ids):
+                    # Coordinator rule (2026-11-28): never wait out a long quota 429; stop cleanly and record it.
+                    with self.lock:
+                        self.status['state'] = f'stopped_quota: {e.quota_ids} {getattr(e, "quota_values", [])} retry {e.retry_s}s'
+                    (self.work / 'STOP').write_text(f'quota {e.quota_ids} {getattr(e, "quota_values", [])} at {utcnow()}\n')
+                    self.save()
+                    return False
+                time.sleep(max(5, e.retry_s + random.uniform(2, 8)))
                 queue.insert(0, group)
                 continue
             except (ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
@@ -549,8 +560,11 @@ class Worker:
             if self.a.sync:
                 subprocess.run([sys.executable, str(Path(__file__).with_name('sync_results.py')), '--work', str(self.work)],
                                timeout=1800)
-        self.status['state'] = 'stopped' if self.stop_requested() else 'finished_range'
+        if not str(self.status.get('state', '')).startswith('stopped_quota'):
+            self.status['state'] = 'stopped' if self.stop_requested() else 'finished_range'
         self.save()
+        if self.a.sync:
+            subprocess.run([sys.executable, str(Path(__file__).with_name('sync_results.py')), '--work', str(self.work)], timeout=1800)
 
 
 def cmd_worker(a):
