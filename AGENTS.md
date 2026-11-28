@@ -32,6 +32,31 @@ ssh dwnd 'cd ~/chika-curation && python3 agent_sync.py claim gpu:dwnd --agent an
 - When done (or abandoned): `release <resource> --agent <you> --note "result, output dir, Hub revision"`.
 - Record anything others should know: `note --agent <you> "…"` (published configs, failures, things not to replay).
 
+## Code and status go through the repo (from 2026-11-28)
+
+The branch `chika-curation-workflow` of `sapinsapin/halohalo` is the single source of code and written status. dwnd-01
+runs code only from its checkout `~/chika-curation/repo` (same branch), never from hand-copied files. The older
+`~/chika-curation/curation/*.py` copy is frozen; its `curation/outputs/` stays the data root for every job.
+
+1. Edit on the Mac checkout, only in files you own (below). Commit only your own paths:
+   `git add <paths> && git commit -m "…" -- <paths>`. Never `git add -A` or `git commit -a`: other sessions keep
+   uncommitted work in the same tree. If `index.lock` exists, wait a few seconds and retry.
+2. Push: `git push origin chika-curation-workflow`. If it is rejected, `git pull --rebase --autostash` and push again.
+3. Pull on dwnd before running: `ssh dwnd 'cd ~/chika-curation/repo && git pull --ff-only && git rev-parse --short HEAD'`.
+   It must print the commit you pushed. Put that hash in the claim note and in the job's output directory.
+4. Run with absolute data paths, for example
+   `cd ~/chika-curation/repo && python3 -m curation.acquire_radio … --output ~/chika-curation/curation/outputs/<dir>`.
+5. Audio and manifests never go in git (`curation/outputs/` is ignored). Write progress to your status file and push it,
+   and leave a board note at start, at each milestone and at the end.
+
+| Owner | Files |
+| --- | --- |
+| Language agent `<lang>` | `curation/job_scripts/<date>/<lang>/`, `curation/status/<lang>.json`, `curation/<lang>_*_stations.json`, `curation/<language>_sources*.json` |
+| Coordinator (main Claude session) | shared modules in `curation/*.py`, `curation/targets.json`, `AGENTS.md`, `HANDOFF.md` |
+
+Need a change to a shared module? Put a new helper in your job-scripts folder, or ask the coordinator. Stations for
+`acquire_radio` go in a per-language file passed with `--stations-file`, not in the module.
+
 ## House rules that still apply
 
 - Outputs are immutable: write a **new** directory, never modify another agent's output or a published prefix.
