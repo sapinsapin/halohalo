@@ -329,6 +329,7 @@ class Worker:
         self.client = Client(read_key(), a.model, concurrency=a.concurrency, min_interval=a.min_interval, thinking=a.thinking)
         self.lock = threading.Lock()
         self.fetching = {}
+        self.last_sync = time.monotonic()
         self.reference = {}
         if a.reference:
             for line in Path(a.reference).read_text().splitlines():
@@ -453,7 +454,17 @@ class Worker:
                 self.status['tokens_total'] = self.status.get('tokens_total', 0) + int(usage.get('totalTokenCount') or 0)
             self.check_reference(records)
             self.save()
+            self.maybe_sync()
         return True
+
+    def maybe_sync(self, every=1800):
+        """Push results to dwnd at most every `every` seconds, in the background."""
+        if not self.a.sync or time.monotonic() - self.last_sync < every:
+            return
+        self.last_sync = time.monotonic()
+        threading.Thread(target=subprocess.run, daemon=True,
+                         args=([sys.executable, str(Path(__file__).with_name('sync_results.py')), '--work', str(self.work)],),
+                         kwargs={'timeout': 1800}).start()
 
     def check_reference(self, records):
         """Clip-shift guard: compare a multi-clip batch with single-clip reference transcripts of the same clips."""
