@@ -22,15 +22,16 @@ PHT = dt.timezone(dt.timedelta(hours=8))
 
 
 def acquired_hours(root):
-    total = 0.0
+    """Captured hours by state; the target counts both, but import_media takes partial ones only when asked."""
+    total = {'acquired': 0.0, 'partial': 0.0}
     for path in root.glob('*/*/status.json'):
         try:
             s = json.loads(path.read_text())
         except (OSError, ValueError):
             continue
-        if s.get('state') in ('acquired', 'partial'):
-            total += float(s.get('duration') or 0)
-    return total / 3600
+        if s.get('state') in total:
+            total[s['state']] += float(s.get('duration') or 0) / 3600
+    return total
 
 
 def seconds_left_in_window(start_h, end_h):
@@ -98,9 +99,12 @@ def main():
     for s in stations:
         threading.Thread(target=worker, args=(s, a, state, lock), daemon=True).start()
     while True:
-        hours = acquired_hours(a.output)
+        by_state = acquired_hours(a.output)
+        hours = sum(by_state.values())
         with lock:
-            state.update(acquired_hours=round(hours, 2), updated_at=dt.datetime.now(dt.timezone.utc).isoformat())
+            state.update(acquired_hours=round(hours, 2), complete_hours=round(by_state['acquired'], 2),
+                         partial_hours=round(by_state['partial'], 2),
+                         updated_at=dt.datetime.now(dt.timezone.utc).isoformat())
             if hours >= a.target_hours or (a.output / 'STOP').exists():
                 state['stop'] = True
             tmp = a.output / 'loop_status.tmp'
