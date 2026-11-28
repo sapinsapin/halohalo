@@ -1,6 +1,6 @@
 """Kapampangan-vs-Tagalog check for 30 s snippets: Gemini returns a short verbatim excerpt plus language shares.
 
-python3 pam_lid.py SNIPPET_DIR OUT.jsonl [--model gemini-3.5-flash]
+python3 pam_lid.py SNIPPET_DIR OUT.jsonl [--model gemini-3.8-flash]
 Adapted from curation/job_scripts/2026-11-28/coord/station_lid.py. The excerpt lets a person (or halolib.lid text LID)
 check the label: Kapampangan function words (ing, ning, king, keng, ku, mu, ya, la, ali, e, nanu, atin, ngeni,
 dakal, mayap, kekami) look nothing like Tagalog ones (ang, ng, sa, ako, siya, hindi, ano, may, ngayon, marami).
@@ -51,7 +51,7 @@ def ask(path, model, key):
         req = urllib.request.Request(url, json.dumps(body).encode(),
                                      {'Content-Type': 'application/json', 'x-goog-api-key': key})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=300) as r:
                 resp = json.load(r)
             return json.loads(resp['candidates'][0]['content']['parts'][0]['text']), resp.get('modelVersion', model)
         except urllib.error.HTTPError as e:
@@ -65,7 +65,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('snippets', type=Path)
     p.add_argument('out', type=Path)
-    p.add_argument('--model', default='gemini-3.5-flash')
+    p.add_argument('--model', default='gemini-3.8-flash')  # coordinator 2026-11-28: flash-lite mislabels regional talk
     a = p.parse_args()
     key = (Path.home() / 'gemini-key').read_text().strip()
     done = set()
