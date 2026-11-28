@@ -1,8 +1,13 @@
 """Gemini transcription, audio-native LID and English translation for Ilocano clips, several clips per request.
 
-Copy of job_scripts/2026-11-28/ceb/gemini_ceb.py (claude-ceb) adapted for Ilocano by claude-ilo: Ilocano prompt and
-markers, expected language ilo, requests grouped by clip count AND total audio seconds (--max-seconds), and an
-optional per-request size/time log. Everything else (client, quota handling, chunk/fetch/sync layout) is unchanged.
+Copy of job_scripts/2026-11-28/ceb/gemini_ceb.py (claude-ceb) adapted for Ilocano by claude-ilo:
+- Ilocano prompt and markers (prompt ilo-batch-v2), expected language ilo; clip markers carry each clip's length.
+- Requests grouped by clip count and total audio seconds (--max-seconds).
+- Merge check: a transcript too long for its clip (> 21 chars/s + 8) discards that batch answer and redoes it in
+  halves, down to single clips (flash-lite merged neighbouring short clips in the 2026-11-28 spot check).
+- A quota 429 that is daily or asks for more than 10 minutes stops the worker (state stopped_quota); no retry.
+- Results are synced to dwnd every 30 minutes as well as after each chunk.
+Everything else (client, chunk/fetch/sync layout, daily self-cap) is unchanged.
 
 Runs on the Mac (the key lives in ~/gemini-key and is read into memory only; it is never printed or written).
 Standard library only. Validation rules are copied from curation/gemini_transcribe.py (untracked in the shared
@@ -39,7 +44,8 @@ AUDIO_TYPES = ('speech', 'music_or_singing', 'noisy_or_overlap', 'no_speech')
 TRANSLATION_RULES = ('Translate `sentence` into faithful English. Keep names, places and numbers; keep meaning and tone; '
                      'parts already in English stay as they are; no notes or explanations; keep unclear or untranslatable '
                      'words in [square brackets]. Never change `sentence` itself. An empty sentence gets an empty translation.')
-PROMPT_VERSION = 'ilo-batch-v1'
+PROMPT_VERSION = 'ilo-batch-v2'
+DURATIONS = {}  # clip id -> seconds, set by the worker from plan.json; used in clip markers and the merge check
 
 LID_SCHEMA = {
     'type': 'OBJECT',
@@ -65,7 +71,10 @@ BATCH_SCHEMA = {
 BATCH_PROMPT = (
     'You will hear {n} separate, unrelated audio clips from Philippine podcasts and radio. Each clip is introduced by a '
     'text marker "CLIP k". The expected source language is Ilocano (Iloko, Ilokano), code `ilo`. Treat every clip on '
-    'its own: never move words between clips, and never fill a clip with words from a neighbouring one.\n'
+    'its own: never move words between clips, and never fill a clip with words from a neighbouring one. The clips are '
+    'cut at arbitrary points from different recordings and most last only 2-6 seconds (each marker gives the length): '
+    'a sentence that seems to continue into the next clip must NOT be completed; transcribe only the audio inside each '
+    'clip, and if a clip has no intelligible speech give it "" rather than borrowing words from its neighbours.\n'
     'Return JSON {{"clips": [...]}} with exactly {n} objects, one per clip, in order, each with:\n'
     '- `clip`: the clip number k.\n'
     '- `transcript`: verbatim transcript of the exact words spoken in that clip, in the language(s) actually spoken, '
@@ -232,11 +241,28 @@ def parse_clip(item):
 def batch_parts(clips, prompt=None):
     """clips: list of (clip_id, path). Text marker before each audio part."""
     parts = [{'text': (prompt or BATCH_PROMPT).format(n=len(clips))}]
-    for k, (_, path) in enumerate(clips, 1):
-        parts.append({'text': f'CLIP {k}'})
+    for k, (cid, path) in enumerate(clips, 1):
+        d = DURATIONS.get(cid)
+        parts.append({'text': f'CLIP {k} ({d:.1f} seconds)' if d else f'CLIP {k}'})
         parts.append({'inline_data': {'mime_type': MIME[Path(path).suffix], 'data': base64.b64encode(Path(path).read_bytes()).decode()}})
     parts.append({'text': f'End of clips. Return exactly {len(clips)} objects, clips 1 to {len(clips)}.'})
     return parts
+
+
+MAX_CHARS_PER_S, CHAR_ALLOWANCE = 21.0, 8
+
+
+def suspect_merge(records):
+    """Clip ids whose transcript is too long for the clip's duration: the sign of a neighbouring clip merged into it.
+
+    Spot check 2026-11-28 (20 clips, flash-lite): single-clip transcripts ran at most ~18 characters/second; merged
+    clips in 5- and 20-clip batches ran 24-41 and the clip after them was shifted or empty."""
+    bad = []
+    for r in records:
+        d = DURATIONS.get(r['id'])
+        if d and len(r['hypothesis']) > MAX_CHARS_PER_S * d + CHAR_ALLOWANCE:
+            bad.append(r['id'])
+    return bad
 
 
 def transcribe_batch(client, clips, prompt=None):
@@ -331,6 +357,7 @@ class Worker:
     def __init__(self, a):
         self.a, self.work = a, a.work
         self.plan = json.loads((a.work / 'plan.json').read_text())
+        DURATIONS.update(self.plan.get('durations', {}))
         self.client = Client(read_key(), a.model, concurrency=a.concurrency, min_interval=a.min_interval, thinking=a.thinking)
         self.lock = threading.Lock()
         self.fetching = {}
@@ -416,9 +443,18 @@ class Worker:
                     self.status['quota_429'] += 1
                     self.status['last_429'] = dict(at=utcnow(), quota_ids=e.quota_ids, retry_s=e.retry_s,
                                                    quota_values=getattr(e, 'quota_values', []))
-                self.save()
                 daily = any('PerDay' in q for q in e.quota_ids)
-                time.sleep(min(3600 if daily else 900, max(30, e.retry_s + random.uniform(5, 20))))
+                if daily or e.retry_s > 600:
+                    # Coordinator rule (2026-11-28): never retry a long quota 429; stop cleanly and record state.
+                    with self.lock:
+                        resume = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=e.retry_s)
+                        self.status.update(state='stopped_quota', quota_stop=dict(
+                            at=utcnow(), quota_ids=e.quota_ids, quota_values=getattr(e, 'quota_values', []),
+                            retry_s=e.retry_s, resume_after=resume.isoformat(), chunk=n))
+                    self.save()
+                    return False
+                self.save()
+                time.sleep(max(30, e.retry_s + random.uniform(5, 20)))
                 queue.insert(0, group)
                 continue
             except (ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
@@ -437,6 +473,17 @@ class Worker:
                 self.log_error(chunk=n, kind='transport', size=len(group), error=str(e)[:300])
                 time.sleep(60)
                 queue.insert(0, group)
+                continue
+            bad = suspect_merge(records) if len(group) > 1 else []
+            if bad:
+                # Discard the whole batch answer (alignment is no longer trustworthy) and redo it in halves; the
+                # check runs again on each half, so a persistent merge ends in single-clip requests.
+                self.log_error(chunk=n, kind='suspect_merge_split', size=len(group), ids=bad)
+                with self.lock:
+                    self.status['suspect_batches'] = self.status.get('suspect_batches', 0) + 1
+                    self.status['requests'] += 1
+                half = len(group) // 2
+                queue[:0] = [group[:half], group[half:]]
                 continue
             req = hashlib.sha256(''.join(c[0] for c in group).encode()).hexdigest()[:16]
             usage = resp.get('usageMetadata', {})
@@ -508,7 +555,15 @@ class Worker:
                 t.join()
         return ok[0]
 
+    def periodic_sync(self):
+        while True:
+            time.sleep(1800)
+            subprocess.run([sys.executable, str(Path(__file__).with_name('sync_results.py')), '--work', str(self.work)],
+                           timeout=1800, capture_output=True)
+
     def run(self):
+        if self.a.sync:
+            threading.Thread(target=self.periodic_sync, daemon=True).start()
         chunks = range(self.a.first_chunk, min(len(self.plan['chunks']), self.a.last_chunk + 1))
         for n in chunks:
             if self.stop_requested():
@@ -519,11 +574,15 @@ class Worker:
             if n + 1 < len(self.plan['chunks']):
                 threading.Thread(target=self.prefetch, args=(n + 1,), daemon=True).start()
             if not self.run_chunk(n):
+                if self.a.sync:  # keep dwnd's copy of partial results current before exiting
+                    subprocess.run([sys.executable, str(Path(__file__).with_name('sync_results.py')), '--work', str(self.work)],
+                                   timeout=1800)
                 break
             if self.a.sync:
                 subprocess.run([sys.executable, str(Path(__file__).with_name('sync_results.py')), '--work', str(self.work)],
                                timeout=1800)
-        self.status['state'] = 'stopped' if self.stop_requested() else 'finished_range'
+        if self.status.get('state') != 'stopped_quota':
+            self.status['state'] = 'stopped' if self.stop_requested() else 'finished_range'
         self.save()
 
 
