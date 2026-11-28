@@ -2,8 +2,14 @@
   "language": "hil",
   "hours": {
     "target_raw": 500,
-    "raw_acquired": null,
-    "note": "inventory not recomputed 2026-11-28; Mac RSS 297 h downloaded (2026-11-15), remote-hil-asr-rss-v1 277.5 padded h frozen untranscribed"
+    "raw_acquired": 587.52,
+    "note": "ilonggo-preacher 225 h and aksyon-streams 168 h dominate; radio adds speaker and programme variety",
+    "raw_by_kind": {
+      "rss": 330.73,
+      "canonical": 254.8,
+      "radio_tests": 2.0
+    },
+    "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28"
   },
   "jobs": [
     {
@@ -35,7 +41,7 @@
     "aksyon-radyo-iloilo (401 since 2026-11-28)",
     "rmn-bacolod (Taglish, unclear)"
   ],
-  "updated_at": "2026-11-28T12:24:56+00:00",
+  "updated_at": "2026-11-28T12:31:17+00:00",
   "owner": "claude (coordinator)",
   "repo_commit": "d012659"
 }
