@@ -1,0 +1,449 @@
+{
+ "language": "ilo",
+ "updated_at": "2026-11-28T13:05:45+00:00",
+ "repo_commit": "cd286ca",
+ "agent": "claude-ilo",
+ "hours": {
+  "raw_acquired": 838.624,
+  "vad_retained": 480.724,
+  "transcribed": 74.322,
+  "target_raw": 500,
+  "gap_to_target_raw": 0.0,
+  "transcribed_by_engine": {
+   "whisper": 71.288,
+   "gemini": 3.034
+  },
+  "raw_acquired_ttb_title_dedup_estimate": 690.04,
+  "ttb_title_dedup": {
+   "file_hours": 500.787,
+   "twin_compilation_hours": 57.611,
+   "lessons_inside_compilation_hours": 90.973,
+   "est_unique_hours": 352.203
+  },
+  "definitions": "Raw = file runtime incl. music/ads/silence, deduped by original sha256 and episode key. VAD = padded candidate hours (union of intervals). Transcribed = nonempty draft sentence (union of intervals); machine drafts, not verified."
+ },
+ "by_source": [
+  {
+   "source_id": "ttb-ilokano",
+   "recordings": 465,
+   "raw_hours": 500.787,
+   "vad_hours": 205.514,
+   "transcribed_hours": 0.279,
+   "roots": [
+    "acquire-ilo-rss-v1",
+    "acquire-ilo-rss-v2",
+    "restored-ilo-rss-v1"
+   ]
+  },
+  {
+   "source_id": "abscbn-tvpatrol-ilocos",
+   "recordings": 318,
+   "raw_hours": 159.537,
+   "vad_hours": 138.568,
+   "transcribed_hours": 71.288,
+   "roots": [
+    "canonical-ilo-mac-v1",
+    "canonical-ilo-remote-v1",
+    "canonical-ilo-remote-v2",
+    "canonical-ilo-remote-v3",
+    "canonical-ilo-remote-v4",
+    "canonical-ilo-remote-v5",
+    "ilocano-next",
+    "ilocano-next-v2",
+    "ilocano-next-v3"
+   ]
+  },
+  {
+   "source_id": "awr-ilocano",
+   "recordings": 299,
+   "raw_hours": 144.193,
+   "vad_hours": 109.961,
+   "transcribed_hours": 1.22,
+   "roots": [
+    "acquire-ilo-rss-v1",
+    "restored-ilo-rss-v1"
+   ]
+  },
+  {
+   "source_id": "norma-ilocano",
+   "recordings": 52,
+   "raw_hours": 23.303,
+   "vad_hours": 21.831,
+   "transcribed_hours": 0.75,
+   "roots": [
+    "restored-ilo-rss-v1"
+   ]
+  },
+  {
+   "source_id": "subtle-ilokano-traits",
+   "recordings": 6,
+   "raw_hours": 3.713,
+   "vad_hours": 3.246,
+   "transcribed_hours": 0.785,
+   "roots": [
+    "restored-ilo-rss-v1"
+   ]
+  },
+  {
+   "source_id": "bombo-vigan",
+   "recordings": 4,
+   "raw_hours": 2.98,
+   "vad_hours": 1.603,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "canonical-ilo-mac-v1",
+    "ilo",
+    "radio-ilo-v1"
+   ]
+  },
+  {
+   "source_id": "aksyon-radyo-laoag",
+   "recordings": 2,
+   "raw_hours": 0.972,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "ilo",
+    "radio-ilo-v1"
+   ]
+  },
+  {
+   "source_id": "bombo-laoag",
+   "recordings": 2,
+   "raw_hours": 0.963,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1",
+    "radio-ilo-v1"
+   ]
+  },
+  {
+   "source_id": "rpn-dzbs-baguio",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "ilo"
+   ]
+  },
+  {
+   "source_id": "aksyon-radyo-la-union",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "ilo"
+   ]
+  },
+  {
+   "source_id": "brigada-cauayan",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "ilo"
+   ]
+  },
+  {
+   "source_id": "amianan-laoag",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "ilo"
+   ]
+  },
+  {
+   "source_id": "radyo-natin-candon",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "dwiz-dagupan",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "bombo-baguio",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "radyo-natin-tabuk",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "bombo-dagupan",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "radyo-natin-bayombong",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "bombo-cauayan",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "bombo-la-union",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "radyo-natin-bangued",
+   "recordings": 1,
+   "raw_hours": 0.167,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  },
+  {
+   "source_id": "rpn-dzrl-batac",
+   "recordings": 1,
+   "raw_hours": 0.009,
+   "vad_hours": 0.0,
+   "transcribed_hours": 0.0,
+   "roots": [
+    "radio-ilo-test-v1"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "name": "radio-ilo-v1",
+   "host": "dwnd-01",
+   "pid_or_tmux": "2985282",
+   "output": "radio-ilo-v1",
+   "claim": "data:radio-ilo-v1, job:radio-ilo-v1",
+   "started_at": "2026-11-28T12:11:40.380995+00:00",
+   "state": "acquired 2.41 h of target 200.0 h; stop=False",
+   "stations": [
+    "bombo-vigan",
+    "aksyon-radyo-laoag",
+    "bombo-laoag"
+   ],
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-ilo-v1/loop_status.json; pgrep -af radio-ilo-v1'",
+   "stop_cmd": "ssh dwnd 'touch ~/chika-curation/curation/outputs/radio-ilo-v1/STOP'"
+  },
+  {
+   "name": "radio-ilo-probe",
+   "host": "dwnd-01",
+   "pid_or_tmux": "2985283",
+   "output": "radio-ilo-test-v1",
+   "claim": "data:radio-ilo-test-v1",
+   "started_at": "2026-11-28T12:11:40.395993+00:00",
+   "state": "acquired 1.68 h of target 11.0 h (07-08 PHT only)",
+   "stations": [
+    "rpn-dzbs-baguio",
+    "bombo-baguio",
+    "bombo-la-union",
+    "bombo-cauayan",
+    "aksyon-radyo-la-union"
+   ],
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-ilo-test-v1/loop_status.json'"
+  },
+  {
+   "name": "acquire-ilo-rss-v2",
+   "host": "dwnd-01",
+   "pid_or_tmux": "2985037",
+   "output": "acquire-ilo-rss-v2 -> remote-ilo-processing-rss-v2 -> remote-ilo-asr-rss-v2",
+   "claim": "data:acquire-ilo-rss-v2, job:acquire-ilo-rss-v2",
+   "started_at": "2026-11-28T12:07:46Z",
+   "state": {
+    "download": [
+     {
+      "language": "ilo",
+      "source_id": "awr-ilocano",
+      "status": "excluded",
+      "items": 299,
+      "estimated_hours": 74.867,
+      "measured_hours": null,
+      "bytes": null
+     },
+     {
+      "language": "ilo",
+      "source_id": "norma-ilocano",
+      "status": "excluded",
+      "items": 159,
+      "estimated_hours": 69.729,
+      "measured_hours": null,
+      "bytes": null
+     },
+     {
+      "language": "ilo",
+      "source_id": "subtle-ilokano-traits",
+      "status": "excluded",
+      "items": 6,
+      "estimated_hours": 3.713,
+      "measured_hours": null,
+      "bytes": null
+     },
+     {
+      "language": "ilo",
+      "source_id": "ttb-ilokano",
+      "status": "downloaded",
+      "items": 227,
+      "estimated_hours": null,
+      "measured_hours": 268.083,
+      "bytes": 15590250620
+     },
+     {
+      "language": "ilo",
+      "source_id": "ttb-ilokano",
+      "status": "excluded",
+      "items": 238,
+      "estimated_hours": null,
+      "measured_hours": null,
+      "bytes": null
+     },
+     {
+      "language": "ilo",
+      "source_id": "ttb-ilokano",
+      "status": "pending",
+      "items": 950,
+      "estimated_hours": null,
+      "measured_hours": null,
+      "bytes": null
+     }
+    ],
+    "processing": {
+     "stage": "prepare",
+     "pid": 3109095,
+     "updated_at": 1795869744.5631459,
+     "recordings": 227,
+     "raw_hours": 268.08,
+     "repo_commit": "d44299f"
+    }
+   },
+   "check_cmd": "ssh dwnd 'tail -3 ~/chika-curation/curation/outputs/acquire-ilo-rss-v2/job.log; cat ~/chika-curation/curation/outputs/remote-ilo-processing-rss-v2/status.json'"
+  },
+  {
+   "name": "gemini-ilo-rss-v1",
+   "host": "Mac",
+   "pid_or_tmux": "not running (see state)",
+   "output": "Mac curation/outputs/remote-ilo-gemini-rss-v1 (results, raw); dwnd remote-ilo-gemini-rss-v1/mac (synced), manifests/ (built on dwnd)",
+   "claim": "lang:ilo, data:remote-ilo-gemini-rss-v1, job:gemini-ilo-rss-v1",
+   "started_at": "2026-11-28T12:30:45.071497+00:00",
+   "state": {
+    "state": "stopped_quota",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "ilo-batch-v2",
+    "batch_size": 5,
+    "max_seconds": 40.0,
+    "min_interval": 12.0,
+    "requests": 84,
+    "clips_done": 259,
+    "suspect_batches": 16,
+    "quota_429": 2,
+    "last_429": {
+     "at": "2026-11-28T12:51:31.386273+00:00",
+     "quota_ids": [
+      "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+     ],
+     "retry_s": 68908,
+     "quota_values": [
+      "500"
+     ]
+    },
+    "quota_stop": {
+     "at": "2026-11-28T12:51:31.386319+00:00",
+     "quota_ids": [
+      "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+     ],
+     "quota_values": [
+      "500"
+     ],
+     "retry_s": 68908,
+     "resume_after": "2026-11-29T07:59:59.386312+00:00",
+     "chunk": 0
+    },
+    "requests_by_pt_day": {
+     "2026-11-28": 89
+    },
+    "chunk": 0
+   },
+   "check_cmd": "python3 -m json.tool /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/status.json; pgrep -fl 'gemini_ilo.py worker'",
+   "stop_cmd": "touch /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/STOP",
+   "restart_cmd": "cd /Users/timsan/halohalo/repo/curation/job_scripts/2026-11-28/ilo && nohup caffeinate -i python3 -u gemini_ilo.py worker --work /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1 --model gemini-3.5-flash-lite --batch-size 5 --max-seconds 40 --concurrency 1 --min-interval 12 --daily-requests 250 --sync >> /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/worker.log 2>&1 &",
+   "build_manifest_cmd": "ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-11-28/ilo/build_gemini_manifest.py --work ~/chika-curation/curation/outputs/remote-ilo-gemini-rss-v1'"
+  }
+ ],
+ "live_processes_dwnd": [
+  "2985037       57:46 bash /home/iotim/chika-curation/repo/curation/job_scripts/2026-11-28/ilo/acquire_v2.sh 250",
+  "2985282       53:51 python3 -u curation/job_scripts/2026-11-28/coord/radio_loop.py --stations bombo-vigan,aksyon-radyo-laoag,bombo-laoag --stations-file curation/ilo_radio_stations.json --output /home/iotim/chika-curatio",
+  "2985283       53:51 python3 -u curation/job_scripts/2026-11-28/coord/radio_loop.py --stations rpn-dzbs-baguio,bombo-baguio,bombo-la-union,bombo-cauayan,aksyon-radyo-la-union --stations-file curation/ilo_radio_stations.js",
+  "3109095       23:07 /home/iotim/chika-curation/.venv-compute/bin/python /home/iotim/chika-curation/repo/curation/job_scripts/2026-11-28/ilo/process_rss.py ilo acquire-ilo-rss-v2 remote-ilo-processing-rss-v2 remote-ilo-as",
+  "3109119       23:07 /home/iotim/chika-curation/.venv-compute/bin/python -m curation.prepare --rss-root /home/iotim/chika-curation/curation/outputs/acquire-ilo-rss-v2 --output /home/iotim/chika-curation/curation/outputs/r"
+ ],
+ "notes": [
+  "Gemini free tier measured 2026-11-28: gemini-3.5-flash-lite 500 requests/day and 15/min per project (shared key); gemini-3.5-flash (3.6-flash) and gemini-3.8-flash 20/day; gemini-3.1-pro 0.",
+  "Free-tier ilo throughput: about 2.9 clips per request (5-clip batches with merge-check re-splits, mean clip 3.9 s), so 150 requests/day = about 440 clips = about 0.5 h/day; the whole key (500/day) = about 1.6 h/day.",
+  "Spot check (aggregate only): job_scripts/2026-11-28/ilo/spot_check_2026-11-28.json. Radio LID: radio_lid_2026-11-28.json."
+ ],
+ "open_questions": [
+  "DECISION (Tim): Gemini billing. The shared key is free tier. Measured: gemini-3.5-flash-lite 15 requests/minute per project (daily value not yet seen); gemini-3.5-flash (served as 3.6-flash) and gemini-3.8-flash 20 requests/day; gemini-3.1-pro 0. Free-tier plan for ilo: own cap 250 requests/day x about 3 clips/request (5-clip batches, merge-check re-splits) = about 750 clips = about 0.8 h/day, so the 250.6 h rss-v1 pool would take about 300 days. Paid tier: measured about 250 input + 130 output tokens per clip, so the whole pool (296,560 clips) is about 74M input + 38M output tokens; cost = 74 x input price + 38 x output price per million (for example $0.10-0.50 and $0.40-2.00 per M gives about $20-110; check the current flash-lite price). At 2 requests in flight (about 5 s each) that is about 35k requests/day, about 140 h/day, so about 2 days for the pool.",
+  "DECISION (Tim): if billing is enabled, run the worker where the audio is. Mac to dwnd copies ran at about 60-85 KB/s on 2026-11-28 (14 MB per 1,000-clip chunk, about 3-4 min). That is fine at free-tier speed but would cap a paid run at roughly 20-25 chunks/hour. Moving the key to dwnd is Tim's call.",
+  "DECISION (Tim): Thru the Bible Ilokano still has about 950 undownloaded feed items after the 250 h acquire-ilo-rss-v2 cap. The feed mixes ~22-minute lessons with whole-book compilations (2-22 h) that are mostly posted twice (two encodings) and presumably contain the lessons. Title-level dedup (ttb_dedup.py, acquire-ilo-rss-v2/ttb_dedup.json): 500.8 file hours across restored-ilo-rss-v1 + acquire-ilo-rss-v1/v2 are about 352 unique hours (57.6 h twin compilations, 91.0 h lessons inside compilations). More TTB adds little unique audio; raising the cap is not recommended.",
+  "Raw target already met even after dedup: 568.1 file-deduped hours before 2026-11-28 (about 545 h after removing TTB lessons that sit inside compilations); with acquire-ilo-rss-v2 (268.1 file h, about 142 h unique) about 836 file h / about 688 h title-deduped. The radio loop (3 stations, target 200 h) adds news/talk diversity, not needed volume.",
+  "Before transcribing remote-ilo-asr-rss-new-v1 or remote-ilo-asr-rss-v2, drop the 261 duplicate TTB recordings listed in acquire-ilo-rss-v2/ttb_dedup.json (duplicate_recording_ids = recording_id). The running rss-v1 plan still contains 7.7 h of lessons whose book compilation is also in the pool (about 3% double transcription); left as is because the plan is frozen.",
+  "Verify bombo-laoag: accepted on gemini-3.5-flash-lite output (3/3 Ilocano, but one-word excerpts). Re-check one snippet with gemini-3.8-flash after its 08:00 UTC reset (at most 5 requests/day rule). Also check that aksyon-radyo-laoag and bombo-laoag are not one simulcast (both carried the same scholarship story); the loop records them at the same time, so a cross-correlation check is possible.",
+  "Probe stations (rpn-dzbs-baguio, bombo-baguio, bombo-la-union, bombo-cauayan, aksyon-radyo-la-union) sounded Tagalog or music on Saturday 19:30 PHT. Morning probes (07:00-08:00 PHT, 29-30 Nov) land in radio-ilo-test-v1; run radio_snippets.py + radio_lid.py (flash-lite, expected-language prompt, read the excerpts) and add any Ilocano-talk station to radio-ilo-v1 (touch radio-ilo-v1/STOP, then relaunch coord/radio_loop.py with the longer --stations list).",
+  "The brief's 'stalled' rss-new run had finished on 2026-11-23 16:50 UTC: remote-ilo-asr-rss-new-v1 is frozen and PCM-audited (108,052 clips, 86.449 padded h, input.jsonl + selection.json is the complete frozen layout, same as rss-v1). Its claim job:rss-new-2026-11-23 expired without a release note. It is the next Gemini pool after rss-v1.",
+  "flash-lite LID labels are low-trust (coordinator found it confusing Hiligaynon with Ilocano). Here they mostly confirm known Ilocano programmes; the transcripts were checked by reading for Ilocano function words (40 of 40 rows Ilocano or English).",
+  "Radio and acquire-v2 audio still need import/prepare/VAD: acquire-v2 is chained in acquire_v2.sh; radio-ilo-v1 has no processing job yet (import_media --radio-root radio-ilo-v1 --language ilo, then prepare/VAD), to run after the capture campaign.",
+  "Shared module: commit the Mac tree's validate_lid_record in curation/schema.py (dwnd's committed schema.py does not check lid records; build_gemini_manifest.py checks them itself).",
+  "More TV Patrol Ilocos: the 300-candidate discovery inventory is exhausted (318 recordings, 159.5 h). Further discovery or downloads need yt-dlp on dwnd (not installed) or the slow Mac link (about 60-85 KB/s to dwnd); coordinator call.",
+  "AWR Ilocano (144 h) and TV Patrol may also contain re-broadcasts; only exact-file and exact-PCM duplicates are removed so far. Acoustic near-duplicate checks remain open."
+ ]
+}
