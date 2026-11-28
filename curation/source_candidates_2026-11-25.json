@@ -1,0 +1,1148 @@
+{
+  "snapshot_at": "2026-11-25",
+  "status": "discovery_only_not_download_ready",
+  "scope": "New source candidates found on 2026-11-25. Nothing here was downloaded. Languages are provisional until checked from audio. Entries are not read by collect/acquire commands.",
+  "method": {
+    "podcasts": "Apple podcast directory and Spreaker keyword search (86 keywords, 3,606 feeds, 3,440 parsed), minus feeds already in *sources.json; shortlisted by title, then feed facts measured",
+    "radio": "radio-browser.info, onlineradiobox, zeno.fm and worldradiomap listings; each URL retested with an 8 second fetch",
+    "datasets": "Hugging Face, Common Voice, archive.org, Commons, language archives; top entries rechecked through the HF API"
+  },
+  "live_radio_verified": [
+    {
+      "source_id": "brigada-naga",
+      "kind": "live_radio",
+      "station": "Brigada News FM Naga",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://18.141.67.248:8052/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "brigada-daet",
+      "kind": "live_radio",
+      "station": "Brigada News FM Daet",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "news-talk; Camarines Norte, expect Tagalog mix",
+      "source_url": "http://18.141.67.248:8046/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "idol-fm-naga",
+      "kind": "live_radio",
+      "station": "Idol FM 105.5 Naga",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "news, talk",
+      "source_url": "https://edge.mixlr.com/channel/gtqpn",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "radyo-gwapito-naga",
+      "kind": "live_radio",
+      "station": "Radyo Gwapito 105.5 Naga",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "music, news",
+      "source_url": "https://stream.zeno.fm/b1vknfz1yedvv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "bicol-star-teleradyo",
+      "kind": "live_radio",
+      "station": "Bicol Star Teleradyo",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "content not checked",
+      "source_url": "https://stream.zeno.fm/mtrvvy0grtvvv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "radyo-oragon-catanduanes",
+      "kind": "live_radio",
+      "station": "Radyo Oragon Catanduanes",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "content not checked",
+      "source_url": "https://stream.zeno.fm/cx17fn5p6x8uv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "dwaq-good-news-legazpi",
+      "kind": "live_radio",
+      "station": "DWAQ Good News Radio Legazpi",
+      "candidate_language": "bik",
+      "language_verified": false,
+      "format_note": "religious; language not stated",
+      "source_url": "https://stream.zeno.fm/ffujhplczsstv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "aksyon-radyo-iloilo",
+      "kind": "live_radio",
+      "station": "Aksyon Radyo Iloilo DYOK 720",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://148.251.43.149:8213/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "brigada-bacolod",
+      "kind": "live_radio",
+      "station": "Brigada News FM Bacolod",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://18.141.67.248:8038/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "brigada-roxas",
+      "kind": "live_radio",
+      "station": "Brigada News FM Roxas",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news-talk; Capiznon mix",
+      "source_url": "http://18.141.67.248:8076/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "rpn-dykb-bacolod",
+      "kind": "live_radio",
+      "station": "RPN DYKB Radyo Ronda Bacolod",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://88.198.70.25:8251/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "adg-iloilo",
+      "kind": "live_radio",
+      "station": "ADG Iloilo AM 1053",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "Catholic; 24 kbps AAC",
+      "source_url": "http://us1.amfmph.com:8810/live",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "radyo-bandera-iloilo",
+      "kind": "live_radio",
+      "station": "Radyo Bandera Sweet FM Iloilo",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news plus music",
+      "source_url": "http://209.126.124.126:8647/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "radyo-bandera-bacolod",
+      "kind": "live_radio",
+      "station": "Radyo Bandera Sweet FM Bacolod",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news plus music",
+      "source_url": "http://209.126.124.126:8572/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "radyo-bandera-capiz",
+      "kind": "live_radio",
+      "station": "Radyo Bandera Sweet FM Capiz",
+      "candidate_language": "hil",
+      "language_verified": false,
+      "format_note": "news plus music",
+      "source_url": "http://209.126.124.126:8584/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "aksyon-radyo-laoag",
+      "kind": "live_radio",
+      "station": "Aksyon Radyo Laoag",
+      "candidate_language": "ilo",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://5.9.13.39:8136/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "aksyon-radyo-la-union",
+      "kind": "live_radio",
+      "station": "Aksyon Radyo La Union",
+      "candidate_language": "ilo",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://176.9.76.61:8004/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "brigada-cauayan",
+      "kind": "live_radio",
+      "station": "Brigada News FM Cauayan",
+      "candidate_language": "ilo",
+      "language_verified": false,
+      "format_note": "news-talk; Filipino mix",
+      "source_url": "http://18.141.67.248:8044/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "rpn-dzbs-baguio",
+      "kind": "live_radio",
+      "station": "RPN DZBS Baguio",
+      "candidate_language": "ilo",
+      "language_verified": false,
+      "format_note": "news-talk; Filipino mix",
+      "source_url": "http://88.198.70.25:8169/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "amianan-laoag",
+      "kind": "live_radio",
+      "station": "Amianan Broadcasting Network 96.5 Laoag",
+      "candidate_language": "ilo",
+      "language_verified": false,
+      "format_note": "talk share unknown",
+      "source_url": "https://stream.zeno.fm/vkm1e1y2f3quv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "rmn-dyhp-cebu",
+      "kind": "live_radio",
+      "station": "DYHP RMN Cebu 612",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "https://de3.amfmph.com/ssl/rmncebu?mp=/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "aksyon-radyo-cebu",
+      "kind": "live_radio",
+      "station": "Aksyon Radyo Cebu DYRC",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://5.9.13.39:8110/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "aksyon-radyo-davao",
+      "kind": "live_radio",
+      "station": "Aksyon Radyo Davao",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://5.9.13.39:8140/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "brigada-cebu",
+      "kind": "live_radio",
+      "station": "Brigada News FM Cebu",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://18.141.67.248:8026/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "brigada-davao",
+      "kind": "live_radio",
+      "station": "Brigada News FM Davao",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://18.141.67.248:8004/stream/1/",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "rpn-dykc-cebu",
+      "kind": "live_radio",
+      "station": "RPN DYKC Cebu 675",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "http://88.198.70.25:8236/stream",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "rmn-dxdc-davao",
+      "kind": "live_radio",
+      "station": "RMN DXDC Davao 621",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "https://livestream.rmn.ph/dxdcdavao",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "dywc-dumaguete",
+      "kind": "live_radio",
+      "station": "DYWC Radyo Bandilyo Dumaguete",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "Catholic",
+      "source_url": "https://stream.zeno.fm/y44vjussapdvv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "dytr-bohol",
+      "kind": "live_radio",
+      "station": "DYTR Bohol",
+      "candidate_language": "ceb",
+      "language_verified": false,
+      "format_note": "Boholano Cebuano",
+      "source_url": "https://stream.zeno.fm/gg1zav3tnywuv",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "radyo-pilipinas-1",
+      "kind": "live_radio",
+      "station": "Radyo Pilipinas 1 DZRB 738",
+      "candidate_language": "fil",
+      "language_verified": false,
+      "format_note": "state news-talk",
+      "source_url": "http://58.97.187.52:8000/rp1",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    },
+    {
+      "source_id": "dzrh",
+      "kind": "live_radio",
+      "station": "DZRH Manila",
+      "candidate_language": "fil",
+      "language_verified": false,
+      "format_note": "news-talk",
+      "source_url": "https://azura.dzrh.com.ph/listen/dzrh_manila/radio.mp3",
+      "evidence_url": "https://www.radio-browser.info/ (country PH) and https://onlineradiobox.com/ph/ listings",
+      "stream_check": "HTTP 200 with audio content type, 2026-11-25 17:01 UTC (01:01 PHT)",
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      }
+    }
+  ],
+  "live_radio_unverified": [
+    {
+      "station": "Bombo Radyo Naga DZNG",
+      "candidate_language": "bik",
+      "candidate_urls": [
+        "https://stream.zeno.fm/4byxf2w0xy5tv",
+        "https://stream.zeno.fm/gtrah2w0xy5tv",
+        "https://stream.zenolive.com/a0zn713mz9duv"
+      ],
+      "status": "503 at 00:30-01:01 PHT; retest 05:00-21:00 PHT"
+    },
+    {
+      "station": "Bombo Radyo Legazpi DZLG",
+      "candidate_language": "bik",
+      "candidate_urls": [
+        "https://stream.zeno.fm/nat7e3g0xy5tv",
+        "https://stream.zeno.fm/y073g3g0xy5tv",
+        "https://stream.zenolive.com/u0uugg5mz9duv"
+      ],
+      "status": "503 overnight; retest in daytime"
+    },
+    {
+      "station": "Radyo Pilipinas Naga DWRB, Albay DWJS, Virac DZVC, Iloilo DYLL, Laoag DWFB, Tuguegarao DWPE, Cebu DYMR",
+      "candidate_language": "bik/hil/ilo/ceb with Filipino",
+      "candidate_urls": [
+        "http://54.179.27.7:8000/dwrb",
+        "http://54.179.27.7:8000/dwjs",
+        "http://54.179.27.7:8000/dzvc",
+        "http://54.179.27.7:8000/dyl",
+        "http://54.179.27.7:8000/dwfb",
+        "http://54.179.27.7:8000/dwpe",
+        "http://54.179.27.7:8000/dymr"
+      ],
+      "status": "host did not answer from the Mac or the research agent; listed on radiopilipinas.net/stations.php, whose official status is unconfirmed"
+    },
+    {
+      "station": "DWNX RMN Naga",
+      "candidate_language": "bik",
+      "candidate_urls": [
+        "https://livestream.rmn.ph/dwnxnaga"
+      ],
+      "status": "404; mount absent"
+    },
+    {
+      "station": "Bombo Radyo Laoag, Dagupan, Tuguegarao, Cauayan, La Union, Baguio",
+      "candidate_language": "ilo",
+      "candidate_urls": [
+        "https://stream.zeno.fm/ue5ktmr7vy5tv",
+        "https://stream.zeno.fm/kxdz9k81wy5tv",
+        "https://stream.zeno.fm/uxam94zzxy5tv",
+        "https://stream.zeno.fm/anh7uyrzxy5tv",
+        "https://stream.zeno.fm/8fnxdgxzxy5tv",
+        "https://stream.zeno.fm/651x4ms7vy5tv"
+      ],
+      "status": "503 overnight; retest in daytime"
+    },
+    {
+      "station": "Bombo Radyo Cebu, Davao, Butuan, Cagayan de Oro, General Santos",
+      "candidate_language": "ceb",
+      "candidate_urls": [
+        "https://stream.zeno.fm/q4f0ws6zxy5tv",
+        "https://stream.zeno.fm/qmg32120xy5tv",
+        "https://stream.zeno.fm/4kvkb710xy5tv",
+        "https://stream.zeno.fm/cb9g7czzxy5tv",
+        "https://stream.zeno.fm/80my2n9zxy5tv"
+      ],
+      "status": "503 overnight; retest in daytime"
+    },
+    {
+      "station": "FEBC DYVS 1233 Bacolod",
+      "candidate_language": "hil",
+      "candidate_urls": [
+        "http://icecast.eradioportal.com:8000/febc_dyvs"
+      ],
+      "status": "mount absent at check"
+    },
+    {
+      "station": "DYRF Radio Fuerza 1215 Cebu",
+      "candidate_language": "ceb",
+      "candidate_urls": [
+        "https://stream.zeno.fm/4f1d901rqy5tv"
+      ],
+      "status": "off at check"
+    }
+  ],
+  "podcast_feeds": [
+    {
+      "id": "ttb-cebuano",
+      "language": "ceb",
+      "url": "https://cmp.thruthebible.io/v1/feeds/studies/ceb?feedAudioFormat=CSA&sort=teaching_order&order=ASC&offset=0&enrich=true&limit=2000",
+      "feed_title": "TTB Cebuano Pagtuon sa Bibliya (Cebuano)",
+      "description": "Bible teaching, same programme family as ttb-ilokano",
+      "episodes": 1421,
+      "feed_estimated_hours": 558.7,
+      "hours_basis": "bytes@128k",
+      "first_item": "2020-01-01",
+      "latest_item": "2023-11-21",
+      "feed_reported_language": "ceb",
+      "feed_copyright": "",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "Feed has no durations; hours estimated from enclosure bytes at 128 kbps, so treat as rough."
+    },
+    {
+      "id": "balaan-nga-bibliya-cebuano",
+      "language": "ceb",
+      "url": "https://feed.pod.co/bible-cebuano?limit=2000",
+      "feed_title": "Balaan nga Bibliya - Cebuano (Cebuano)",
+      "description": "Read scripture",
+      "episodes": 1188,
+      "feed_estimated_hours": 109.5,
+      "hours_basis": "itunes:duration",
+      "first_item": "2026-06-25",
+      "latest_item": "2026-06-27",
+      "feed_reported_language": "tl-PH",
+      "feed_copyright": "2026 International Scripture Ministries",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "Read speech, likely one or few readers."
+    },
+    {
+      "id": "bisaya-podcasts-ph",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/546e1190/podcast/rss",
+      "feed_title": "Bisaya Podcasts PH",
+      "description": "Conversation",
+      "episodes": 34,
+      "feed_estimated_hours": 55.1,
+      "hours_basis": "itunes:duration",
+      "first_item": "2021-03-29",
+      "latest_item": "2022-03-22",
+      "feed_reported_language": "en-ph",
+      "feed_copyright": "Bisaya_Podcast_PH",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "crosseyed-gary-monton",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/11a4809c/podcast/rss",
+      "feed_title": "Crosseyed ",
+      "description": "Talk; author field says Bisaya",
+      "episodes": 140,
+      "feed_estimated_hours": 127.5,
+      "hours_basis": "itunes:duration",
+      "first_item": "2021-01-18",
+      "latest_item": "2025-08-16",
+      "feed_reported_language": "en",
+      "feed_copyright": "Gary Monton | Bisaya Podcast",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "Descriptions are in English; Cebuano share unknown."
+    },
+    {
+      "id": "pagkatinon-an-sa-biblia",
+      "language": "ceb",
+      "url": "https://www.foundationsforfreedom.net/Podcasts/Languages/BFF_Cebuano_Visaya_Discipleship.xml",
+      "feed_title": "Cebuano / Bisaya: Pagkatinon-an sa Biblia",
+      "description": "Bible teaching; feed language tag ceb",
+      "episodes": 22,
+      "feed_estimated_hours": 23.5,
+      "hours_basis": "itunes:duration",
+      "first_item": "2013-04-15",
+      "latest_item": "2014-11-04",
+      "feed_reported_language": "ceb",
+      "feed_copyright": "2026 Paul J. Bucknell",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "that-kind-of-thing-bisaya",
+      "language": "ceb",
+      "url": "https://www.spreaker.com/show/5404985/episodes/feed",
+      "feed_title": "That Kind of Thing - A Bisaya Podcast",
+      "description": "Conversation",
+      "episodes": 38,
+      "feed_estimated_hours": 21.3,
+      "hours_basis": "itunes:duration",
+      "first_item": "2021-11-27",
+      "latest_item": "2023-02-22",
+      "feed_reported_language": "en",
+      "feed_copyright": "Copyright Cromwell Ken",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "bisaya-in-america",
+      "language": "ceb",
+      "url": "https://www.spreaker.com/show/4578964/episodes/feed",
+      "feed_title": "Bisaya In America",
+      "description": "Conversation",
+      "episodes": 48,
+      "feed_estimated_hours": 19.0,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-09-13",
+      "latest_item": "2024-12-15",
+      "feed_reported_language": "en",
+      "feed_copyright": "Copyright Genie H",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "Diaspora; expect English."
+    },
+    {
+      "id": "sunday-mass-readings-cebuano",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/c9d6d534/podcast/rss",
+      "feed_title": "Sunday Mass Readings in Cebuano",
+      "description": "Read scripture",
+      "episodes": 211,
+      "feed_estimated_hours": 16.9,
+      "hours_basis": "itunes:duration",
+      "first_item": "2022-11-16",
+      "latest_item": "2026-11-23",
+      "feed_reported_language": "fil",
+      "feed_copyright": "Ben",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "bored-bisayas",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/d699b84/podcast/rss",
+      "feed_title": "Bored Bisayas",
+      "description": "Conversation",
+      "episodes": 15,
+      "feed_estimated_hours": 15.3,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-05-17",
+      "latest_item": "2021-08-15",
+      "feed_reported_language": "en",
+      "feed_copyright": "Bored Bisayas",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "bisaya-thoughts",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/105e3e328/podcast/rss",
+      "feed_title": "Bisaya Thoughts",
+      "description": "Conversation",
+      "episodes": 10,
+      "feed_estimated_hours": 7.7,
+      "hours_basis": "itunes:duration",
+      "first_item": "2025-06-07",
+      "latest_item": "2026-01-24",
+      "feed_reported_language": "fil",
+      "feed_copyright": "Phil Andrew",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "banha-istorya-ug-uban-pa",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/b87ab8a0/podcast/rss",
+      "feed_title": "BANHA | Istorya Ug Uban Pa - Bisaya Podcast",
+      "description": "Conversation",
+      "episodes": 7,
+      "feed_estimated_hours": 5.5,
+      "hours_basis": "itunes:duration",
+      "first_item": "2022-09-19",
+      "latest_item": "2026-10-14",
+      "feed_reported_language": "fil",
+      "feed_copyright": "Danrev Tipdas",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "sugboanon-nga-bibliya",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/503cb004/podcast/rss",
+      "feed_title": "Sugboanon (Cebuano) nga Bibliya",
+      "description": "Read scripture",
+      "episodes": 43,
+      "feed_estimated_hours": 4.7,
+      "hours_basis": "itunes:duration",
+      "first_item": "2021-03-07",
+      "latest_item": "2021-09-23",
+      "feed_reported_language": "tl",
+      "feed_copyright": "Maria Chona Gabotero Labrador",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": ""
+    },
+    {
+      "id": "lighthouse-davao",
+      "language": "ceb",
+      "url": "https://www.spreaker.com/show/5925669/episodes/feed",
+      "feed_title": "Lighthouse Christian Fellowship Davao",
+      "description": "Church sermons, Davao",
+      "episodes": 336,
+      "feed_estimated_hours": 272.2,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-06-21",
+      "latest_item": "2026-11-22",
+      "feed_reported_language": "en",
+      "feed_copyright": "Lighthouse Davao",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Cebuano share unknown. Sample before acquiring."
+    },
+    {
+      "id": "victory-dumaguete",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/23804ea4/podcast/rss",
+      "feed_title": "Victory Dumaguete Podcast",
+      "description": "Church sermons, Dumaguete",
+      "episodes": 304,
+      "feed_estimated_hours": 193.8,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-05-27",
+      "latest_item": "2026-09-10",
+      "feed_reported_language": "en",
+      "feed_copyright": "Victory Dumaguete",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Cebuano share unknown. Sample before acquiring."
+    },
+    {
+      "id": "victory-davao",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/51b4e884/podcast/rss",
+      "feed_title": "Victory Davao Podcast",
+      "description": "Church sermons, Davao",
+      "episodes": 196,
+      "feed_estimated_hours": 172.9,
+      "hours_basis": "itunes:duration",
+      "first_item": "2021-03-15",
+      "latest_item": "2026-11-22",
+      "feed_reported_language": "en",
+      "feed_copyright": "Victory Davao",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Cebuano share unknown. Sample before acquiring."
+    },
+    {
+      "id": "bradford-church-cebu",
+      "language": "ceb",
+      "url": "https://anchor.fm/s/18501a50/podcast/rss",
+      "feed_title": "Bradford Church Podcast",
+      "description": "Church sermons, Cebu",
+      "episodes": 204,
+      "feed_estimated_hours": 163.6,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-03-30",
+      "latest_item": "2024-05-13",
+      "feed_reported_language": "en",
+      "feed_copyright": "Bradford Church Cebu",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Cebuano share unknown. Sample before acquiring."
+    },
+    {
+      "id": "bible-baptist-davao",
+      "language": "ceb",
+      "url": "https://www.sermonaudio.com/rss_source.asp?sourceid=bbcdavao",
+      "feed_title": "Bible Baptist Church Davao",
+      "description": "Church sermons, Davao",
+      "episodes": 100,
+      "feed_estimated_hours": 99.9,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-08-19",
+      "latest_item": "2021-10-24",
+      "feed_reported_language": "en",
+      "feed_copyright": "Bible Baptist Church Davao",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Cebuano share unknown. Sample before acquiring."
+    },
+    {
+      "id": "the-way-church-iloilo",
+      "language": "hil",
+      "url": "https://feeds.redcircle.com/8e3a299f-92a4-42b3-8fd0-d8f90f617344",
+      "feed_title": "The Way Church Iloilo",
+      "description": "Church sermons, Iloilo",
+      "episodes": 221,
+      "feed_estimated_hours": 223.2,
+      "hours_basis": "itunes:duration",
+      "first_item": "2022-07-29",
+      "latest_item": "2026-11-10",
+      "feed_reported_language": "en-US",
+      "feed_copyright": "All rights reserved.",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Hiligaynon share unknown. Sample before acquiring."
+    },
+    {
+      "id": "ikthus-bacolod",
+      "language": "hil",
+      "url": "https://anchor.fm/s/33865690/podcast/rss",
+      "feed_title": "Ikthus Bacolod",
+      "description": "Church sermons, Bacolod",
+      "episodes": 41,
+      "feed_estimated_hours": 9.5,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-10-21",
+      "latest_item": "2020-11-30",
+      "feed_reported_language": "en",
+      "feed_copyright": "Ikthus Bacolod",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English titles; Hiligaynon share unknown."
+    },
+    {
+      "id": "sugilanon-negrosanon",
+      "language": "hil",
+      "url": "https://anchor.fm/s/366ac238/podcast/rss",
+      "feed_title": "Sugilanon",
+      "description": "Talk",
+      "episodes": 4,
+      "feed_estimated_hours": 5.3,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-09-13",
+      "latest_item": "2020-09-20",
+      "feed_reported_language": "en",
+      "feed_copyright": "Negrosanon Young Leaders Institute Inc",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "English descriptions; language unknown."
+    },
+    {
+      "id": "basahon-an-biblia",
+      "language": "bik",
+      "url": "https://anchor.fm/s/394cfe1c/podcast/rss",
+      "feed_title": "BASAHON AN BIBLIA, Sarong Kapitulo kada Aldaw",
+      "description": "Read scripture, Central Bikol; same producer as bikol-mass-readings",
+      "episodes": 21,
+      "feed_estimated_hours": 3.6,
+      "hours_basis": "itunes:duration",
+      "first_item": "2020-09-30",
+      "latest_item": "2026-01-14",
+      "feed_reported_language": "tl",
+      "feed_copyright": "an Tataramon",
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "Small."
+    },
+    {
+      "id": "awr-tagalog",
+      "language": "fil",
+      "url": "https://podcasts.awr.org/xml/xmliTunes/TGLMA_VOH.xml",
+      "description": "Adventist World Radio Tagalog, same family as awr-hiligaynon",
+      "episodes": 298,
+      "feed_estimated_hours": null,
+      "language_verified": false,
+      "rights": {
+        "training": "unknown",
+        "commercial": "unknown",
+        "redistribution": "unknown"
+      },
+      "note": "298 items; durations not measured."
+    }
+  ],
+  "open_datasets": [
+    {
+      "id": "worldspeech-tl-ph",
+      "language": "fil",
+      "url": "https://huggingface.co/datasets/disco-eth/WorldSpeech",
+      "config": "tl_ph",
+      "hours": 219.0,
+      "speech": "House of Representatives proceedings; expect English and Taglish",
+      "transcripts": "human plus ASR",
+      "license": "cc-by-nc-4.0",
+      "checked": "HF API and card, 2026-11-25"
+    },
+    {
+      "id": "voxlingua107-tl",
+      "language": "fil",
+      "url": "https://cs.taltech.ee/staff/tanel.alumae/data/voxlingua107/tl.zip",
+      "hours": 93,
+      "speech": "YouTube segments",
+      "transcripts": "none",
+      "license": "CC BY 4.0 on the collection; copyright stays with original owners",
+      "checked": "collection page, 2026-11-25"
+    },
+    {
+      "id": "voxlingua107-ceb",
+      "language": "ceb",
+      "url": "https://cs.taltech.ee/staff/tanel.alumae/data/voxlingua107/ceb.zip",
+      "hours": 6,
+      "speech": "YouTube segments",
+      "transcripts": "none",
+      "license": "as above",
+      "checked": "collection page, 2026-11-25"
+    },
+    {
+      "id": "fleurs-ceb-fil",
+      "language": "ceb,fil",
+      "url": "https://huggingface.co/datasets/google/fleurs",
+      "config": "ceb_ph, fil_ph",
+      "hours": "about 12 train (ceb), about 8 train (fil); agent estimate from clip counts",
+      "speech": "read sentences",
+      "transcripts": "yes",
+      "license": "cc-by-4.0",
+      "checked": "HF API (configs and licence); hours not rechecked"
+    },
+    {
+      "id": "grn-mms-ulab",
+      "language": "bik,hil,ilo,ceb,fil",
+      "url": "https://huggingface.co/datasets/espnet/mms_ulab_v2",
+      "hours": "Global Recordings Network programmes: about 1 (Bicol), 3 (Hiligaynon), 3 (Ilocano), 4 (Cebuano), 10 (Tagalog), as listed on globalrecordings.net per the research agent; not rechecked",
+      "speech": "scripted Bible teaching; some hymns",
+      "transcripts": "none",
+      "license": "cc-by-nc-sa-4.0",
+      "checked": "HF API (licence); per-language hours not rechecked"
+    },
+    {
+      "id": "silencio-cebuano-sample",
+      "language": "ceb",
+      "url": "https://huggingface.co/datasets/SilencioNetwork/cebuano-speech",
+      "hours": 3.48,
+      "speech": "spontaneous, 15 speakers",
+      "transcripts": "human, word-aligned",
+      "license": "cc-by-nc-4.0",
+      "checked": "HF API (licence); hours from agent"
+    }
+  ],
+  "needs_permission_or_payment": [
+    {
+      "id": "fcbh-new-testaments",
+      "language": "bik,hil,ilo,ceb,fil",
+      "hours": "about 20-24 each (CMU Wilderness alignments: BCLBPV 19.7, HILHPV 23.9, ILORPV 22.5, CEBRPV 21.8, TGLPBS 19.5)",
+      "blocker": "Faith Comes By Hearing terms forbid offline download; needs written permission"
+    },
+    {
+      "id": "bikol-multilingual-corpus",
+      "language": "bik",
+      "hours": "more than 175 (spontaneous home speech)",
+      "blocker": "unpublished; child data; request to the author (L. Zubiri)"
+    },
+    {
+      "id": "open-bible-cebuano-audio",
+      "language": "ceb",
+      "hours": "whole Bible; not stated",
+      "blocker": "CC BY-SA 4.0 but no files posted yet on open.bible"
+    },
+    {
+      "id": "iarpa-babel",
+      "language": "ceb,fil",
+      "hours": "about 191 (Cebuano), 213 (Tagalog), telephone",
+      "blocker": "LDC licence and fee"
+    }
+  ],
+  "checked_and_empty": [
+    "Common Voice 27.0, Meta Omnilingual ASR Corpus and YODAS have none of the five languages",
+    "Thru the Bible feed exists only for Cebuano and Ilokano (hil, bcl, tgl feeds are empty)",
+    "Adventist World Radio has no Cebuano or Bikol feed at the tested names",
+    "Government sites (PIA, Senate, House, RTVM, PBS) refuse automated fetches; no DepEd lesson-audio library found",
+    "archive.org and Mixcloud hold almost only music for these languages"
+  ]
+}
