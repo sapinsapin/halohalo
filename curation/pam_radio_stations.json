@@ -6,5 +6,7 @@
   {"id": "radio-libertas-pampanga", "url": "https://stream.zeno.fm/9td2da86gg8uv", "source_page": "https://www.radio-browser.info/ (Radio Libertas Pampanga, Holy Cross College Pampanga)", "language": "pam"},
   {"id": "channel-a-arayat", "url": "https://stream.zeno.fm/0u5t2mwu3zntv", "source_page": "https://onlineradiobox.com/ph/channelamedia/ (channel A media, Arayat, Pampanga; variety)", "language": "pam"},
   {"id": "hot-fm-dwcl", "url": "http://148.251.43.231:8162/stream", "source_page": "https://www.radio-browser.info/ (92.7 Hot FM DWCL San Fernando; same URL also listed as Love Radio Tarlac; tags music,opm)", "language": "pam"},
-  {"id": "dztc-tarlac", "url": "http://uk19freenew.listen2myradio.com:3965/", "source_page": "https://www.radio-browser.info/ and https://onlineradiobox.com/ph/dztc/ (DZTC 828 Radyo Pilipino Tarlac; Tarlac is mixed pam/ilo/tgl/pag)", "language": "pam"}
+  {"id": "dztc-tarlac", "url": "http://uk19freenew.listen2myradio.com:3965/", "source_page": "https://www.radio-browser.info/ and https://onlineradiobox.com/ph/dztc/ (DZTC 828 Radyo Pilipino Tarlac; Tarlac is mixed pam/ilo/tgl/pag)", "language": "pam"},
+  {"id": "radyo-guagua-999", "url": "https://stream.zeno.fm/bxrs50dtumwtv", "source_page": "https://zeno.fm/radio/radyo-guagua-99-9fm/ (Radyo Guagua 99.9 FM, Guagua, Pampanga; zeno 5XX on 2026-11-28 19:40 PHT, retest by day)", "language": "pam"},
+  {"id": "newsline-cl-1031-zeno", "url": "https://stream.zeno.fm/5pw0cgc9k5zuv", "source_page": "https://zeno.fm/radio/newsline-central-luzon-103-1-fm/ (zeno mount of Newsline Central Luzon 103.1; 5XX on 2026-11-28 19:40 PHT, retest by day)", "language": "pam"}
 ]
