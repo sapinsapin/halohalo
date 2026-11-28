@@ -2,8 +2,13 @@
   "language": "fil",
   "hours": {
     "target_raw": 500,
-    "raw_acquired": null,
-    "note": "about 458 h raw: Mac taglish RSS 233 h + acquire-fil-rss-v1 225.3 h; radio adds variety"
+    "raw_acquired": 639.29,
+    "note": "above 500 h; radio only for variety",
+    "raw_by_kind": {
+      "rss": 638.95,
+      "radio_tests": 0.33
+    },
+    "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28"
   },
   "jobs": [
     {
@@ -22,7 +27,7 @@
       "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-fil-v1/loop_status.json'"
     }
   ],
-  "updated_at": "2026-11-28T12:24:56+00:00",
+  "updated_at": "2026-11-28T12:31:17+00:00",
   "owner": "claude (coordinator)",
   "repo_commit": "d012659"
 }
