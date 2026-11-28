@@ -42,7 +42,7 @@ def add_raw(sha, key, duration, source_id, kind, root):
 
 def ledger(path, root):
     db = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
-    for sid, iid, sha, dur in db.execute("SELECT source_id,id,sha256,duration FROM items WHERE status IN ('downloaded','remote')"):
+    for sid, iid, sha, dur in db.execute("SELECT source_id,id,sha256,duration FROM items WHERE status IN ('downloaded','remote','previously_prepared')"):
         add_raw(sha, 'rss:' + iid, dur, sid, 'rss', root)
     db.close()
 
@@ -125,7 +125,7 @@ def main():
                 if not (r.get('sentence') or '').strip():
                     continue
                 n = node_for(r)
-                if n is None:
+                if n is None or n not in groups:
                     unmatched[f] += r['duration'] / 3600; continue
                 trans[kind][n].append((float(r['start']), float(r['end'])))
     def union_h(iv):
