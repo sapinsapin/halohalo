@@ -1,0 +1,533 @@
+[
+ {
+  "id": "ttb-cebuano",
+  "url": "https://cmp.thruthebible.io/v1/feeds/studies/ceb?feedAudioFormat=CSA&sort=teaching_order&order=ASC&offset=0&enrich=true&limit=2000",
+  "language": "ceb",
+  "description": "Feed has no durations; hours estimated from enclosure bytes at 128 kbps, so treat as rough.",
+  "evidence_url": "https://cmp.thruthebible.io/v1/feeds/studies/ceb?feedAudioFormat=CSA&sort=teaching_order&order=ASC&offset=0&enrich=true&limit=2000",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "2/5 samples Cebuano Bible teaching, 3/5 music at the 240 s offset; check the music share before bulk use",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "none",
+     "audio_type": "music_or_singing",
+     "excerpt": ""
+    },
+    {
+     "k": "3",
+     "lid": "none",
+     "audio_type": "music_or_singing",
+     "excerpt": ""
+    },
+    {
+     "k": "4",
+     "lid": "none",
+     "audio_type": "music_or_singing",
+     "excerpt": ""
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 1421,
+  "feed_listed_hours": 0.0,
+  "feed_bytes_hours_128k": 558.7
+ },
+ {
+  "id": "balaan-nga-bibliya-cebuano",
+  "url": "https://feed.pod.co/bible-cebuano?limit=2000",
+  "language": "ceb",
+  "description": "Read speech, likely one or few readers.",
+  "evidence_url": "https://feed.pod.co/bible-cebuano?limit=2000",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano read scripture, 1/5 a station promo; read speech, few readers",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "hil",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 1188,
+  "feed_listed_hours": 109.5,
+  "feed_bytes_hours_128k": 109.7
+ },
+ {
+  "id": "bisaya-podcasts-ph",
+  "url": "https://anchor.fm/s/546e1190/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/546e1190/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "5/5 Cebuano conversation with English code-switching",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 34,
+  "feed_listed_hours": 55.1,
+  "feed_bytes_hours_128k": 54.9
+ },
+ {
+  "id": "crosseyed-gary-monton",
+  "url": "https://anchor.fm/s/11a4809c/podcast/rss",
+  "language": "ceb",
+  "description": "Descriptions are in English; Cebuano share unknown.",
+  "evidence_url": "https://anchor.fm/s/11a4809c/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano conversation (English code-switching), 1/5 mixed",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "fil",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 140,
+  "feed_listed_hours": 127.5,
+  "feed_bytes_hours_128k": 124.7
+ },
+ {
+  "id": "that-kind-of-thing-bisaya",
+  "url": "https://www.spreaker.com/show/5404985/episodes/feed",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://www.spreaker.com/show/5404985/episodes/feed",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "3/5 Cebuano with heavy English code-switching, 2/5 English-led",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "eng",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "eng",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 38,
+  "feed_listed_hours": 21.3,
+  "feed_bytes_hours_128k": 21.3
+ },
+ {
+  "id": "sunday-mass-readings-cebuano",
+  "url": "https://anchor.fm/s/c9d6d534/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/c9d6d534/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "5/5 Cebuano read liturgy; readings repeat across years, expect exact and near duplicates",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 211,
+  "feed_listed_hours": 16.9,
+  "feed_bytes_hours_128k": 20.7
+ },
+ {
+  "id": "bisaya-thoughts",
+  "url": "https://anchor.fm/s/105e3e328/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/105e3e328/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano with English code-switching, 1/5 no speech",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "none",
+     "audio_type": "no_speech",
+     "excerpt": ""
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 10,
+  "feed_listed_hours": 7.7,
+  "feed_bytes_hours_128k": 15.8
+ },
+ {
+  "id": "banha-istorya-ug-uban-pa",
+  "url": "https://anchor.fm/s/b87ab8a0/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/b87ab8a0/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "5/5 Cebuano conversation",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 7,
+  "feed_listed_hours": 5.5,
+  "feed_bytes_hours_128k": 5.5
+ },
+ {
+  "id": "sugboanon-nga-bibliya",
+  "url": "https://anchor.fm/s/503cb004/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/503cb004/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano read scripture, 1/5 English",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "eng",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "[removed]"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 43,
+  "feed_listed_hours": 4.7,
+  "feed_bytes_hours_128k": 4.7
+ }
+]
