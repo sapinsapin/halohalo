@@ -1,0 +1,36 @@
+{
+  "language": "bik",
+  "hours": {
+    "target_raw": 500,
+    "raw_acquired": null,
+    "note": "on-demand Bikol exhausted (remote-bik-asr-rss-v1 108.6 padded h); radio is the only lever"
+  },
+  "jobs": [
+    {
+      "name": "radio-probe-bik-2026-11-29",
+      "host": "dwnd",
+      "output": "curation/outputs/radio-probe-bik-2026-11-29",
+      "claim": "data:radio-probe-bik-2026-11-29",
+      "stations": [
+        "bombo-naga",
+        "bombo-legazpi",
+        "brigada-naga",
+        "brigada-daet",
+        "bicol-star-teleradyo",
+        "radyo-oragon-catanduanes"
+      ],
+      "window_pht": "05-12",
+      "chunk_s": 1800,
+      "target_h": 12,
+      "state": "waiting for 05:00 PHT",
+      "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-probe-bik-2026-11-29/loop_status.json'"
+    }
+  ],
+  "open_questions": [
+    "Bombo Naga/Legazpi aired Tagalog at 20:00 PHT 2026-11-28; decide long Bikol capture after the morning probe LID",
+    "FCBH Bikol NT and the Bikol Multilingual Corpus need a person to ask (see docs/source_expansion_2026-11-25.md)"
+  ],
+  "updated_at": "2026-11-28T12:24:56+00:00",
+  "owner": "claude (coordinator)",
+  "repo_commit": "d012659"
+}
