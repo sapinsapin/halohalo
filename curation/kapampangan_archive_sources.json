@@ -1,0 +1,88 @@
+{
+  "snapshot_at": "2026-11-28",
+  "language": "pam",
+  "status": "candidates_only_nothing_acquired",
+  "scope": "Finite Kapampangan audio archives found on 2026-11-28 (video channels, scripture and teaching recordings, open datasets). Nothing here was downloaded. Not read by acquire_archives.py; each entry needs a decision or a rights check before an acquisition record is written.",
+  "sources": [
+    {
+      "source_id": "grn-pampanga-words-of-life",
+      "kind": "direct_download",
+      "source_url": "https://globalrecordings.net/en/language/pam",
+      "download_url": "https://media.globalrecordings.net/language_mp3_zip/Kapampangan%20%5Bpam%5D%20mp3.zip",
+      "hours": 0.75,
+      "hours_basis": "publisher listing: one programme, Words of Life, 44:44; zip 34.9 MB",
+      "speech": "scripted Bible stories with some songs",
+      "language_status": "publisher labels it Pampanga [pam]; audio not checked",
+      "terms": "GRN offers free downloads for evangelism; the same programmes are redistributed in espnet/mms_ulab_v2 under CC BY-NC-SA 4.0. Read GRN terms before use.",
+      "state": "ready_after_terms_check",
+      "rights": {"training": "unknown", "commercial": "unknown", "redistribution": "unknown"}
+    },
+    {
+      "source_id": "mms-ulab-v2-pam",
+      "kind": "open_dataset",
+      "source_url": "https://huggingface.co/datasets/espnet/mms_ulab_v2",
+      "hours": "under 1 expected",
+      "hours_basis": "card lists pam among 4,023 languages; audio is GRN programmes and the GRN pam page lists one 44:44 programme. iso3 column not scanned (115 parquet shards, 57 GB; datasets-server filter only indexes a partial subset and returned 0 pam rows)",
+      "speech": "unsegmented GRN programmes, 16 kHz",
+      "license": "cc-by-nc-sa-4.0",
+      "state": "duplicate_of_grn; take GRN directly if wanted"
+    },
+    {
+      "source_id": "jesus-film-kapampangan",
+      "kind": "direct_download",
+      "source_url": "https://archive.org/details/jesus-film-kapampangan-language",
+      "hours": "about 2 (feature film; 199 MB item)",
+      "speech": "dubbed film dialogue and narration",
+      "language_status": "title says Kapampangan; audio not checked",
+      "terms": "third-party archive.org upload of a Jesus Film Project dub; no licence on the item. Jesus Film Project terms govern.",
+      "state": "needs_rights_check",
+      "rights": {"training": "unknown", "commercial": "unknown", "redistribution": "unknown"}
+    },
+    {
+      "source_id": "youtube-archdiocese-san-fernando-masses",
+      "kind": "video_channel",
+      "source_url": "https://www.youtube.com/watch?v=ChVbZfzYn60",
+      "source_note": "video on the 'Archdiocese of San Fernando' YouTube channel; channel URL not resolved (no YouTube listing was run)",
+      "evidence_url": "https://www.youtube.com/watch?v=hREc0X2vjSg",
+      "hours": "not measured; Kapampangan Masses streamed weekly by the archdiocese and by parishes (for example San Luis Gonzaga Parish Pampanga)",
+      "speech": "Mass liturgy, readings and homilies in Kapampangan; sung parts",
+      "language_status": "titles say Kapampangan Mass (for example 'Catholic Kapampangan Mass - Ing Kapat nang Aldo ning Simbang ...')",
+      "terms": "YouTube Terms of Service do not permit downloading without YouTube's or the rights holder's permission. Not listed or downloaded with yt-dlp.",
+      "state": "needs_decision_by_tim"
+    },
+    {
+      "source_id": "youtube-ptv-balitang-kapampangan",
+      "kind": "video_playlist",
+      "source_url": "https://www.youtube.com/playlist?list=PLPT6gpZBZeCBSE_EWGFrXBTcqCYVmlFT3",
+      "hours": "not measured; weekly regional newscast on PTV",
+      "speech": "news reading and field reports in Kapampangan",
+      "terms": "YouTube Terms of Service, as above. PTV is the state broadcaster; asking PTV/PCO for an archive is the clean route.",
+      "state": "needs_decision_by_tim"
+    },
+    {
+      "source_id": "youtube-cltv36",
+      "kind": "video_channel",
+      "source_url": "https://www.youtube.com/c/CLTV36Official",
+      "evidence_url": "https://www.youtube.com/playlist?list=PLh3VzJpwfnDLTP5teeunhR9b6FWcfaYq3",
+      "hours": "not measured; daily full newscasts",
+      "speech": "regional news; cltv36.tv headlines are in Tagalog, so the newscasts are probably mostly Tagalog with Kapampangan segments",
+      "terms": "YouTube Terms of Service, as above. CLTV36 and RW 95.1 FM belong to RBC Media Group (San Fernando); an archive request is possible.",
+      "state": "needs_decision_and_language_check"
+    },
+    {
+      "source_id": "cnn-philippines-kapampangan-news",
+      "kind": "video_archive",
+      "source_url": "https://en.wikipedia.org/wiki/Kapampangan_News",
+      "hours": "unknown; weekday regional newscast on Solar News, 9TV and CNN Philippines (network closed 2024)",
+      "state": "location_of_archive_unknown"
+    }
+  ],
+  "needs_permission": [
+    {"id": "fcbh-pampangan-nt", "url": "https://live.bible.is/bible/PAMPBS/Mat/1", "hours": "about 20 (typical dramatised New Testament)", "blocker": "Faith Comes By Hearing terms forbid offline download; needs written permission (same as the bik/hil/ilo/ceb NTs)."},
+    {"id": "youversion-pmpv-audio", "url": "https://www.bible.com/audio-bible-app-versions/1141-pmpv-ing-mayap-a-balita-biblia-(pmpv)", "hours": "unknown", "blocker": "Streaming only inside YouVersion; Philippine Bible Society holds rights."},
+    {"id": "megavoice-story-of-jesus-pam", "url": "https://megavoice.com/media-cloud/m0b8020-story-of-jesus-pam-kapampangan-pampangan-audio-bible", "hours": "about 2", "blocker": "MegaVoice media cloud terms; ask."},
+    {"id": "holy-angel-university-ckls", "url": "https://www.hau.edu.ph/", "hours": "unknown", "blocker": "Center for Kapampangan Studies archives (oral history, lectures); needs a partnership request."},
+    {"id": "rbc-media-group-archives", "url": "https://cltv36.tv", "hours": "unknown, likely large (CLTV36 newscasts, RW 95.1 FM programmes)", "blocker": "Broadcaster archive; needs a request."},
+    {"id": "facebook-live-radio-videos", "url": "https://www.facebook.com/cltv36official", "hours": "large (GV AM 792, Brigada News FM Pampanga and parish Masses stream on Facebook)", "blocker": "Facebook terms forbid automated collection."}
+  ]
+}
