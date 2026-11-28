@@ -79,6 +79,16 @@ BATCH_PROMPT = (
     '`audio_type` (speech, music_or_singing, noisy_or_overlap, no_speech).\n'
     '- `translation_en`: faithful English translation of that clip\'s `transcript`. ' + TRANSLATION_RULES
 )
+NEUTRAL_BATCH_PROMPT = (
+    'You will hear {n} separate audio clips from Philippine podcasts or radio, each introduced by a text marker '
+    '"CLIP k". The spoken language is unknown: it may be Cebuano, Tagalog/Filipino, English, Hiligaynon, Waray or '
+    'another language. Return JSON {{"clips": [...]}} with exactly {n} objects in order, each with `clip` (k), '
+    '`transcript` (verbatim words actually spoken in that clip, in the language spoken, never translated; "" if '
+    'only music or no speech), `lid` (codes ceb, fil, hil, war, bcl, ilo, pam, pag, tsg, eng, other, none: '
+    '`primary_language`, `languages_spoken`, `code_switched`, `matches_expected` = true if Cebuano is primary or '
+    'substantively spoken, `confidence`, `audio_type`) and `translation_en` (faithful English translation of the '
+    'transcript; "" if the transcript is empty).'
+)
 SNIPPET_PROMPT = (
     'This is a 30-second excerpt of a Philippine radio station or podcast. Return JSON with `transcript` (verbatim, '
     'in the language actually spoken, no translation; "" if nothing is spoken), `primary_language` (ISO 639-3: ceb, '
@@ -153,8 +163,10 @@ class Client:
                     err = QuotaError(f'HTTP 429 {ids} {vals}', int(retry.group(1)) if retry else 60, ids)
                     err.quota_values = vals
                     raise err from None
+                if exc.code == 400 and not re.search(r'not (supported|enabled)|unknown name|invalid json payload', text, re.I):
+                    raise ValueError(f'HTTP 400: {text[:300]}') from None  # likely a bad clip: split the group
                 if exc.code == 400:
-                    raise ValueError(f'HTTP 400: {text[:300]}') from None  # bad clip or prompt: split the group
+                    raise FatalError(f'HTTP 400 (request config): {text[:300]}') from None
                 if exc.code in (401, 403, 404):
                     raise FatalError(f'HTTP {exc.code}: {text[:300]}') from None
                 raise RuntimeError(f'HTTP {exc.code}: {text[:400]}') from None
@@ -212,9 +224,9 @@ def parse_clip(item):
     return hyp, tr, validate_lid(lid, bool(hyp))
 
 
-def batch_parts(clips):
+def batch_parts(clips, prompt=None):
     """clips: list of (clip_id, path). Text marker before each audio part."""
-    parts = [{'text': BATCH_PROMPT.format(n=len(clips))}]
+    parts = [{'text': (prompt or BATCH_PROMPT).format(n=len(clips))}]
     for k, (_, path) in enumerate(clips, 1):
         parts.append({'text': f'CLIP {k}'})
         parts.append({'inline_data': {'mime_type': MIME[Path(path).suffix], 'data': base64.b64encode(Path(path).read_bytes()).decode()}})
@@ -222,9 +234,9 @@ def batch_parts(clips):
     return parts
 
 
-def transcribe_batch(client, clips):
+def transcribe_batch(client, clips, prompt=None):
     """Returns (records, raw). Raises ValueError when the response does not cover every clip exactly once."""
-    resp = client.generate(batch_parts(clips), BATCH_SCHEMA)
+    resp = client.generate(batch_parts(clips, prompt), BATCH_SCHEMA)
     text, finish = response_text(resp)
     if not text:
         raise ValueError(f'empty response (finish {finish})')
@@ -289,8 +301,8 @@ def cmd_groups(a):
             clips = [(p.stem, p) for p in paths]
             for attempt in range(4):
                 try:
-                    records, resp = transcribe_batch(client, clips)
-                    row = dict(group=g, model=resp.get('modelVersion', a.model), clips=records)
+                    records, resp = transcribe_batch(client, clips, NEUTRAL_BATCH_PROMPT if a.neutral else None)
+                    row = dict(group=g, model=resp.get('modelVersion', a.model), neutral=a.neutral, clips=records)
                     break
                 except QuotaError as e:
                     print(f'429 {e.quota_ids} retry {e.retry_s}s', flush=True)
@@ -317,6 +329,11 @@ class Worker:
         self.client = Client(read_key(), a.model, concurrency=a.concurrency, min_interval=a.min_interval, thinking=a.thinking)
         self.lock = threading.Lock()
         self.fetching = {}
+        self.reference = {}
+        if a.reference:
+            for line in Path(a.reference).read_text().splitlines():
+                r = json.loads(line)
+                self.reference[r['id']] = r['hypothesis']
         self.status_path = a.work / 'status.json'
         self.status = json.loads(self.status_path.read_text()) if self.status_path.exists() else {}
         self.status.update(model=a.model, thinking=a.thinking, batch_size=a.batch_size, concurrency=a.concurrency, min_interval=a.min_interval,
@@ -434,8 +451,25 @@ class Worker:
                 self.status['last_usage'] = usage
                 self.status['last_elapsed_s'] = resp.get('_elapsed_s')
                 self.status['tokens_total'] = self.status.get('tokens_total', 0) + int(usage.get('totalTokenCount') or 0)
+            self.check_reference(records)
             self.save()
         return True
+
+    def check_reference(self, records):
+        """Clip-shift guard: compare a multi-clip batch with single-clip reference transcripts of the same clips."""
+        if not self.reference or len(records) < 2:
+            return
+        import difflib
+        sims = [difflib.SequenceMatcher(None, r['hypothesis'], self.reference[r['id']]).ratio()
+                for r in records if r['id'] in self.reference and (r['hypothesis'] or self.reference[r['id']])]
+        if not sims:
+            return
+        mean = sum(sims) / len(sims)
+        with self.lock:
+            self.status.setdefault('reference_checks', []).append(dict(at=utcnow(), batch=len(records), clips=len(sims), mean_sim=round(mean, 3)))
+            if mean < self.a.reference_min_sim and self.status.get('batch_size_now', self.a.batch_size) > 1:
+                self.status['batch_size_now'] = 1
+                self.status['batch_fallback'] = f'mean similarity {mean:.2f} to single-clip reference < {self.a.reference_min_sim}; batch size set to 1'
 
     def run_chunk(self, n):
         res_path = self.work / 'results' / f'{n:05d}.jsonl'
@@ -451,7 +485,7 @@ class Worker:
         if (self.work / 'errors.jsonl').exists():
             for line in (self.work / 'errors.jsonl').read_text().splitlines():
                 e = json.loads(line)
-                if e.get('kind') == 'clip_failed' and e.get('chunk') == n:
+                if e.get('kind') == 'clip_failed' and e.get('chunk') == n and 'without translation' not in e.get('error', ''):
                     failed.add(e['id'])
         ids = [i for i in self.plan['chunks'][n] if i not in done and i not in failed]
         if not ids:
@@ -468,15 +502,21 @@ class Worker:
             tmp.replace(cache)
         raw_dir = self.work / 'raw' / f'{n:05d}'
         raw_dir.mkdir(parents=True, exist_ok=True)
-        groups = [[(i, cache / f'{i}.opus') for i in ids[k:k + self.a.batch_size]] for k in range(0, len(ids), self.a.batch_size)]
+        pending = list(ids)
         ok = [True]
         with res_path.open('a') as f:
-            def loop(mine):
-                for g in mine:
-                    if not ok[0] or not self.run_batch(n, g, f, raw_dir):
+            def loop():
+                while ok[0]:
+                    with self.lock:
+                        size = self.status.get('batch_size_now', self.a.batch_size)
+                        g = [(i, cache / f'{i}.opus') for i in pending[:size]]
+                        del pending[:size]
+                    if not g:
+                        return
+                    if not self.run_batch(n, g, f, raw_dir):
                         ok[0] = False
                         return
-            threads = [threading.Thread(target=loop, args=(groups[t::self.a.concurrency],)) for t in range(self.a.concurrency)]
+            threads = [threading.Thread(target=loop) for t in range(self.a.concurrency)]
             for t in threads:
                 t.start()
             for t in threads:
@@ -521,6 +561,7 @@ def main():
     g.add_argument('--model', default='gemini-3.5-flash-lite')
     g.add_argument('--min-interval', type=float, default=4.0)
     g.add_argument('--thinking', default='default')
+    g.add_argument('--neutral', action='store_true', help='do not tell the model the expected language')
     w = sub.add_parser('worker')
     w.add_argument('--work', type=Path, required=True)
     w.add_argument('--model', default='gemini-3.5-flash-lite')
@@ -532,6 +573,8 @@ def main():
     w.add_argument('--last-chunk', type=int, default=10**9)
     w.add_argument('--sync', action='store_true', help='copy results to dwnd after each chunk')
     w.add_argument('--daily-requests', type=int, default=0, help='own cap per Pacific day (free-tier quota day); 0 = none')
+    w.add_argument('--reference', type=Path, help='single-clip results (jsonl) used as a clip-shift guard for batches')
+    w.add_argument('--reference-min-sim', type=float, default=0.6)
     a = p.parse_args()
     {'snippets': cmd_snippets, 'groups': cmd_groups, 'worker': cmd_worker}[a.cmd](a)
 

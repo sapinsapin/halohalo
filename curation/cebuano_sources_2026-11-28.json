@@ -1,0 +1,533 @@
+[
+ {
+  "id": "ttb-cebuano",
+  "url": "https://cmp.thruthebible.io/v1/feeds/studies/ceb?feedAudioFormat=CSA&sort=teaching_order&order=ASC&offset=0&enrich=true&limit=2000",
+  "language": "ceb",
+  "description": "Feed has no durations; hours estimated from enclosure bytes at 128 kbps, so treat as rough.",
+  "evidence_url": "https://cmp.thruthebible.io/v1/feeds/studies/ceb?feedAudioFormat=CSA&sort=teaching_order&order=ASC&offset=0&enrich=true&limit=2000",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "2/5 samples Cebuano Bible teaching, 3/5 music at the 240 s offset; check the music share before bulk use",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "human. Ug gikan sa kapitolo ngadto sa tibook ug hangtud sa bagong tugon. Mikabat lamang ug"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "sa kadaghanan ug usana ni kining bersikulo . Kaisa man lamang kining nagtiling sa isa nga "
+    },
+    {
+     "k": "2",
+     "lid": "none",
+     "audio_type": "music_or_singing",
+     "excerpt": ""
+    },
+    {
+     "k": "3",
+     "lid": "none",
+     "audio_type": "music_or_singing",
+     "excerpt": ""
+    },
+    {
+     "k": "4",
+     "lid": "none",
+     "audio_type": "music_or_singing",
+     "excerpt": ""
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 1421,
+  "feed_listed_hours": 0.0,
+  "feed_bytes_hours_128k": 558.7
+ },
+ {
+  "id": "balaan-nga-bibliya-cebuano",
+  "url": "https://feed.pod.co/bible-cebuano?limit=2000",
+  "language": "ceb",
+  "description": "Read speech, likely one or few readers.",
+  "evidence_url": "https://feed.pod.co/bible-cebuano?limit=2000",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano read scripture, 1/5 a station promo; read speech, few readers",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Kaliwat ako ni David ug ako ang mahayag na kabugwason. Miingon ang espiritu ug ang babaye "
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "bistig sako ug nagpuasa sa pagpaila na naghinulsul sila. Sa pagkadungog sa hari nini, miti"
+    },
+    {
+     "k": "2",
+     "lid": "hil",
+     "audio_type": "speech",
+     "excerpt": "Buntag o gabi, Puliki o hilom? Ang dot Bible mohawm sa imong schedule. Pamati ang Bibliya "
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "og gayod ako ug dapit didto sa templo. Alang sa sudlanan diin gibutang ang kasabotan nga g"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "ug nakita sa Dios nga maayo kini. Unya gi panalanginan niya kining tanan nga nag ingon. Sa"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 1188,
+  "feed_listed_hours": 109.5,
+  "feed_bytes_hours_128k": 109.7
+ },
+ {
+  "id": "bisaya-podcasts-ph",
+  "url": "https://anchor.fm/s/546e1190/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/546e1190/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "5/5 Cebuano conversation with English code-switching",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Ay nako kung tinanghimasaba mo ang libro o asa mo ma-interested sa sa mga mga genres mga k"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "sa iyang computer, mugubang camera aning computer. Buhag. Um, so by the way, no, gustoon l"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "wala kay kuwan pamainom podcast? Actually this week og last week ba. Who is the this week?"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Actually as of today lang karon, um, laglag ang iyang sapot ko. Normal man siguro na sa mg"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "unsaon daw, unsaon pud nila pero mas nindot gyud ang Kita mo ito mga application? Oo, mga "
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 34,
+  "feed_listed_hours": 55.1,
+  "feed_bytes_hours_128k": 54.9
+ },
+ {
+  "id": "crosseyed-gary-monton",
+  "url": "https://anchor.fm/s/11a4809c/podcast/rss",
+  "language": "ceb",
+  "description": "Descriptions are in English; Cebuano share unknown.",
+  "evidence_url": "https://anchor.fm/s/11a4809c/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano conversation (English code-switching), 1/5 mixed",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "fil",
+     "audio_type": "speech",
+     "excerpt": "gipatay man nila paminaw. Do you want to announce something? I am not we can we will have "
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "nakadungog ko sa iyaha nga issue. Pero wala nako. Wala nakita. Wala nakita. Nakadungog lan"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Naa ko kay announcement to. I have an announcement to make. Wala ko tibook simana because "
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "hit on Kay like nga hit jud ko to before single kuwarta ni. But dili man ko naay uban lala"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Pero actually siguro maonang. Siguro gyud siguro mag-teacher og preschool ba. Pero after g"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 140,
+  "feed_listed_hours": 127.5,
+  "feed_bytes_hours_128k": 124.7
+ },
+ {
+  "id": "that-kind-of-thing-bisaya",
+  "url": "https://www.spreaker.com/show/5404985/episodes/feed",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://www.spreaker.com/show/5404985/episodes/feed",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "3/5 Cebuano with heavy English code-switching, 2/5 English-led",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Okay, do it. So, invite lang na ako siya. Just like, you know, reconnection lang. It's bee"
+    },
+    {
+     "k": "1",
+     "lid": "eng",
+     "audio_type": "speech",
+     "excerpt": "quarter if you are in good health you can sit work on and yeah, gain month, you know. So y"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Oo bitaw. I remember Robert Kiyosaki saying this sa iyang libro nga naay duha kabuhatang n"
+    },
+    {
+     "k": "3",
+     "lid": "eng",
+     "audio_type": "speech",
+     "excerpt": "feeling journey about journey about being a breadwinner sa family, being provider or doing"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Naay achiver na Dean's lister. Katong mad Dean's lister ako remember is na siya specific l"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 38,
+  "feed_listed_hours": 21.3,
+  "feed_bytes_hours_128k": 21.3
+ },
+ {
+  "id": "sunday-mass-readings-cebuano",
+  "url": "https://anchor.fm/s/c9d6d534/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/c9d6d534/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "5/5 Cebuano read liturgy; readings repeat across years, expect exact and near duplicates",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Nangalaya kami dawdaho ang among pagkadaotan daw hangin nga mipadpad kanamo. Wala gayoy mi"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Pagbasa gikan sa sulat ni San Pablo ngadto sa mga Taga-Roma. Nasayod kamo unsa na ang takn"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Muanhi siya uban sa mga panganod ug makita gayod siya sa tanan lakip sa naglansang kaniya."
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Unnya motubag kaniya ang mga matarong. Ginoo, kanus-a man kami nakakita kanimo nga gigutom"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Pagbasa gikan sa sulat ni San Pablo ngadto sa Taga- Roma. Mga igsoon, nasayod kamo unsa an"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 211,
+  "feed_listed_hours": 16.9,
+  "feed_bytes_hours_128k": 20.7
+ },
+ {
+  "id": "bisaya-thoughts",
+  "url": "https://anchor.fm/s/105e3e328/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/105e3e328/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano with English code-switching, 1/5 no speech",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "sa among panahon nga mga millennials Happy to move to 40. Sa una lisod kaayo makuha nato a"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "thought I really thought nagmura siyag at first, ako lang gyud gi-disregard ni nga kung fe"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "covering people please stories from Reddit. Kay kuan, kay gimingaw ra ko og buhat ani. And"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "na koy basta daghang naapektohan sa akong pagka-overthinker. And then so that's why I deci"
+    },
+    {
+     "k": "4",
+     "lid": "none",
+     "audio_type": "no_speech",
+     "excerpt": ""
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 10,
+  "feed_listed_hours": 7.7,
+  "feed_bytes_hours_128k": 15.8
+ },
+ {
+  "id": "banha-istorya-ug-uban-pa",
+  "url": "https://anchor.fm/s/b87ab8a0/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/b87ab8a0/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "5/5 Cebuano conversation",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "100 viewers no. Yes. So sige makaabot sa 100 viewers. Oo. Masig makaabot. So share God ble"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Wait lang, um, um, before I forgot, no, ayaw mo kalimot og follow sa atuang Facebook page,"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "amo na siya. Na-overcome ra nako to siya and then mo na ning high school which is kani nga"
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "financial stability na, optimist na gihapon ko. Nga kung giunahon na, og nkaabot na, murag"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "mga earthquake drill sa una. Magkinataw-an na raman pud ko. Oh, wala man. Grabe to. Oh, so"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 7,
+  "feed_listed_hours": 5.5,
+  "feed_bytes_hours_128k": 5.5
+ },
+ {
+  "id": "sugboanon-nga-bibliya",
+  "url": "https://anchor.fm/s/503cb004/podcast/rss",
+  "language": "ceb",
+  "description": "",
+  "evidence_url": "https://anchor.fm/s/503cb004/podcast/rss",
+  "language_status": "checked 2026-11-28 from 5 audio samples (30 s at 240 s, gemini-3.5-flash-lite neutral prompt, transcripts read for Cebuano function words); not per-episode verified",
+  "language_check": {
+   "verdict": "accepted",
+   "summary": "4/5 Cebuano read scripture, 1/5 English",
+   "model": "gemini-3.5-flash-lite",
+   "samples": [
+    {
+     "k": "0",
+     "lid": "eng",
+     "audio_type": "speech",
+     "excerpt": "in honor of Pope Pius the First, whose relic he often saw at the at his local chapel. At t"
+    },
+    {
+     "k": "1",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Di man e nga ako nag-uban kanimo. Pahalipdan ko ikaw bisan asa ka paingon og dad-on. Og da"
+    },
+    {
+     "k": "2",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "apan nagduha-duha siya. Busag gigunitan ang iyang kamot sa mga lalaki. Hapitin na guroyod "
+    },
+    {
+     "k": "3",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Sa 70 anyos na si Terah naamahan sian ni Abraham. Nahor ug hanaw kahayan sa ibabaw sa inyu"
+    },
+    {
+     "k": "4",
+     "lid": "ceb",
+     "audio_type": "speech",
+     "excerpt": "Ug gibuhat sa Diyos ang mga mahinungdanon nga kahayag sa paghari sa adlaw ug ang labing di"
+    }
+   ]
+  },
+  "languages_expected": [
+   "ceb",
+   "eng",
+   "fil"
+  ],
+  "rights": {
+   "training": "unknown",
+   "commercial": "unknown",
+   "redistribution": "unknown"
+  },
+  "english_code_switching": "preserve; do not normalize or translate",
+  "feed_episodes": 43,
+  "feed_listed_hours": 4.7,
+  "feed_bytes_hours_128k": 4.7
+ }
+]
