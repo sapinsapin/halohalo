@@ -4,87 +4,98 @@
     "url": "https://stream.zenolive.com/uds00a9nz9duv",
     "source_page": "https://www.bomboradyo.com/live-stream",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "Bombo Radyo network player maps 'Bombo Radyo Laoag' to this mount (page fetched 2026-11-28 11:40 UTC); HTTP 200 audio/aac. Language unverified."
+    "status": "accepted",
+    "evidence": "Bombo Radyo network player maps 'Bombo Radyo Laoag' to this mount (page fetched 2026-11-28 11:40 UTC); HTTP 200 audio/aac. Language unverified.",
+    "lid_2026_11_28": "3/3 Ilocano talk"
   },
   {
     "id": "bombo-cauayan",
     "url": "https://stream.zenolive.com/uazfxxxmz9duv",
     "source_page": "https://www.bomboradyo.com/live-stream",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "Bombo Radyo network player maps 'Bombo Radyo Cauayan' to this mount (2026-11-28); HTTP 200 audio/aac. Language unverified."
+    "status": "probe",
+    "evidence": "Bombo Radyo network player maps 'Bombo Radyo Cauayan' to this mount (2026-11-28); HTTP 200 audio/aac. Language unverified.",
+    "lid_2026_11_28": "3/3 Tagalog talk/ads on Saturday evening; recheck daytime"
   },
   {
     "id": "bombo-la-union",
     "url": "https://stream.zenolive.com/au0z841trceuv",
     "source_page": "https://www.bomboradyo.com/live-stream",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "Bombo Radyo network player maps 'Bombo Radyo La Union' to this mount (2026-11-28); HTTP 200 audio/aac. Language unverified."
+    "status": "probe",
+    "evidence": "Bombo Radyo network player maps 'Bombo Radyo La Union' to this mount (2026-11-28); HTTP 200 audio/aac. Language unverified.",
+    "lid_2026_11_28": "3/3 Tagalog talk on Saturday evening; recheck daytime"
   },
   {
     "id": "bombo-dagupan",
     "url": "https://stream.zenolive.com/26w6wq3mz9duv",
     "source_page": "https://www.bomboradyo.com/live-stream",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "Bombo Radyo network player maps 'Bombo Radyo Dagupan' to this mount (2026-11-28); HTTP 200 audio/aac. Dagupan may broadcast in Pangasinan; language unverified."
+    "status": "rejected",
+    "evidence": "Bombo Radyo network player maps 'Bombo Radyo Dagupan' to this mount (2026-11-28); HTTP 200 audio/aac. Dagupan may broadcast in Pangasinan; language unverified.",
+    "lid_2026_11_28": "3/3 Tagalog talk (Dagupan is Pangasinan/Tagalog market)"
   },
   {
     "id": "bombo-baguio",
     "url": "https://stream.zenolive.com/zmb6xdf29heuv",
     "source_page": "https://baguio.bomboradyo.com/",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'Bombo Radyo Baguio' (homepage baguio.bomboradyo.com); the network player's Baguio mount g27b5xy0v9duv returned 404 on 2026-11-28. HTTP 200 audio/aac. Language unverified."
+    "status": "probe",
+    "evidence": "radio-browser.info entry 'Bombo Radyo Baguio' (homepage baguio.bomboradyo.com); the network player's Baguio mount g27b5xy0v9duv returned 404 on 2026-11-28. HTTP 200 audio/aac. Language unverified.",
+    "lid_2026_11_28": "1/3 Ilocano news, 2/3 Tagalog ads/network relay; recheck daytime"
   },
   {
     "id": "rpn-dzrl-batac",
     "url": "http://88.198.70.25:8956/stream",
     "source_page": "https://tunein.rpnradio.com/batac",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'RPN DZRL Batac' (Ilocos Norte AM); HTTP 200 audio/mpeg on 2026-11-28. Language unverified."
+    "status": "rejected",
+    "evidence": "radio-browser.info entry 'RPN DZRL Batac' (Ilocos Norte AM); HTTP 200 audio/mpeg on 2026-11-28. Language unverified.",
+    "lid_2026_11_28": "stream dropped after 32 s (connection timed out); 32 s was music"
   },
   {
     "id": "dwiz-dagupan",
     "url": "http://142.44.212.114:9377/stream",
     "source_page": "https://www.dwiz882am.com/index.php/dwiz-dagupan-audio-streaming/",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'DWIZ News FM Northern Luzon (Dagupan)'; HTTP 200 audio/aacp on 2026-11-28. May relay the Tagalog Manila network; language unverified."
+    "status": "rejected",
+    "evidence": "radio-browser.info entry 'DWIZ News FM Northern Luzon (Dagupan)'; HTTP 200 audio/aacp on 2026-11-28. May relay the Tagalog Manila network; language unverified.",
+    "lid_2026_11_28": "music/ads, DZRH network relay (Tagalog/English)"
   },
   {
     "id": "radyo-natin-bangued",
     "url": "http://tx.radyonatinfm.com:8030/bangued",
     "source_page": "https://radyonatinfm.com/bangued/",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'Radyo Natin Bangued' (Abra community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified."
+    "status": "rejected",
+    "evidence": "radio-browser.info entry 'Radyo Natin Bangued' (Abra community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified.",
+    "lid_2026_11_28": "3/3 music"
   },
   {
     "id": "radyo-natin-candon",
     "url": "https://io.radyonatinfm.com:8030/candon",
     "source_page": "https://radyonatinfm.com/candon/",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'Radyo Natin Candon' (Ilocos Sur community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified."
+    "status": "rejected",
+    "evidence": "radio-browser.info entry 'Radyo Natin Candon' (Ilocos Sur community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified.",
+    "lid_2026_11_28": "silence and English music"
   },
   {
     "id": "radyo-natin-bayombong",
     "url": "https://web.radyonatinfm.com:8030/bayombong",
     "source_page": "https://radyonatinfm.com/bayombong/",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'Radyo Natin Bayombong' (Nueva Vizcaya community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified."
+    "status": "rejected",
+    "evidence": "radio-browser.info entry 'Radyo Natin Bayombong' (Nueva Vizcaya community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified.",
+    "lid_2026_11_28": "music and Tagalog ads, network relay"
   },
   {
     "id": "radyo-natin-tabuk",
     "url": "https://net.radyonatinfm.com:8000/tabuk",
     "source_page": "https://radyonatinfm.com/tabuk/",
     "language": "ilo",
-    "status": "candidate",
-    "evidence": "radio-browser.info entry 'Radyo Natin Tabuk' (Kalinga community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified."
+    "status": "rejected",
+    "evidence": "radio-browser.info entry 'Radyo Natin Tabuk' (Kalinga community FM); HTTP 200 audio/aac on 2026-11-28. Music share and language unverified.",
+    "lid_2026_11_28": "3/3 music (Ilocano songs, no speech)"
   }
 ]
