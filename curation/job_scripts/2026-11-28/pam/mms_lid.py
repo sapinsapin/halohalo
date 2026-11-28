@@ -40,7 +40,8 @@ def main():
     labels = model.config.id2label
     index = {v: int(k) for k, v in labels.items()}
     with out.open('a') as f:
-        for path in sorted(root.rglob('*.mp3')):
+        paths = [Path(d) / n for d, _, names in os.walk(root, followlinks=True) for n in names if n.endswith('.mp3')]
+        for path in sorted(paths):
             rel = str(path.relative_to(root))
             if rel in done:
                 continue
