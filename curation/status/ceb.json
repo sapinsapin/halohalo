@@ -1,0 +1,244 @@
+{
+ "language": "ceb",
+ "updated_at": "2026-11-28T12:36:31+00:00",
+ "repo_commit": "d47563e",
+ "hours": {
+  "raw_acquired": 586.63,
+  "vad_retained": 527.58,
+  "transcribed": 78.8,
+  "target_raw": 500,
+  "gap_to_target_raw": -86.63,
+  "notes": {
+   "raw_acquired": "847 recordings, file runtime incl. music/ads/silence, deduplicated by episode key (RSS item id, YouTube id, radio station:stamp) then file SHA-256, Mac + dwnd",
+   "raw_cebuano_estimate": "about 373 h of the 433 h RSS by per-show Cebuano share (Antigravity LID, one episode per show; bisaya-banter 5%, kasikas 57%) + 152 h GMA Bisdak (unmeasured) => roughly 510-525 h",
+   "vad_retained": "padded VAD candidate hours, 837 recordings, one pool per recording (largest)",
+   "transcribed": "nonempty transcripts deduplicated by clip audio_sha256: ceb_dwnd_batch_asr_32311_v1 71.73 h (Whisper fine-tune, published), Antigravity Gemini podcast queue 7.08 h; claude-ceb Gemini job adds as it runs",
+   "untranscribed_frozen_pools": {
+    "remote-ceb-asr-rss-v1": "216,034 clips / 267.96 h (Gemini job running)",
+    "remote-ceb-asr-rss-new-v1": "100,942 clips / 121.34 h (verified complete; queued)",
+    "remote-ceb-asr-v5-v1": "23,968 clips / 53.4 h (GMA Bisdak; 1/94 Whisper chunks, ignored)"
+   }
+  }
+ },
+ "by_source": [
+  {
+   "source_id": "gma-balitang-bisdak",
+   "kind": "youtube",
+   "recordings": 307,
+   "raw_hours": 152.35,
+   "note": "GMA Regional TV newscast; Cebuano share not measured"
+  },
+  {
+   "source_id": "dili-ni-advice",
+   "kind": "rss",
+   "recordings": 160,
+   "raw_hours": 145.97,
+   "cebuano_share_est": 0.9
+  },
+  {
+   "source_id": "kinabuhing-kristohanon",
+   "kind": "rss",
+   "recordings": 119,
+   "raw_hours": 107.13,
+   "cebuano_share_est": 0.97
+  },
+  {
+   "source_id": "kasikas",
+   "kind": "rss",
+   "recordings": 54,
+   "raw_hours": 49.05,
+   "cebuano_share_est": 0.57
+  },
+  {
+   "source_id": "barok-and-takya",
+   "kind": "rss",
+   "recordings": 69,
+   "raw_hours": 44.22,
+   "cebuano_share_est": 0.95
+  },
+  {
+   "source_id": "wanbats-ra-besh",
+   "kind": "rss",
+   "recordings": 26,
+   "raw_hours": 34.42,
+   "cebuano_share_est": 0.83
+  },
+  {
+   "source_id": "bisaya-banter",
+   "kind": "rss",
+   "recordings": 15,
+   "raw_hours": 12.32,
+   "cebuano_share_est": 0.05
+  },
+  {
+   "source_id": "naysjuan-sessions",
+   "kind": "rss",
+   "recordings": 51,
+   "raw_hours": 11.69,
+   "cebuano_share_est": 1.0
+  },
+  {
+   "source_id": "unsa-man-jud",
+   "kind": "rss",
+   "recordings": 20,
+   "raw_hours": 11.18,
+   "cebuano_share_est": 0.99
+  },
+  {
+   "source_id": "brighter-bisaya",
+   "kind": "rss",
+   "recordings": 4,
+   "raw_hours": 8.86,
+   "cebuano_share_est": 0.97
+  },
+  {
+   "source_id": "cge-storya-ta",
+   "kind": "rss",
+   "recordings": 12,
+   "raw_hours": 8.09,
+   "cebuano_share_est": 0.89
+  },
+  {
+   "source_id": "rmn-dxdc-davao",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "aksyon-radyo-cebu",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "brigada-cebu",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "dytr-bohol",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "dywc-dumaguete",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "rmn-dyhp-cebu",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "aksyon-radyo-davao",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "brigada-davao",
+   "kind": "radio",
+   "recordings": 1,
+   "raw_hours": 0.17,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "rpn-dykc-cebu",
+   "kind": "radio",
+   "recordings": 2,
+   "raw_hours": 0.02,
+   "note": "coordinator test capture radio-test-2026-11-28 (10 min)"
+  },
+  {
+   "source_id": "radio-ceb-v1",
+   "kind": "radio",
+   "recordings": 0,
+   "raw_hours": 0.0,
+   "note": "capture loop running: rmn-dxdc-davao, dywc-dumaguete, rmn-dyhp-cebu, brigada-cebu; 05-10 PHT; stops at 30 h"
+  },
+  {
+   "source_id": "acquire-ceb-rss-v2",
+   "kind": "rss",
+   "recordings": 0,
+   "raw_hours": 0.0,
+   "pending_listed_hours": 348.0,
+   "pending_unlisted": "ttb-cebuano 1,421 episodes, about 559 h from file sizes",
+   "note": "9 language-checked feeds discovered, nothing downloaded (raw target already met); download needs a decision"
+  }
+ ],
+ "radio_stations": "curation/ceb_radio_stations.json (4 accepted, 5 held/rejected, with evidence)",
+ "podcast_feeds": "curation/cebuano_sources_2026-11-28.json (9 accepted); rejections in curation/job_scripts/2026-11-28/ceb/feed_rejections_2026-11-28.json",
+ "gemini": {
+  "quota_measured": {
+   "gemini-3.5-flash-lite": "free tier, 15 requests/min per project (429 quotaValue); daily cap not hit yet",
+   "gemini-3.8-flash": "free tier, 20 requests/day per project, used up 2026-11-28",
+   "gemini-3.5-flash (3.6-flash)": "free tier, 20 requests/day",
+   "gemini-pro-latest": "free-tier quota 0",
+   "gemini-2.5-flash": "404 for this key",
+   "gemini-3.5-transcribe": "no JSON mode; 10k input tokens/min"
+  },
+  "spot_check": "20 clips: flash-lite single-clip run-to-run agreement 0.83 (SequenceMatcher mean); multi-clip batches 0.44-0.67, clips shifted between neighbours, so production is one clip per request. Transcripts read by hand: Cebuano function words present, plausible; LID calls some Cebuano-English code-switched clips eng. Raw: remote-ceb-gemini-rss-v1/spot-check/ on dwnd",
+  "free_tier_rate": "300 requests/day (own cap) x 1 clip x 4.47 s = 0.37 h/day; the 268 h pool would take about 2 years. Whole 15 RPM, if the daily cap allowed it: 21,600 clips/day = 26.8 h/day",
+  "paid_estimate": "measured 742 input tokens (143 audio + ~600 prompt) and ~130 output tokens per clip; 216k clips = ~31M audio + ~129M text in + ~28M out. At 2.5-flash-lite list prices about USD 33, at 2.5-flash list prices about USD 140 (current 3.x prices not checked). 2 concurrent requests at ~1.5 s => ~45 h wall time."
+ },
+ "jobs": [
+  {
+   "name": "gemini-ceb-rss-v1",
+   "host": "mac",
+   "pid_or_tmux": "nohup pid 90996",
+   "output": "mac ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1 (results, raw) -> dwnd ~/chika-curation/curation/outputs/remote-ceb-gemini-rss-v1/mac/ (synced every 30 min); manifests built on dwnd into .../manifests/<rows>-<sha12>/",
+   "claim": "data:remote-ceb-gemini-rss-v1, lang:ceb",
+   "started_at": "2026-11-28T12:21Z",
+   "state": "running: gemini-3.5-flash-lite, 1 clip/request, 1 concurrent, 12 s spacing, own cap 300 requests per Pacific day; stops cleanly on any 429 with retry > 10 min",
+   "check_cmd": "python3 -m json.tool ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1/status.json | head -30; ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-11-28/ceb/build_gemini_manifest.py --work ~/chika-curation/curation/outputs/remote-ceb-gemini-rss-v1'",
+   "restart_cmd": "cd ~/halohalo/repo/curation/job_scripts/2026-11-28/ceb && nohup python3 -u gemini_ceb.py worker --work ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1 --model gemini-3.5-flash-lite --thinking default --batch-size 1 --concurrency 1 --min-interval 12 --daily-requests 300 --sync >> ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1/worker.log 2>&1 &",
+   "repo_commit": "43137f6"
+  },
+  {
+   "name": "radio-ceb-v1",
+   "host": "dwnd",
+   "pid_or_tmux": "setsid pid 2984149 (coord/radio_loop.py)",
+   "output": "~/chika-curation/curation/outputs/radio-ceb-v1",
+   "claim": "data:radio-ceb-v1, job:radio-ceb-v1",
+   "started_at": "2026-11-28T12:04Z",
+   "state": "waiting for 05:00 PHT (21:00 UTC); 4 stations, 2 h chunks, 05-10 PHT, stops at 30 h",
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-ceb-v1/loop_status.json'  # stop: touch .../radio-ceb-v1/STOP",
+   "repo_commit": "e7bdb68"
+  },
+  {
+   "name": "radio-ceb-prepare",
+   "host": "dwnd",
+   "pid_or_tmux": "setsid pid 3098132 (ceb/prepare_pipeline.py --wait-loop)",
+   "output": "canonical-ceb-radio-v1, remote-ceb-processing-radio-v1, remote-ceb-asr-radio-v1",
+   "claim": "data: for all three",
+   "started_at": "2026-11-28T12:31Z",
+   "state": "waiting for the capture loop to stop; then import/prepare/VAD/audit/freeze (pipeline dry-run on the test captures passed: 8 recordings, 571 clips)",
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/remote-ceb-processing-radio-v1/pipeline-status.json'",
+   "repo_commit": "4fca00b (contains ceb pipeline aef567b)"
+  }
+ ],
+ "verified": [
+  "rss-new ceb (remote-ceb-asr-rss-new-v1) is complete, not stalled: status complete 2026-11-23 17:10 UTC, 138 recordings/132.03 raw h -> 17,670 windows -> 101,250 VAD rows (121.70 h, PCM audit ok) -> 100,942 frozen (121.34 h), input sha matches selection.json",
+  "Gemini plan for remote-ceb-asr-rss-v1 frozen: 216,034 rows, 0 overlap by id/audio_sha256/recording with Antigravity queue+outputs, ceb_dwnd_batch_asr_32311_v1, v5 and local-v1 inputs"
+ ],
+ "open_questions": [
+  "Billing: Gemini free tier cannot transcribe the pools (0.37 h/day at my cap). Enable a paid tier? Estimated USD 33 (flash-lite) to 140 (flash) for remote-ceb-asr-rss-v1 at 2.5-generation list prices; add ~50% for rss-new.",
+  "Model: coordinator prefers gemini-3.8-flash for quality; on free tier it is 20 requests/day for everyone, so it is used only for spot checks (<= 5/day). A 3.8-flash vs flash-lite comparison on the 20 spot clips is still to do (quota reset ~08:00 UTC).",
+  "Raw target is already met on file runtime (586.6 h). Download acquire-ceb-rss-v2 anyway for variety (bisaya-podcasts-ph 55 h, crosseyed-gary-monton 128 h conversational; ttb-cebuano ~559 h Bible teaching)? Command: cd ~/chika-curation/repo && python3 -u -m curation.collect download --root ~/chika-curation/curation/outputs/acquire-ceb-rss-v2 --max-hours <H> --max-source-hours 40 --min-free-gib 200",
+  "Radio: aksyon-radyo-cebu/davao and dytr-bohol were music or unclear on a Saturday evening test; retest on a weekday morning. brigada-davao simulcasts brigada-cebu; acoustic dedup is needed before counting Brigada hours.",
+  "import_media imports only state=acquired radio chunks; partial chunks (stream drops) are left out of the prepared pool.",
+  "Moving the key to dwnd would remove the slow Mac link (~45 KB/s down observed) from the loop; Tim to decide."
+ ]
+}
