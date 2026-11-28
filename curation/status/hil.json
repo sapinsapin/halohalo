@@ -1,0 +1,41 @@
+{
+  "language": "hil",
+  "hours": {
+    "target_raw": 500,
+    "raw_acquired": null,
+    "note": "inventory not recomputed 2026-11-28; Mac RSS 297 h downloaded (2026-11-15), remote-hil-asr-rss-v1 277.5 padded h frozen untranscribed"
+  },
+  "jobs": [
+    {
+      "name": "radio-hil-v1",
+      "host": "dwnd",
+      "output": "curation/outputs/radio-hil-v1",
+      "claim": "data:radio-hil-v1, job:radio-hil-v1",
+      "stations": [
+        "bombo-iloilo",
+        "bombo-bacolod",
+        "bombo-roxas",
+        "rmn-iloilo"
+      ],
+      "window_pht": "05-21",
+      "chunk_s": 7200,
+      "target_h": 200,
+      "started_at": "2026-11-28T12:02Z",
+      "state": "running",
+      "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-hil-v1/loop_status.json'",
+      "note": "two radio_loop processes share this root (rmn-iloilo added later); both stop at 200 h of the root total; they overwrite one loop_status.json"
+    }
+  ],
+  "language_evidence": "gemini-3.8-flash excerpts 2026-11-28 ~19:30 PHT: Bombo Iloilo and Bacolod Hiligaynon news/call-in; flash-lite excerpts: RMN Iloilo \"ara\", Bombo Roxas \"ini\"",
+  "rejected": [
+    "brigada-bacolod/roxas (evening music/drama)",
+    "radyo-bandera-* (music/mixed)",
+    "rpn-dykb-bacolod (music)",
+    "adg-iloilo (music)",
+    "aksyon-radyo-iloilo (401 since 2026-11-28)",
+    "rmn-bacolod (Taglish, unclear)"
+  ],
+  "updated_at": "2026-11-28T12:24:56+00:00",
+  "owner": "claude (coordinator)",
+  "repo_commit": "d012659"
+}
