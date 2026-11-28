@@ -20,7 +20,10 @@ PROMPT = (
     'speech_share, music_share, ads_or_jingle_share: fractions of the clip, summing to about 1.\n'
     'content: one of news_talk, call_in, drama, sermon_religious, music, ads, mixed, silence.\n'
     'confidence: 0 to 1 for primary_language.\n'
-    'note: at most 15 words, e.g. what kind of programme it is.'
+    'note: at most 15 words, e.g. what kind of programme it is.\n'
+    'excerpt: the first 20 or so spoken words, verbatim in the original language (empty if none), so a reader can '
+    'check the language. Philippine regional languages (Hiligaynon, Cebuano, Bikol, Ilocano, Kapampangan, Waray) are '
+    'often mistaken for Tagalog: decide from function words, not from the station region.'
 )
 SCHEMA = {
     'type': 'OBJECT',
@@ -30,6 +33,7 @@ SCHEMA = {
         'speech_share': {'type': 'NUMBER'}, 'music_share': {'type': 'NUMBER'},
         'ads_or_jingle_share': {'type': 'NUMBER'},
         'content': {'type': 'STRING'}, 'confidence': {'type': 'NUMBER'}, 'note': {'type': 'STRING'},
+        'excerpt': {'type': 'STRING'},
     },
     'required': ['primary_language', 'speech_share', 'music_share', 'content', 'confidence'],
 }
@@ -45,7 +49,7 @@ def ask(path, model, key):
         req = urllib.request.Request(url, json.dumps(body).encode(),
                                      {'Content-Type': 'application/json', 'x-goog-api-key': key})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=300) as r:
                 resp = json.load(r)
             return json.loads(resp['candidates'][0]['content']['parts'][0]['text']), resp.get('modelVersion', model)
         except urllib.error.HTTPError as e:
@@ -59,7 +63,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('snippets', type=Path)
     p.add_argument('out', type=Path)
-    p.add_argument('--model', default='gemini-3.5-flash-lite')
+    p.add_argument('--model', default="gemini-3.8-flash")
     a = p.parse_args()
     key = (Path.home() / 'gemini-key').read_text().strip()
     done = set()
