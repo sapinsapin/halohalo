@@ -1,0 +1,20 @@
+[
+  {"id": "rmn-dxdc-davao", "url": "https://livestream.rmn.ph/dxdcdavao", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": true, "evidence": "2026-11-28 test 19:26-19:36 PHT: 3/3 snippets Cebuano speech (drama/letter reading, news talk); gemini-3.5-flash and flash-lite agree on ceb"},
+  {"id": "dywc-dumaguete", "url": "https://stream.zeno.fm/y44vjussapdvv", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": true, "evidence": "2026-11-28 test: 2/3 snippets Cebuano talk (station ID, Negros Oriental time checks, nostalgia talk), 1/3 music; coordinator flash-lite LID said tgl, transcripts are clearly Cebuano"},
+  {"id": "rmn-dyhp-cebu", "url": "https://de3.amfmph.com/ssl/rmncebu?mp=/stream", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": true, "evidence": "2026-11-28 test: radio drama 3/3 (Cebuano function words: hain, man, kaayo, lang); flash-lite LID said tgl, flash-lite transcript Cebuano; accepted provisionally, recheck from the first daytime chunk"},
+  {"id": "brigada-cebu", "url": "http://18.141.67.248:8026/stream/1/", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": true, "evidence": "2026-11-28 test: 1/3 Cebuano call-in game talk, 2/3 music (one Tagalog song); evening music block, daytime is news"},
+  {"id": "brigada-davao", "url": "http://18.141.67.248:8004/stream/1/", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": false, "evidence": "2026-11-28 test: carried the same network call-in game as brigada-cebu at the same minute (simulcast); held back to avoid duplicate hours"},
+  {"id": "aksyon-radyo-cebu", "url": "http://5.9.13.39:8110/stream", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": false, "evidence": "2026-11-28 test: 3/3 English pop music (Saturday evening); retest on a weekday morning before use"},
+  {"id": "aksyon-radyo-davao", "url": "http://5.9.13.39:8140/stream", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": false, "evidence": "2026-11-28 test: 3/3 English pop music (Saturday evening); retest on a weekday morning before use"},
+  {"id": "dytr-bohol", "url": "https://stream.zeno.fm/gg1zav3tnywuv", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": false, "evidence": "2026-11-28 test: inconclusive (flash-lite: music/noisy 3/3; station_lid said tgl news_talk); retest with gemini-3.8-flash"},
+  {"id": "rpn-dykc-cebu", "url": "http://88.198.70.25:8236/stream", "source_page": "https://www.radio-browser.info/", "language": "ceb",
+   "accepted": false, "evidence": "2026-11-28: stream timed out after 32 s in both test captures (11:26 and 11:31 UTC)"}
+]
