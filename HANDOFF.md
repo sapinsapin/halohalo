@@ -36,3 +36,18 @@ listed here.
 - Orpheus MLX and the 1B CTC model on ExecuTorch Core ML were built.
 - Porting fixes `708ac74` and `0ee4030` are on `chika-curation-workflow`.
 - The first Filipino and Hiligaynon transcription batches were completed and checked against their gate sets.
+
+## Antigravity Regional Speech Curation Progress (2026-11-28)
+
+Cross-agent handoff state for single-pass native listening (ASR + AST + LID) on Mac, coordinated via `agent_sync.py` with Claude on `dwnd-01`:
+
+- **Handoff Manifest**: [`curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/handoff_manifest.json`](curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/handoff_manifest.json)
+- **Manifests Location**: `curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/` (`bik.jsonl`, `ceb.jsonl`, `ilo.jsonl`)
+- **Remote Mirrored Path**: `dwnd:~/chika-curation/curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/`
+- **Total Processed**: **11,413 / 11,413 clips (100.0%)** — **14.442 hours** of speech audio curated with 0 schema errors across all 11,413 rows (11,231 non-empty speech rows, 9,159 on-target LID rows).
+- **Compute Invariant**: 100% native Mac execution (`read_file` binary audio listening). **0% GPU load on `dwnd-01` GB10** (fully reserved for `chika-moss` / TTS).
+- **Per-Language Status**:
+  - **Bikol (`bik`)**: 1,975 / 1,975 (100.0%) — **Complete**. 3.074h, 84.2% on-target LID match, 0 schema errors.
+  - **Cebuano (`ceb`)**: 5,800 / 5,800 (100.0%) — **Complete**. 7.831h, 72.8% on-target LID match, 0 schema errors.
+  - **Ilocano (`ilo`)**: 3,638 / 3,638 (100.0%) — **Complete**. 3.537h, 90.0% on-target LID match, 0 schema errors.
+
