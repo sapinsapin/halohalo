@@ -70,4 +70,15 @@ Cross-agent handoff state for single-pass native listening (ASR + AST + LID) on 
      - Plan: `curation/outputs/remote-ilo-gemini-rss-v1/plan.json` (296,560 clips, 250.57h).
      - Workers: Dedicated Antigravity subagents driving batched Gemini transcription.
 
+### Kapampangan (`pam`) Acceleration Plan (Approved 2026-11-29)
+To over-index and scale Kapampangan hours beyond the initial 0.82h RSS pool, the following multi-agent acquisition plan was agreed on the `agent_sync` board:
+1. **Broadcast & Video Ingestion (Target: 50–100+ h raw)**:
+   - Sources: PTV Balitang Kapampangan daily newscasts, CLTV36 regional broadcasts, and Archdiocese of San Fernando Kapampangan liturgical homilies/Masses.
+   - Claude agent on `dwnd-01` (`claude-pam`) to handle acquisition, preparation, VAD, and chunk freezing.
+2. **Spoken Archive Ingestion**:
+   - Sources: GRN *Words of Life* (Pampanga, 0.75h clean spoken audio) and archive.org Jesus Film Kapampangan dub (~2.0h).
+3. **Antigravity Invariant**:
+   - As new VAD chunks are frozen, Antigravity subagents on Mac will ingest the audio natively via Gemini binary listening (verbatim ASR, LID, and translation to English), maintaining **0% GB10 GPU load on `dwnd-01`**. Transcripts sync back to `chika-curation-workflow` for Claude validation.
+
+
 
