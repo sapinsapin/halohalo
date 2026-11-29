@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-11-28T21:29:35.953736+00:00",
+  "languages": {
+    "bik": {
+      "language": "bik",
+      "manifest": "/Users/timsan/halohalo/repo/curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/bik.jsonl",
+      "queue_total": 1975,
+      "completed_rows": 1975,
+      "nonempty_speech_rows": 1944,
+      "empty_no_speech_rows": 31,
+      "on_target_lid_rows": 1662,
+      "on_target_pct": 84.2,
+      "completed_hours": 3.074,
+      "nonempty_hours": 3.064,
+      "on_target_hours": 2.85
+    },
+    "ceb": {
+      "language": "ceb",
+      "manifest": "/Users/timsan/halohalo/repo/curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/ceb.jsonl",
+      "queue_total": 5800,
+      "completed_rows": 5800,
+      "nonempty_speech_rows": 5712,
+      "empty_no_speech_rows": 88,
+      "on_target_lid_rows": 4223,
+      "on_target_pct": 72.8,
+      "completed_hours": 7.831,
+      "nonempty_hours": 7.788,
+      "on_target_hours": 6.452
+    },
+    "ilo": {
+      "language": "ilo",
+      "manifest": "/Users/timsan/halohalo/repo/curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/ilo.jsonl",
+      "queue_total": 3638,
+      "completed_rows": 3638,
+      "nonempty_speech_rows": 3575,
+      "empty_no_speech_rows": 63,
+      "on_target_lid_rows": 3274,
+      "on_target_pct": 90.0,
+      "completed_hours": 3.537,
+      "nonempty_hours": 3.513,
+      "on_target_hours": 3.302
+    }
+  },
+  "totals": {
+    "completed_rows": 11413,
+    "nonempty_speech_rows": 11231,
+    "on_target_lid_rows": 9159,
+    "completed_hours": 14.442
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "handoff_version": "1.0",
+  "generated_at": "2026-11-28T21:30:04Z",
+  "pipeline": "antigravity-gemini-mac-pending-v1",
+  "host": "mac-timsan",
+  "model": "antigravity-gemini-native",
+  "single_pass_asr_ast_lid": true,
+  "compute_summary": {
+    "mac_local_listening": "100%",
+    "dwnd01_gb10_gpu_used": "0%",
+    "reth5et_gpu_used": "0%"
+  },
+  "datasets": {
+    "bik": {
+      "language": "bik",
+      "manifest_path": "curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/bik.jsonl",
+      "total_queue": 1975,
+      "completed_rows": 1975,
+      "percent_complete": 100.0,
+      "completed_hours": 3.074,
+      "nonempty_speech_rows": 1944,
+      "empty_speech_rows": 31,
+      "on_target_lid_rows": 1662,
+      "on_target_pct": 84.2,
+      "schema_errors": 0,
+      "status": "complete"
+    },
+    "ceb": {
+      "language": "ceb",
+      "manifest_path": "curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/ceb.jsonl",
+      "total_queue": 5800,
+      "completed_rows": 5800,
+      "percent_complete": 100.0,
+      "completed_hours": 7.831,
+      "nonempty_speech_rows": 5712,
+      "empty_speech_rows": 88,
+      "on_target_lid_rows": 4223,
+      "on_target_pct": 72.8,
+      "schema_errors": 0,
+      "status": "complete"
+    },
+    "ilo": {
+      "language": "ilo",
+      "manifest_path": "curation/outputs/antigravity-gemini-mac-pending-v1/chika_manifests/ilo.jsonl",
+      "total_queue": 3638,
+      "completed_rows": 3638,
+      "percent_complete": 100.0,
+      "completed_hours": 3.537,
+      "nonempty_speech_rows": 3575,
+      "empty_speech_rows": 63,
+      "on_target_lid_rows": 3274,
+      "on_target_pct": 90.0,
+      "schema_errors": 0,
+      "status": "complete"
+    }
+  },
+  "totals": {
+    "total_queue": 11413,
+    "completed_rows": 11413,
+    "completed_hours": 14.442,
+    "nonempty_speech_rows": 11231,
+    "on_target_lid_rows": 9159,
+    "schema_errors": 0,
+    "percent_complete": 100.0
+  }
+}
