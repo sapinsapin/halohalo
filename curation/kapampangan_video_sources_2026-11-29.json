@@ -1,0 +1,601 @@
+{
+ "snapshot_at": "2026-11-29",
+ "language": "pam",
+ "status": "listed_not_downloaded_youtube_blocked_on_dwnd",
+ "approval": "Tim approved YouTube/Facebook downloads and the GRN and Jesus Film archives on 2026-11-29 for private training only; nothing is published.",
+ "block": {
+  "host": "dwnd-01",
+  "observed_at": "2026-11-29T17:30Z",
+  "what": "yt-dlp 2026.11.23 (with the deno JS runtime and yt-dlp-ejs installed) gets \"Sign in to confirm you're not a bot\" from YouTube on every watch-page request (2 videos on 2 channels, also with --skip-download). Channel and playlist listings and search (--flat-playlist) work.",
+  "handling": "Not worked around: no cookies, no login, no alternative clients, proxies or tokens. Zero YouTube audio was downloaded.",
+  "options_for_tim": [
+   "run run_download.py on a host YouTube does not wall (the Mac works only if its uplink to dwnd is acceptable: about 30 GB for 500 h at 45-85 KB/s is several days; reth5et is another candidate)",
+   "Tim supplies his own signed-in cookies file on dwnd (his decision; the agent must not create or export one)",
+   "ask the channel owners for files (Umpukan Kapampangan, CCMI, the parishes, DepEd ETUlay)"
+  ]
+ },
+ "facebook": {
+  "state": "not listed",
+  "what": "yt-dlp has no extractor for Facebook page video lists (\"Unsupported URL\" for facebook.com/CLTV36/videos); listing a page needs a signed-in session, which is out of bounds. Single public video URLs were not tried because none were collected."
+ },
+ "method": "Metadata only. discover_search.py: 61 YouTube searches x 60 results, tallied by channel. list_sources.py: --flat-playlist listing of the /videos and /streams tabs (or a channel search) of 25 candidates, items >= 60 s, optional title filter. Hours are listed durations, not speech. Scripts in curation/job_scripts/2026-11-29/pam/, raw listings on dwnd in outputs/acquire-pam-video-v1/discovery/.",
+ "totals": {
+  "candidates": 25,
+  "kept_or_capped_listed_hours": 2929.0,
+  "planned_hours": 499.8
+ },
+ "sources": [
+  {
+   "source_id": "yt-umpukan-kapampangan",
+   "url": "https://www.youtube.com/channel/UC1pbUkUPM3IzBLjpTRZ1S-Q",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 72,
+   "listed_hours": 72.8,
+   "items_kept": 72,
+   "kept_listed_hours": 72.8,
+   "speech": "talk show (panel conversation)",
+   "language_evidence": "channel and every episode titled \"Umpukan Kapampangan Ep. N\"; conversation programme, so likely the cleanest long-form talk. Titles only.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep",
+   "download_priority": 1,
+   "planned_hours": 72.8,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-kapampangan-podcast",
+   "url": "https://www.youtube.com/channel/UC4jcH281yN5eng_M2URtLGg",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 15,
+   "listed_hours": 2.8,
+   "items_kept": 15,
+   "kept_listed_hours": 2.8,
+   "speech": "podcast conversation",
+   "language_evidence": "Kapampangan episode titles (\"DENG PARATUT A MAGMOTOR\", \"UMPISAN TANE\"). Titles only.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep",
+   "download_priority": 2,
+   "planned_hours": 2.8,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-thearchannel-ptv-bk",
+   "url": "https://www.youtube.com/playlist?list=PLPT6gpZBZeCBSE_EWGFrXBTcqCYVmlFT3",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 12,
+   "listed_hours": 0.2,
+   "items_kept": 9,
+   "kept_listed_hours": 0.2,
+   "speech": "news reading",
+   "language_evidence": "PTV Balitang Kapampangan segments with fully Kapampangan headlines (\"PBBM, pemye no reng Cert. of Condonation kareng ortelanu keng Tarlac\"). Re-upload by a third channel; 9 clips of about 1 minute.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep",
+   "download_priority": 3,
+   "planned_hours": 0.2,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-ccmi-kapampangan-service",
+   "url": "https://www.youtube.com/channel/UCDMGxmwcUDS0yCwPzL6D8_A",
+   "platform": "youtube",
+   "title_filter": "kapampangan",
+   "items_listed": 105,
+   "listed_hours": 108.1,
+   "items_kept": 46,
+   "kept_listed_hours": 53.2,
+   "speech": "church service: sermon plus worship songs",
+   "language_evidence": "titles \"KAPAMPANGAN SERVICE | CCMI PULPIT OF GRACE\" (the channel also posts non-Kapampangan services, filtered out). Titles only; sermons may mix Tagalog and English.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep",
+   "download_priority": 4,
+   "planned_hours": 53.2,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-edtech-mtb-kapampangan",
+   "url": "https://www.youtube.com/channel/UCYn9XKAZJuxJlArJLxYqD5A/search?query=MTB+MLE+Kapampangan",
+   "platform": "youtube",
+   "title_filter": "kapampangan",
+   "items_listed": 270,
+   "listed_hours": 218.5,
+   "items_kept": 127,
+   "kept_listed_hours": 101.7,
+   "speech": "DepEd TV mother-tongue lessons (teacher talk, grade 1-3)",
+   "language_evidence": "titles \"MTB MLE 1/2/3 Kapampangan - <day> Q# Week #\" (ETUlay). Titles only. Probably overlaps the DepEd Philippines uploads of the same broadcasts.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep",
+   "download_priority": 5,
+   "planned_hours": 60,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-deped-mtb-kapampangan",
+   "url": "https://www.youtube.com/channel/UCzmGqZ9YrqHY3oe009ovdig/search?query=MTB+MLE+Kapampangan",
+   "platform": "youtube",
+   "title_filter": "kapampangan",
+   "items_listed": 149,
+   "listed_hours": 121.9,
+   "items_kept": 104,
+   "kept_listed_hours": 83.9,
+   "speech": "DepEd TV mother-tongue lessons",
+   "language_evidence": "same series as yt-edtech-mtb-kapampangan on the DepEd Philippines channel; expect duplicates (byte dedup will not catch re-encodes).",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep",
+   "download_priority": 6,
+   "planned_hours": 40,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-cltv36-kapampangan-shows",
+   "url": "https://www.youtube.com/channel/UCB3wmOxoFI1_-NeGBYvdmWg",
+   "platform": "youtube",
+   "title_filter": "bawal ing tsismis|amanung sisuan|\\b(ning|king|keng|deng|reng)\\b",
+   "items_listed": 7774,
+   "listed_hours": 2803.9,
+   "items_kept": 1037,
+   "kept_listed_hours": 129.5,
+   "speech": "TV talk show and features",
+   "language_evidence": "subset of CLTV36 whose titles carry Kapampangan function words or the shows \"Bawal ing Tsismis kang Sonia S...\" (63 episodes, 17.6 h) and \"Amanung Sisuan\". The word filter also catches Tagalog headlines that quote Kapampangan event names, so only part is Kapampangan speech.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep_subset",
+   "download_priority": 7,
+   "planned_hours": 40,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-good-shepherd-bulaon",
+   "url": "https://www.youtube.com/channel/UCm7M1wENJ7aV9OpTVbDlkrA",
+   "platform": "youtube",
+   "title_filter": "kapampangan|misang|pamisamban",
+   "items_listed": 939,
+   "listed_hours": 1383.1,
+   "items_kept": 764,
+   "kept_listed_hours": 1184.3,
+   "speech": "Mass: liturgy, readings, homily; sung parts and waiting time",
+   "language_evidence": "titles \"<date> - Nth Sunday in Ordinary Time (Kapampangan Mass)\"; 764 of 939 uploads match. Titles only; homilies in Pampanga often mix Tagalog.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep_capped",
+   "download_priority": 8,
+   "planned_hours": 60,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-asoll-rectoral",
+   "url": "https://www.youtube.com/channel/UCbu_kuoIk4D9ziaAbluNRug",
+   "platform": "youtube",
+   "title_filter": "kapampangan|misang",
+   "items_listed": 655,
+   "listed_hours": 935.6,
+   "items_kept": 362,
+   "kept_listed_hours": 549.3,
+   "speech": "Mass",
+   "language_evidence": "titles \"Catholic Kapampangan Mass - Ing Kapat nang Aldo ning Simbang Bengi\"; 362 of 655 uploads match. Titles only.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep_capped",
+   "download_priority": 9,
+   "planned_hours": 50,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-sjv-amos",
+   "url": "https://www.youtube.com/channel/UCk4DMqlC7B5gnAseVViWOWQ",
+   "platform": "youtube",
+   "title_filter": "kapampangan|misang",
+   "items_listed": 2323,
+   "listed_hours": 2481.1,
+   "items_kept": 314,
+   "kept_listed_hours": 377.4,
+   "speech": "Mass",
+   "language_evidence": "titles \"Ing Ka-N a Domingo ning Karaniwan a Panaun | Kapampangan Mass\"; 314 of 2,323 uploads match. Titles only.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep_capped",
+   "download_priority": 10,
+   "planned_hours": 45,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-lubao-san-agustin",
+   "url": "https://www.youtube.com/channel/UCap9J84cKWMDj0xuRycqhfw",
+   "platform": "youtube",
+   "title_filter": "kapampangan|misang",
+   "items_listed": 369,
+   "listed_hours": 426.4,
+   "items_kept": 270,
+   "kept_listed_hours": 325.8,
+   "speech": "Mass",
+   "language_evidence": "titles \"DAILY MASS | KAPAMPANGAN MASS | <date>\"; 270 of 369 uploads match. Titles only.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep_capped",
+   "download_priority": 11,
+   "planned_hours": 45,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-san-luis-gonzaga",
+   "url": "https://www.youtube.com/channel/UCxS1wNlTceFAmByeJbPN5ew",
+   "platform": "youtube",
+   "title_filter": "kapampangan|misang",
+   "items_listed": 182,
+   "listed_hours": 204.2,
+   "items_kept": 32,
+   "kept_listed_hours": 48.1,
+   "speech": "Mass",
+   "language_evidence": "titles \"Misang Kapampangan | Ing Kalabing Anam nang Domingu...\"; 32 of 182 uploads match. Titles only.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "keep_capped",
+   "download_priority": 12,
+   "planned_hours": 30.8,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-asf-radio-919",
+   "url": "https://www.youtube.com/channel/UCLRnW6BArAjHchmMlerLezQ",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 6197,
+   "listed_hours": 5954.5,
+   "items_kept": 6185,
+   "kept_listed_hours": 5954.4,
+   "speech": "Archdiocese of San Fernando radio: talk programmes, Mass on radio, rosary",
+   "language_evidence": "5,954 h listed. Programme names are mixed: Tagalog (\"Barkadahan Kay Kristo\", \"Kuwentuhang Katoliko\", \"Public Service Advisory\") and Kapampangan (\"Misa king Radyu\", \"METANOIA, METINU YA\", \"Kapampangan Breviary\", \"Kapampangan Rosary\"). Could be the largest Kapampangan talk source or mostly Tagalog; do not bulk download before sampling.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-newsline-1031",
+   "url": "https://www.youtube.com/channel/UC5nx5chWEMvgiU9FuU_AxRQ",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 4971,
+   "listed_hours": 2980.1,
+   "items_kept": 4859,
+   "kept_listed_hours": 2978.8,
+   "speech": "radio talk programmes",
+   "language_evidence": "2,979 h listed, programme titles mostly Tagalog/English (\"Bida Central Luzon\", \"Usapang Bayan\", \"The Empire Hour\"). \"Tatak Kapampangan\" and \"Amanung Sisuan\" episodes total 91 h and are the likely Kapampangan part. On 28-29 Nov the live stream of this station was Tagalog by MMS-LID.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-cltv36",
+   "url": "https://www.youtube.com/channel/UCB3wmOxoFI1_-NeGBYvdmWg",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 7774,
+   "listed_hours": 2803.9,
+   "items_kept": 7686,
+   "kept_listed_hours": 2802.9,
+   "speech": "regional TV news",
+   "language_evidence": "2,803 h listed. Headlines are Tagalog; the CLTV36 Spotlight podcast was Tagalog by MMS-LID on 2026-11-28 (tgl 0.997 x3). Only the Kapampangan-titled subset is kept (yt-cltv36-kapampangan-shows).",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "reject",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-rw-951",
+   "url": "https://www.youtube.com/channel/UCm_3rKt3O_zAmkqJyuZVtug",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 3002,
+   "listed_hours": 883.8,
+   "items_kept": 2956,
+   "kept_listed_hours": 883.2,
+   "speech": "FM station clips and news items",
+   "language_evidence": "883 h listed; titles are Tagalog news headlines and music segments. No Kapampangan evidence.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "reject",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-fr-jowel-gatus",
+   "url": "https://www.youtube.com/channel/UC-BiW9G1BsJV1pm7pA5zc2g",
+   "platform": "youtube",
+   "title_filter": "kapampangan|misang",
+   "items_listed": 2685,
+   "listed_hours": 1648.8,
+   "items_kept": 0,
+   "kept_listed_hours": 0.0,
+   "speech": "Mass",
+   "language_evidence": "2,685 uploads titled \"SUNDAY FILIPINO LIVE MASS\"; none says Kapampangan.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "reject",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-roland-de-la-paz",
+   "url": "https://www.youtube.com/channel/UCjK29eWeaVzlZrVM98A03sA",
+   "platform": "youtube",
+   "title_filter": "kapampangan",
+   "items_listed": 386,
+   "listed_hours": 292.0,
+   "items_kept": 18,
+   "kept_listed_hours": 9.7,
+   "speech": "devotional readings/songs",
+   "language_evidence": "18 uploads marked \"(Kapampangan)\", 9.7 h; may be sung.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-kapampangan-center-hau",
+   "url": "https://www.youtube.com/channel/UCaY_73WyVUOGa3Um2BwXhWg",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 40,
+   "listed_hours": 3.6,
+   "items_kept": 32,
+   "kept_listed_hours": 3.5,
+   "speech": "Holy Angel University Center for Kapampangan Studies: event videos and AVPs",
+   "language_evidence": "32 uploads, 3.5 h; mixed English/Kapampangan event coverage expected.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-ptv-balitang-kapampangan",
+   "url": "https://www.youtube.com/channel/UCJCUbMaY593_4SN1QPG7NFQ/search?query=%22Balitang+Kapampangan%22",
+   "platform": "youtube",
+   "title_filter": "balitang kapampangan",
+   "items_listed": 34,
+   "listed_hours": 1.6,
+   "items_kept": 0,
+   "kept_listed_hours": 0.0,
+   "speech": "promos",
+   "language_evidence": "PTV Philippines channel search returns 34 short promos (1.6 h listed) and no full \"Balitang Kapampangan\" newscasts over 60 s matching the title. The newscast does not appear to be archived on YouTube; it may be on Facebook.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "reject",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-laizas-playmates-pusoy-dos",
+   "url": "https://www.youtube.com/channel/UCHwD-dahqjEoclxgFesH-3g",
+   "platform": "youtube",
+   "title_filter": "kapampangan|pusoy",
+   "items_listed": 71,
+   "listed_hours": 35.4,
+   "items_kept": 32,
+   "kept_listed_hours": 22.6,
+   "speech": "comedy duo stage shows (Pusoy Dos); songs mixed in",
+   "language_evidence": "32 uploads, 22.6 h, titles \"PUSOY DOS | KAPAMPANGAN COMEDY\". Live audience noise and music.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-burgie-d",
+   "url": "https://www.youtube.com/channel/UCST8F7tzOgeGHXsa6edHEjQ",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 166,
+   "listed_hours": 11.7,
+   "items_kept": 162,
+   "kept_listed_hours": 11.7,
+   "speech": "Kapampangan dub parodies",
+   "language_evidence": "162 short videos, 11.7 h, Kapampangan titles (\"ENE GAGAMIT KAMUTING DUTUNG BAPA\"). Voice-over on third-party video.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-renato-alzadon",
+   "url": "https://www.youtube.com/channel/UC80xSYMJjy5GZQdCEfgidSg",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 162,
+   "listed_hours": 10.9,
+   "items_kept": 162,
+   "kept_listed_hours": 10.9,
+   "speech": "Kapampangan poetry readings and songs",
+   "language_evidence": "162 uploads, 10.9 h, Kapampangan titles (\"Ing Indu\", \"Pamag-aral keng Pamanyulat ... Poesiang Kapampangan\").",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-we-the-lokal",
+   "url": "https://www.youtube.com/channel/UCCDsqdGE3zvK_7o-5PGHdWg",
+   "platform": "youtube",
+   "title_filter": null,
+   "items_listed": 87,
+   "listed_hours": 13.2,
+   "items_kept": 83,
+   "kept_listed_hours": 13.2,
+   "speech": "vlogs",
+   "language_evidence": "83 uploads, 13.2 h; some titles Kapampangan, some English.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  },
+  {
+   "source_id": "yt-inc-radio-pampanga",
+   "url": "https://www.youtube.com/channel/UCbRO2CbeVVaad5PQRfh0e6A/search?query=%22INCRadio+Pampanga%22",
+   "platform": "youtube",
+   "title_filter": "pampanga",
+   "items_listed": 18,
+   "listed_hours": 8.9,
+   "items_kept": 17,
+   "kept_listed_hours": 8.9,
+   "speech": "radio programme",
+   "language_evidence": "17 \"INCRadio Pampanga\" episodes, 8.9 h; INC broadcasts are usually Tagalog.",
+   "audio_language_check": "not possible: YouTube bot wall on dwnd blocks every per-video request, including 30 s snippets",
+   "decision": "needs_audio_check",
+   "download_priority": null,
+   "planned_hours": 0,
+   "downloaded_hours": 0,
+   "rights": {
+    "training": "unknown",
+    "commercial": "unknown",
+    "redistribution": "unknown"
+   }
+  }
+ ],
+ "archives": [
+  {
+   "source_id": "grn-pampanga-words-of-life",
+   "platform": "globalrecordings.net (media CDN zip)",
+   "url": "https://globalrecordings.net/en/language/pam",
+   "items": 13,
+   "raw_hours": 0.745,
+   "state": "downloaded, VAD done, frozen",
+   "stated_terms": "GRN programme pages: \"This recording may be freely copied for personal or local ministry use on condition that it is not modified, and it is not sold or bundled with other products which are sold.\" Other uses need GRN permission. (Read through a web search copy; globalrecordings.net pages return a bot challenge to dwnd, the media zip does not.)",
+   "language_check": "MMS-LID on a 30 s snippet per track: 8 of 12 pam at 0.996-0.998; the other 4 are hymn tracks (random labels). Caveat: MMS was trained on GRN-type recordings, so this is weak independent evidence."
+  },
+  {
+   "source_id": "jesus-film-kapampangan",
+   "platform": "archive.org",
+   "url": "https://archive.org/details/jesus-film-kapampangan-language",
+   "items": 1,
+   "raw_hours": 2.029,
+   "state": "downloaded (audio stream only, 59.7 MB), VAD done, frozen",
+   "stated_terms": "archive.org item by a third-party uploader, no licence field. jesusfilm.org terms: materials are for personal, informational use; no distribution, modification or derivative works; the FAQ says copying the films for distribution is not allowed.",
+   "language_check": "MMS-LID on 6 snippets: 4 pam (0.93-0.997), 1 tgl 0.91 (at 1:30:00), 1 music."
+  }
+ ]
+}

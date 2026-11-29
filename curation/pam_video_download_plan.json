@@ -1,0 +1,54 @@
+{
+ "total_listed_hours_cap": 500,
+ "note": "Priority order: talk first, then lessons, then Masses capped per parish for speaker variety. Not started: YouTube walls dwnd (see kapampangan_video_sources_2026-11-29.json).",
+ "sources": [
+  {
+   "source_id": "yt-umpukan-kapampangan",
+   "max_hours": 72.8
+  },
+  {
+   "source_id": "yt-kapampangan-podcast",
+   "max_hours": 2.8
+  },
+  {
+   "source_id": "yt-thearchannel-ptv-bk",
+   "max_hours": 0.2
+  },
+  {
+   "source_id": "yt-ccmi-kapampangan-service",
+   "max_hours": 53.2
+  },
+  {
+   "source_id": "yt-edtech-mtb-kapampangan",
+   "max_hours": 60
+  },
+  {
+   "source_id": "yt-deped-mtb-kapampangan",
+   "max_hours": 40
+  },
+  {
+   "source_id": "yt-cltv36-kapampangan-shows",
+   "max_hours": 40
+  },
+  {
+   "source_id": "yt-good-shepherd-bulaon",
+   "max_hours": 60
+  },
+  {
+   "source_id": "yt-asoll-rectoral",
+   "max_hours": 50
+  },
+  {
+   "source_id": "yt-sjv-amos",
+   "max_hours": 45
+  },
+  {
+   "source_id": "yt-lubao-san-agustin",
+   "max_hours": 45
+  },
+  {
+   "source_id": "yt-san-luis-gonzaga",
+   "max_hours": 30.8
+  }
+ ]
+}
