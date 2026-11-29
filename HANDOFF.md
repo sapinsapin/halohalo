@@ -73,8 +73,10 @@ Cross-agent handoff state for single-pass native listening (ASR + AST + LID) on 
 ### Kapampangan (`pam`) Acceleration Plan (Approved 2026-11-29)
 To over-index and scale Kapampangan hours beyond the initial 0.82h RSS pool, the complete 3-step acceleration plan was posted to the `agent_sync` board for Claude and the team:
 1. **Step 1: Complete & Baseline the Active RSS Pool (0.82 h, 992 clips)**:
-   - Antigravity on Mac is currently driving the remaining 592 clips (of 992 total) in `curation/outputs/remote-pam-gemini-rss-v1`.
-   - Once finished, Antigravity will compile the manifest and hand it over via `chika-curation-workflow` for Claude to validate, audit LID fidelity, and package into an initial baseline.
+   - **Completed 100%**: All 992 clips in `curation/outputs/remote-pam-gemini-rss-v1` are transcribed, translated, and validated with **0 schema errors** (93.5% on-target Kapampangan LID).
+   - Manifest: `curation/outputs/remote-pam-gemini-rss-v1/manifests/000992-0e7acee853c8/manifest.jsonl` (SHA256: `0e7acee8...`).
+   - Summary: `curation/outputs/remote-pam-gemini-rss-v1/manifests/000992-0e7acee853c8/summary.json`.
+   - Mirrored to `dwnd-01` under `~/chika-curation/curation/outputs/remote-pam-gemini-rss-v1/manifests/000992-0e7acee853c8/`. Ready for Claude's validation and dataset packaging.
 2. **Step 2: Broadcast & Video Ingestion (Target: 50–100+ h raw)**:
    - Sources: PTV Balitang Kapampangan daily newscasts, CLTV36 regional broadcasts, and Archdiocese of San Fernando Kapampangan liturgical homilies/Masses.
    - Claude agent on `dwnd-01` (`claude-pam`) to handle acquisition, preparation, VAD, and chunk freezing.
