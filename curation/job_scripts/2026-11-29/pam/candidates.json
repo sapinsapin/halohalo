@@ -1,26 +1,142 @@
 [
- {"id": "yt-good-shepherd-bulaon", "url": "https://www.youtube.com/channel/UCm7M1wENJ7aV9OpTVbDlkrA", "match": "kapampangan|misang|pamisamban"},
- {"id": "yt-asoll-rectoral", "url": "https://www.youtube.com/channel/UCbu_kuoIk4D9ziaAbluNRug", "match": "kapampangan|misang"},
- {"id": "yt-asf-radio-919", "url": "https://www.youtube.com/channel/UCLRnW6BArAjHchmMlerLezQ", "match": ""},
- {"id": "yt-sjv-amos", "url": "https://www.youtube.com/channel/UCk4DMqlC7B5gnAseVViWOWQ", "match": "kapampangan|misang"},
- {"id": "yt-lubao-san-agustin", "url": "https://www.youtube.com/channel/UCap9J84cKWMDj0xuRycqhfw", "match": "kapampangan|misang"},
- {"id": "yt-san-luis-gonzaga", "url": "https://www.youtube.com/channel/UCxS1wNlTceFAmByeJbPN5ew", "match": "kapampangan|misang"},
- {"id": "yt-fr-jowel-gatus", "url": "https://www.youtube.com/channel/UC-BiW9G1BsJV1pm7pA5zc2g", "match": "kapampangan|misang"},
- {"id": "yt-cltv36", "url": "https://www.youtube.com/channel/UCB3wmOxoFI1_-NeGBYvdmWg", "match": ""},
- {"id": "yt-umpukan-kapampangan", "url": "https://www.youtube.com/channel/UC1pbUkUPM3IzBLjpTRZ1S-Q", "match": ""},
- {"id": "yt-ccmi-kapampangan-service", "url": "https://www.youtube.com/channel/UCDMGxmwcUDS0yCwPzL6D8_A", "match": "kapampangan"},
- {"id": "yt-deped-mtb-kapampangan", "url": "https://www.youtube.com/channel/UCzmGqZ9YrqHY3oe009ovdig", "match": "kapampangan"},
- {"id": "yt-edtech-mtb-kapampangan", "url": "https://www.youtube.com/channel/UCYn9XKAZJuxJlArJLxYqD5A", "match": "kapampangan"},
- {"id": "yt-newsline-1031", "url": "https://www.youtube.com/channel/UC5nx5chWEMvgiU9FuU_AxRQ", "match": ""},
- {"id": "yt-rw-951", "url": "https://www.youtube.com/channel/UCm_3rKt3O_zAmkqJyuZVtug", "match": ""},
- {"id": "yt-kapampangan-podcast", "url": "https://www.youtube.com/channel/UC4jcH281yN5eng_M2URtLGg", "match": ""},
- {"id": "yt-roland-de-la-paz", "url": "https://www.youtube.com/channel/UCjK29eWeaVzlZrVM98A03sA", "match": "kapampangan"},
- {"id": "yt-kapampangan-center-hau", "url": "https://www.youtube.com/channel/UCaY_73WyVUOGa3Um2BwXhWg", "match": ""},
- {"id": "yt-ptv-balitang-kapampangan", "url": "https://www.youtube.com/channel/UCJCUbMaY593_4SN1QPG7NFQ/search?query=%22Balitang+Kapampangan%22", "tabs": [""], "match": "balitang kapampangan"},
- {"id": "yt-thearchannel-ptv-bk", "url": "https://www.youtube.com/playlist?list=PLPT6gpZBZeCBSE_EWGFrXBTcqCYVmlFT3", "tabs": [""], "match": ""},
- {"id": "yt-laizas-playmates-pusoy-dos", "url": "https://www.youtube.com/channel/UCHwD-dahqjEoclxgFesH-3g", "match": "kapampangan|pusoy"},
- {"id": "yt-burgie-d", "url": "https://www.youtube.com/channel/UCST8F7tzOgeGHXsa6edHEjQ", "match": ""},
- {"id": "yt-renato-alzadon", "url": "https://www.youtube.com/channel/UC80xSYMJjy5GZQdCEfgidSg", "match": ""},
- {"id": "yt-we-the-lokal", "url": "https://www.youtube.com/channel/UCCDsqdGE3zvK_7o-5PGHdWg", "match": ""},
- {"id": "yt-inc-radio-pampanga", "url": "https://www.youtube.com/channel/UCbRO2CbeVVaad5PQRfh0e6A/search?query=%22INCRadio+Pampanga%22", "tabs": [""], "match": "pampanga"}
+ {
+  "id": "yt-good-shepherd-bulaon",
+  "url": "https://www.youtube.com/channel/UCm7M1wENJ7aV9OpTVbDlkrA",
+  "match": "kapampangan|misang|pamisamban"
+ },
+ {
+  "id": "yt-asoll-rectoral",
+  "url": "https://www.youtube.com/channel/UCbu_kuoIk4D9ziaAbluNRug",
+  "match": "kapampangan|misang"
+ },
+ {
+  "id": "yt-asf-radio-919",
+  "url": "https://www.youtube.com/channel/UCLRnW6BArAjHchmMlerLezQ",
+  "match": ""
+ },
+ {
+  "id": "yt-sjv-amos",
+  "url": "https://www.youtube.com/channel/UCk4DMqlC7B5gnAseVViWOWQ",
+  "match": "kapampangan|misang"
+ },
+ {
+  "id": "yt-lubao-san-agustin",
+  "url": "https://www.youtube.com/channel/UCap9J84cKWMDj0xuRycqhfw",
+  "match": "kapampangan|misang"
+ },
+ {
+  "id": "yt-san-luis-gonzaga",
+  "url": "https://www.youtube.com/channel/UCxS1wNlTceFAmByeJbPN5ew",
+  "match": "kapampangan|misang"
+ },
+ {
+  "id": "yt-fr-jowel-gatus",
+  "url": "https://www.youtube.com/channel/UC-BiW9G1BsJV1pm7pA5zc2g",
+  "match": "kapampangan|misang"
+ },
+ {
+  "id": "yt-cltv36",
+  "url": "https://www.youtube.com/channel/UCB3wmOxoFI1_-NeGBYvdmWg",
+  "match": ""
+ },
+ {
+  "id": "yt-umpukan-kapampangan",
+  "url": "https://www.youtube.com/channel/UC1pbUkUPM3IzBLjpTRZ1S-Q",
+  "match": ""
+ },
+ {
+  "id": "yt-ccmi-kapampangan-service",
+  "url": "https://www.youtube.com/channel/UCDMGxmwcUDS0yCwPzL6D8_A",
+  "match": "kapampangan"
+ },
+ {
+  "id": "yt-deped-mtb-kapampangan",
+  "url": "https://www.youtube.com/channel/UCzmGqZ9YrqHY3oe009ovdig/search?query=MTB+MLE+Kapampangan",
+  "match": "kapampangan",
+  "tabs": [
+   ""
+  ]
+ },
+ {
+  "id": "yt-edtech-mtb-kapampangan",
+  "url": "https://www.youtube.com/channel/UCYn9XKAZJuxJlArJLxYqD5A/search?query=MTB+MLE+Kapampangan",
+  "match": "kapampangan",
+  "tabs": [
+   ""
+  ]
+ },
+ {
+  "id": "yt-newsline-1031",
+  "url": "https://www.youtube.com/channel/UC5nx5chWEMvgiU9FuU_AxRQ",
+  "match": ""
+ },
+ {
+  "id": "yt-rw-951",
+  "url": "https://www.youtube.com/channel/UCm_3rKt3O_zAmkqJyuZVtug",
+  "match": ""
+ },
+ {
+  "id": "yt-kapampangan-podcast",
+  "url": "https://www.youtube.com/channel/UC4jcH281yN5eng_M2URtLGg",
+  "match": ""
+ },
+ {
+  "id": "yt-roland-de-la-paz",
+  "url": "https://www.youtube.com/channel/UCjK29eWeaVzlZrVM98A03sA",
+  "match": "kapampangan"
+ },
+ {
+  "id": "yt-kapampangan-center-hau",
+  "url": "https://www.youtube.com/channel/UCaY_73WyVUOGa3Um2BwXhWg",
+  "match": ""
+ },
+ {
+  "id": "yt-ptv-balitang-kapampangan",
+  "url": "https://www.youtube.com/channel/UCJCUbMaY593_4SN1QPG7NFQ/search?query=%22Balitang+Kapampangan%22",
+  "tabs": [
+   ""
+  ],
+  "match": "balitang kapampangan"
+ },
+ {
+  "id": "yt-thearchannel-ptv-bk",
+  "url": "https://www.youtube.com/playlist?list=PLPT6gpZBZeCBSE_EWGFrXBTcqCYVmlFT3",
+  "tabs": [
+   ""
+  ],
+  "match": ""
+ },
+ {
+  "id": "yt-laizas-playmates-pusoy-dos",
+  "url": "https://www.youtube.com/channel/UCHwD-dahqjEoclxgFesH-3g",
+  "match": "kapampangan|pusoy"
+ },
+ {
+  "id": "yt-burgie-d",
+  "url": "https://www.youtube.com/channel/UCST8F7tzOgeGHXsa6edHEjQ",
+  "match": ""
+ },
+ {
+  "id": "yt-renato-alzadon",
+  "url": "https://www.youtube.com/channel/UC80xSYMJjy5GZQdCEfgidSg",
+  "match": ""
+ },
+ {
+  "id": "yt-we-the-lokal",
+  "url": "https://www.youtube.com/channel/UCCDsqdGE3zvK_7o-5PGHdWg",
+  "match": ""
+ },
+ {
+  "id": "yt-inc-radio-pampanga",
+  "url": "https://www.youtube.com/channel/UCbRO2CbeVVaad5PQRfh0e6A/search?query=%22INCRadio+Pampanga%22",
+  "tabs": [
+   ""
+  ],
+  "match": "pampanga"
+ },
+ {
+  "id": "yt-cltv36-kapampangan-shows",
+  "url": "https://www.youtube.com/channel/UCB3wmOxoFI1_-NeGBYvdmWg",
+  "match": "bawal ing tsismis|amanung sisuan|\\b(ning|king|keng|deng|reng)\\b"
+ }
 ]
