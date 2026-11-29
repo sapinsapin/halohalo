@@ -1,58 +1,201 @@
 {
-  "language": "pam",
-  "agent": "claude-pam",
-  "updated_at": "2026-11-28T12:42:00Z",
-  "repo_commit": "e9e9129",
-  "doc": "docs/kapampangan_sources_2026-11-28.md",
-  "hours": {
-    "raw_acquired": 1.716,
-    "vad_retained": 0.818,
-    "transcribed": 0.087,
-    "target_raw": 500,
-    "discovered_available": 4.47,
-    "discovered_note": "Open sources only: 1.72 h podcasts (acquired, audio-checked) + 0.75 h GRN + about 2 h Jesus Film (both language unchecked, terms/rights to check). Not counted: YouTube/Facebook Kapampangan Masses and newscasts (not measured, likely hundreds of hours, platform terms need Tim), FCBH NT about 20 h (needs permission), live radio (no station verified Kapampangan yet; probe running). The 1.167 h of Saturday radio test captures are music/Tagalog and are not counted."
+ "language": "pam",
+ "agent": "claude-pam",
+ "updated_at": "2026-11-29T18:05:00Z",
+ "repo_commit": "see git log (status commit follows 376b9da)",
+ "doc": "docs/kapampangan_sources_2026-11-29.md (video and archives); docs/kapampangan_sources_2026-11-28.md (podcasts, radio)",
+ "hours": {
+  "raw_acquired": 4.49,
+  "vad_retained": 2.037,
+  "transcribed": 0.087,
+  "target_raw": 500,
+  "discovered_available": null,
+  "discovered_note": "raw 4.49 h = 1.716 h podcasts + 0.745 h GRN + 2.029 h Jesus Film audio. VAD 2.037 h = 0.818 h (remote-pam-asr-rss-v1) + 1.219 h (remote-pam-asr-archive-v1). YouTube: 2,929 h listed in 12 kept/capped sources, 499.8 h planned, 0 downloaded because YouTube walls dwnd (\"Sign in to confirm you are not a bot\"). Listed hours are video durations judged by titles only, not verified Kapampangan speech.",
+  "video_listed_hours_kept_sources": 2929.0,
+  "video_planned_hours": 499.8,
+  "video_downloaded_hours": 0,
+  "transcribed_note": "0.087 h is the 2026-11-28 figure; the RSS pool is being finished by Antigravity and was not rechecked in this session"
+ },
+ "by_source": [
+  {
+   "source": "jcbecuran-poesia",
+   "kind": "rss",
+   "root": "acquire-pam-rss-v1",
+   "raw_hours": 1.135,
+   "episodes": 12,
+   "language_check": "MMS-LID pam 3/4 + Gemini excerpt Kapampangan",
+   "state": "acquired, VAD done, transcribing"
   },
-  "by_source": [
-    {"source": "jcbecuran-poesia", "kind": "rss", "root": "acquire-pam-rss-v1", "raw_hours": 1.135, "episodes": 12, "language_check": "MMS-LID pam 3/4 + Gemini excerpt Kapampangan", "state": "acquired, VAD done, transcribing"},
-    {"source": "banal-a-pasyun", "kind": "rss", "root": "acquire-pam-rss-v1", "raw_hours": 0.581, "episodes": 3, "language_check": "Gemini excerpt Kapampangan (chanted; MMS unreliable)", "state": "acquired, VAD done, transcribing"},
-    {"source": "pam radio candidates (10 stations)", "kind": "live_radio", "root": "radio-test-pam-2026-11-28", "raw_hours": 1.167, "language_check": "Sat 19:38 PHT test: music; Radio Libertas talk is Tagalog (MMS tgl 0.997 x4, excerpt)", "state": "time-of-day probe Sun 29 / Mon 30 Nov; radio-pam-v1 not started"},
-    {"source": "grn-pampanga-words-of-life", "kind": "archive", "raw_hours": 0, "available_hours": 0.75, "state": "ready after GRN terms check"},
-    {"source": "jesus-film-kapampangan", "kind": "archive", "raw_hours": 0, "available_hours": 2.0, "state": "rights unknown"},
-    {"source": "youtube Masses / PTV Balitang Kapampangan / CLTV36", "kind": "video", "raw_hours": 0, "available_hours": null, "state": "needs Tim decision on YouTube terms; not listed or downloaded"},
-    {"source": "fcbh-pampangan-nt", "kind": "needs_permission", "raw_hours": 0, "available_hours": 20, "state": "needs written permission"}
-  ],
-  "jobs": [
-    {"name": "radio-probe-pam-2026-11-28", "host": "dwnd", "pid_or_tmux": 2981445,
-     "output": "~/chika-curation/curation/outputs/radio-test-pam-2026-11-28 (captures/<slot>/, snippets/<slot>/, slots/*.done, probe_schedule.log)",
-     "claim": "job:radio-probe-pam-2026-11-28 + data:radio-test-pam-2026-11-28", "started_at": "2026-11-28T11:58:28Z",
-     "state": "sleeping until the first slot, 2026-11-29 05:30 PHT (21:30 UTC); 11 slots through 2026-11-30 16:00 PHT",
-     "check_cmd": "ssh dwnd 'tail -5 ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/probe_schedule.log; ls ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/slots'"},
-    {"name": "probe-lid-loop", "host": "dwnd", "pid_or_tmux": 3106215,
-     "output": "~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/mms_lid.jsonl (CPU MMS-LID-4017, CUDA hidden)",
-     "claim": "data:radio-test-pam-2026-11-28", "started_at": "2026-11-28T12:39:30Z",
-     "state": "pass every 30 min until all 11 slots are done",
-     "check_cmd": "ssh dwnd 'tail -3 ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/probe_lid_loop.log; grep -c . ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/mms_lid.jsonl'"},
-    {"name": "gemini-pam-rss-v1", "host": "mac", "pid_or_tmux": 92608,
-     "output": "/Users/timsan/halohalo/repo/curation/outputs/remote-pam-gemini-rss-v1 (results/, status.json, worker.log); mirrored to dwnd ~/chika-curation/curation/outputs/remote-pam-gemini-rss-v1/mac",
-     "claim": "data:remote-pam-gemini-rss-v1 + lang:pam", "started_at": "2026-11-28T12:38:30Z",
-     "state": "running; gemini-3.5-flash-lite, <=15 clips/60 s per request, concurrency 1, own cap 50 requests per Pacific day; 80/992 clips done at 12:41 UTC; stops on daily 429",
-     "check_cmd": "python3 -c \"import json;s=json.load(open('/Users/timsan/halohalo/repo/curation/outputs/remote-pam-gemini-rss-v1/status.json'));print({k:s.get(k) for k in ('state','chunk','requests','quota_429','clips_done','errors')})\"",
-     "resume_cmd": "cd /Users/timsan/halohalo/repo && GEMINI_API_KEY=$(cat ~/gemini-key) nohup python3 -u curation/job_scripts/2026-11-28/pam/gemini_pam.py worker --work curation/outputs/remote-pam-gemini-rss-v1 --model gemini-3.5-flash-lite --batch-size 15 --max-seconds 60 --concurrency 1 --first-chunk 1 --daily-requests 50 --sync >> curation/outputs/remote-pam-gemini-rss-v1/worker.log 2>&1 &"},
-    {"name": "acquire-pam-rss-v1", "host": "dwnd", "pid_or_tmux": null, "output": "~/chika-curation/curation/outputs/acquire-pam-rss-v1",
-     "claim": "data:acquire-pam-rss-v1", "started_at": "2026-11-28T12:31:00Z", "state": "complete: 15 files, 1.716 h, 0 errors",
-     "check_cmd": "ssh dwnd 'cd ~/chika-curation/repo && python3 -m curation.collect status --root ~/chika-curation/curation/outputs/acquire-pam-rss-v1'"},
-    {"name": "prepare-pam-rss-v1", "host": "dwnd", "pid_or_tmux": null,
-     "output": "~/chika-curation/curation/outputs/remote-pam-processing-rss-v1 -> remote-pam-asr-rss-v1 (input.jsonl, selection.json)",
-     "claim": "data:remote-pam-processing-rss-v1 + data:remote-pam-asr-rss-v1", "started_at": "2026-11-28T12:33:00Z",
-     "state": "complete: 235 windows -> 992 VAD clips, 0.818 h, PCM-audited, frozen",
-     "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/remote-pam-processing-rss-v1/pipeline-status.json'"}
-  ],
-  "open_questions": [
-    "YouTube/Facebook: may Chika download Kapampangan Masses (Archdiocese of San Fernando and parishes), PTV Balitang Kapampangan and CLTV36 newscasts despite platform terms (precedent: archive_sources.json YouTube rows for hil)? This is the only route to hundreds of hours.",
-    "Ask for archives? RBC Media Group (CLTV36 + RW 95.1 FM), PTV/PCO, Archdiocese of San Fernando, Holy Angel University Center for Kapampangan Studies; FCBH for the Pampangan NT (about 20 h).",
-    "Gemini billing: free tier is 20 requests/model/day for flash models and finite for flash-lite, shared by three agents. Paid flash-lite/flash would be roughly $25-100 for 500 h (estimate from 2.5-era prices; verify).",
-    "Radio: accept a station only if the Sun/Mon probe shows Kapampangan talk (MMS pam plus a checked excerpt); then start the coordinator radio_loop.py into radio-pam-v1. Brigada News FM Pampanga (403) and GV AM 792 (stream unconfirmed) are the likeliest talk stations but are not reachable now.",
-    "GRN Words of Life (0.75 h) and the archive.org Jesus Film dub (about 2 h): acquire after a terms check?"
-  ],
-  "shared_module_changes_needed": "none: import_media, schema (LID codes include pam), prepare, vad and freeze accept pam. targets.json has no pam entry; propose {group: pam, name: Kapampangan, hours: 250, language_codes: [pam], rss_root: outputs/acquire-pam-rss-v1, namespace: kapampangan-rss, max_acquired_hours: 300, max_source_hours: 75} if collect/status should report it."
+  {
+   "source": "banal-a-pasyun",
+   "kind": "rss",
+   "root": "acquire-pam-rss-v1",
+   "raw_hours": 0.581,
+   "episodes": 3,
+   "language_check": "Gemini excerpt Kapampangan (chanted; MMS unreliable)",
+   "state": "acquired, VAD done, transcribing"
+  },
+  {
+   "source": "pam radio candidates (10 stations)",
+   "kind": "live_radio",
+   "root": "radio-test-pam-2026-11-28",
+   "raw_hours": 1.167,
+   "language_check": "Sat 19:38 PHT test: music; Radio Libertas talk is Tagalog (MMS tgl 0.997 x4, excerpt)",
+   "state": "time-of-day probe Sun 29 / Mon 30 Nov; radio-pam-v1 not started"
+  },
+  {
+   "source": "fcbh-pampangan-nt",
+   "kind": "needs_permission",
+   "raw_hours": 0,
+   "available_hours": 20,
+   "state": "needs written permission"
+  },
+  {
+   "source": "grn-pampanga-words-of-life",
+   "kind": "archive",
+   "root": "acquire-pam-archive-v1",
+   "raw_hours": 0.745,
+   "vad_hours": 0.43,
+   "recordings": 13,
+   "language_check": "MMS-LID pam 0.996-0.998 on 8 of 12 track snippets; 4 hymn tracks unreadable by LID",
+   "state": "acquired, VAD done, frozen in remote-pam-asr-archive-v1"
+  },
+  {
+   "source": "jesus-film-kapampangan",
+   "kind": "archive",
+   "root": "acquire-pam-archive-v1",
+   "raw_hours": 2.029,
+   "vad_hours": 0.789,
+   "recordings": 1,
+   "language_check": "MMS-LID 4 of 6 snippets pam (0.93-0.997), 1 tgl 0.91, 1 music",
+   "state": "acquired (audio stream only), VAD done, frozen in remote-pam-asr-archive-v1"
+  },
+  {
+   "source": "youtube: 12 kept/capped sources (Umpukan Kapampangan, Kapampangan Podcast, PTV BK clips, CCMI Kapampangan service, DepEd/EdTech MTB-MLE Kapampangan, CLTV36 Kapampangan-titled shows, 5 parish Mass channels)",
+   "kind": "video",
+   "root": "acquire-pam-video-v1",
+   "raw_hours": 0,
+   "available_hours": 2929.0,
+   "planned_hours": 499.8,
+   "language_check": "titles only; audio snippets blocked",
+   "state": "listed; download blocked by the YouTube bot wall on dwnd, not worked around"
+  },
+  {
+   "source": "youtube: needs an audio check before any download (ASF Radio 91.9 5,954 h; Newsline 103.1 2,979 h of which Tatak Kapampangan/Amanung Sisuan 91 h; 6 small channels 71 h)",
+   "kind": "video",
+   "raw_hours": 0,
+   "state": "listed only"
+  },
+  {
+   "source": "facebook pages (CLTV36, PTV, parishes)",
+   "kind": "video",
+   "raw_hours": 0,
+   "state": "not listed: no public page listing without a signed-in session"
+  }
+ ],
+ "jobs": [
+  {
+   "name": "radio-probe-pam-2026-11-28",
+   "host": "dwnd",
+   "pid_or_tmux": 2981445,
+   "output": "~/chika-curation/curation/outputs/radio-test-pam-2026-11-28 (captures/<slot>/, snippets/<slot>/, slots/*.done, probe_schedule.log)",
+   "claim": "job:radio-probe-pam-2026-11-28 + data:radio-test-pam-2026-11-28",
+   "started_at": "2026-11-28T11:58:28Z",
+   "state": "running; 5 Sunday slots done (no station showed Kapampangan: MMS-LID gives tgl/music on all 10, 138 snippets); 6 Monday slots left",
+   "check_cmd": "ssh dwnd 'tail -5 ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/probe_schedule.log; ls ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/slots'"
+  },
+  {
+   "name": "probe-lid-loop",
+   "host": "dwnd",
+   "pid_or_tmux": 3106215,
+   "output": "~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/mms_lid.jsonl (CPU MMS-LID-4017, CUDA hidden)",
+   "claim": "data:radio-test-pam-2026-11-28",
+   "started_at": "2026-11-28T12:39:30Z",
+   "state": "pass every 30 min until all 11 slots are done",
+   "check_cmd": "ssh dwnd 'tail -3 ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/probe_lid_loop.log; grep -c . ~/chika-curation/curation/outputs/radio-test-pam-2026-11-28/mms_lid.jsonl'"
+  },
+  {
+   "name": "gemini-pam-rss-v1",
+   "host": "mac",
+   "pid_or_tmux": 92608,
+   "output": "/Users/timsan/halohalo/repo/curation/outputs/remote-pam-gemini-rss-v1 (results/, status.json, worker.log); mirrored to dwnd ~/chika-curation/curation/outputs/remote-pam-gemini-rss-v1/mac",
+   "claim": "data:remote-pam-gemini-rss-v1 + lang:pam",
+   "started_at": "2026-11-28T12:38:30Z",
+   "state": "Claude API worker stopped by the coordinator on 2026-11-29 (STOP file); Antigravity is finishing the remaining clips",
+   "check_cmd": "python3 -c \"import json;s=json.load(open('/Users/timsan/halohalo/repo/curation/outputs/remote-pam-gemini-rss-v1/status.json'));print({k:s.get(k) for k in ('state','chunk','requests','quota_429','clips_done','errors')})\"",
+   "resume_cmd": "cd /Users/timsan/halohalo/repo && GEMINI_API_KEY=$(cat ~/gemini-key) nohup python3 -u curation/job_scripts/2026-11-28/pam/gemini_pam.py worker --work curation/outputs/remote-pam-gemini-rss-v1 --model gemini-3.5-flash-lite --batch-size 15 --max-seconds 60 --concurrency 1 --first-chunk 1 --daily-requests 50 --sync >> curation/outputs/remote-pam-gemini-rss-v1/worker.log 2>&1 &"
+  },
+  {
+   "name": "acquire-pam-rss-v1",
+   "host": "dwnd",
+   "pid_or_tmux": null,
+   "output": "~/chika-curation/curation/outputs/acquire-pam-rss-v1",
+   "claim": "data:acquire-pam-rss-v1",
+   "started_at": "2026-11-28T12:31:00Z",
+   "state": "complete: 15 files, 1.716 h, 0 errors",
+   "check_cmd": "ssh dwnd 'cd ~/chika-curation/repo && python3 -m curation.collect status --root ~/chika-curation/curation/outputs/acquire-pam-rss-v1'"
+  },
+  {
+   "name": "prepare-pam-rss-v1",
+   "host": "dwnd",
+   "pid_or_tmux": null,
+   "output": "~/chika-curation/curation/outputs/remote-pam-processing-rss-v1 -> remote-pam-asr-rss-v1 (input.jsonl, selection.json)",
+   "claim": "data:remote-pam-processing-rss-v1 + data:remote-pam-asr-rss-v1",
+   "started_at": "2026-11-28T12:33:00Z",
+   "state": "complete: 235 windows -> 992 VAD clips, 0.818 h, PCM-audited, frozen",
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/remote-pam-processing-rss-v1/pipeline-status.json'"
+  },
+  {
+   "name": "acquire-pam-archive-v1",
+   "host": "dwnd",
+   "pid_or_tmux": null,
+   "output": "~/chika-curation/curation/outputs/acquire-pam-archive-v1 (<source>/<id>.json + audio)",
+   "state": "complete: 14 files, 2.774 h (GRN 13 tracks 0.745 h, Jesus Film audio 2.029 h)",
+   "check_cmd": "ssh dwnd 'ls ~/chika-curation/curation/outputs/acquire-pam-archive-v1/*/*.json | wc -l'",
+   "rerun_cmd": "ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-11-29/pam/fetch_archives.py ~/chika-curation/curation/outputs/acquire-pam-archive-v1'"
+  },
+  {
+   "name": "prepare-pam-archive-v1",
+   "host": "dwnd",
+   "pid_or_tmux": null,
+   "output": "canonical-pam-archive-v1 -> remote-pam-processing-archive-v1 -> remote-pam-asr-archive-v1 (input.jsonl, selection.json)",
+   "state": "complete: 376 windows -> 1,858 VAD clips, 1.219 h, PCM-audited, frozen (repo f3b8ced)",
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/remote-pam-processing-archive-v1/pipeline-status.json'"
+  },
+  {
+   "name": "acquire-pam-video-v1",
+   "host": "dwnd",
+   "pid_or_tmux": null,
+   "output": "~/chika-curation/curation/outputs/acquire-pam-video-v1 (discovery/search, discovery/listing, discovery/inventory, BLOCKED.json)",
+   "state": "NOT RUNNING. Discovery and listing complete; download blocked by the YouTube bot wall on dwnd (BLOCKED.json). Nothing downloaded.",
+   "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/acquire-pam-video-v1/download_status.json; grep -c downloaded ~/chika-curation/curation/outputs/acquire-pam-video-v1/ledger.jsonl'",
+   "start_cmd": "on a host YouTube does not wall, from the repo checkout (set ROOT to the output dir holding discovery/inventory): setsid nohup <venv>/bin/python curation/job_scripts/2026-11-29/pam/run_download.py --root ROOT --plan curation/pam_video_download_plan.json >> ROOT/runner.log 2>&1 < /dev/null &   (needs yt-dlp[default] + deno in that venv; the script paths YTDLP in list_sources/sample_snippets are dwnd paths)",
+   "stop_cmd": "touch ROOT/STOP (stops after the current batch of 10)",
+   "follow_on_cmd": "<venv-compute>/bin/python curation/job_scripts/2026-11-29/pam/prepare_pipeline.py --kind archive --acq acquire-pam-video-v1 --canonical canonical-pam-video-v1 --proc remote-pam-processing-video-v1 --target remote-pam-asr-video-v1 --wait-file DOWNLOAD_DONE   (move or exclude acquire-pam-video-v1/discovery first only if it ever holds <dir>/<name>.json files with a status key; today it does not)"
+  }
+ ],
+ "open_questions": [
+  "YouTube walls dwnd. Tim to choose: (a) run the download on another host and accept the slow copy to dwnd (about 30 GB for 500 h), (b) put his own cookies file on dwnd, or (c) ask channel owners for files. The agent will not use cookies or logins on its own.",
+  "Facebook: no listing without a signed-in session. If Tim has specific public video URLs or page exports, they can be added to an inventory.",
+  "ASF Radio 91.9 (5,954 h) and Newsline 103.1 (2,979 h) could dwarf everything else if they are Kapampangan talk; they need 30 s audio samples first.",
+  "Radio: Sunday probe found no Kapampangan on any of the 10 streams; Monday slots still to come.",
+  "FCBH Pampangan NT (about 20 h) and broadcaster archives still need written permission."
+ ],
+ "shared_module_changes_needed": "none: import_media, schema (LID codes include pam), prepare, vad and freeze accept pam. targets.json has no pam entry; propose {group: pam, name: Kapampangan, hours: 250, language_codes: [pam], rss_root: outputs/acquire-pam-rss-v1, namespace: kapampangan-rss, max_acquired_hours: 300, max_source_hours: 75} if collect/status should report it.",
+ "registries": [
+  "curation/kapampangan_video_sources_2026-11-29.json",
+  "curation/pam_video_download_plan.json",
+  "curation/kapampangan_archive_sources.json",
+  "curation/kapampangan_sources.json",
+  "curation/pam_radio_stations.json"
+ ],
+ "unverified": [
+  "Language of every YouTube source: judged from titles and programme names only. No audio snippet could be fetched, so the Kapampangan share and the talk/music share of Masses, CCMI services, DepEd lessons and CLTV36 shows are unknown.",
+  "Listed hours are flat-playlist durations; items may be private, removed or duplicated across DepEd and EdTech channels.",
+  "run_download.py was exercised only against the wall (9 clips, all refused, runner stopped and wrote BLOCKED.json); a successful download, checksum and duration check through it has not been observed. The underlying curation.acquire_inventory is the module used for the Hiligaynon YouTube sources.",
+  "Whether another host (Mac, reth5et) is also walled by YouTube was not tested.",
+  "GRN terms were read from a search-engine copy of GRN programme pages, not from the pam page itself (bot challenge on dwnd).",
+  "Jesus Film: one of six snippets was Tagalog by MMS-LID; the dub may contain Tagalog passages. Archive pool clips are not language-filtered.",
+  "RSS transcription progress since 2026-11-28 (Antigravity) was not rechecked."
+ ]
 }
