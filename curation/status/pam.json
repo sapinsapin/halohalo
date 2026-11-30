@@ -197,5 +197,25 @@
   "GRN terms were read from a search-engine copy of GRN programme pages, not from the pam page itself (bot challenge on dwnd).",
   "Jesus Film: one of six snippets was Tagalog by MMS-LID; the dub may contain Tagalog passages. Archive pool clips are not language-filtered.",
   "RSS transcription progress since 2026-11-28 (Antigravity) was not rechecked."
- ]
+ ],
+ "video_download_2026_11_30": {
+  "state": "running",
+  "started_utc": "2026-11-30T00:55Z",
+  "approved_by": "Tim to Claude, 2026-11-29 (private training only, rights unknown, nothing published)",
+  "hosts": {
+   "dwnd": "YouTube sign-in/bot wall",
+   "reth5et_wsl": "same wall (exits via a datacentre address)",
+   "mac": "not walled; downloads here"
+  },
+  "method": "curation/job_scripts/2026-11-29/pam/mac_download_ship.py: batches of 4 on the Mac, rsync to reth5et, remote sha256 compared, local audio deleted. No cookies, no login.",
+  "mac_root": "~/halohalo/pam-video-staging (state.jsonl, run.log; stop: touch STOP)",
+  "storage": "reth5et WSL carrot@100.92.72.53:~/chika-pam-video/root/<source_id>/ (repo clone at ~/chika-pam-video/repo)",
+  "plan": "curation/pam_video_download_plan.json (500 h cap, talk first)",
+  "rate_observed": "about 48 h of audio per hour",
+  "open": [
+   "manifests on reth5et carry the Mac audio_path; rewrite before import",
+   "no SSH key between reth5et and dwnd in either direction (same LAN, 2 ms); needs Tim before the audio can move to dwnd for VAD/freeze as remote-pam-asr-video-v1",
+   "language of each source still to be confirmed by sampling"
+  ]
+ }
 }
