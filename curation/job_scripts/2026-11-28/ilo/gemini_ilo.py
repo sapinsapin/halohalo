@@ -501,9 +501,8 @@ class Worker:
             self.save()
         return True
 
-    def run_chunk(self, n):
-        res_path = self.work / 'results' / f'{n:05d}.jsonl'
-        res_path.parent.mkdir(exist_ok=True)
+    @staticmethod
+    def done_ids(res_path):
         done = set()
         if res_path.exists():
             for line in res_path.read_text().splitlines():
@@ -511,6 +510,12 @@ class Worker:
                     done.add(json.loads(line)['id'])
                 except ValueError:
                     pass  # a torn last line from a kill; the clip is simply redone
+        return done
+
+    def run_chunk(self, n):
+        res_path = self.work / 'results' / f'{n:05d}.jsonl'
+        res_path.parent.mkdir(exist_ok=True)
+        done = self.done_ids(res_path)
         failed = set()
         if (self.work / 'errors.jsonl').exists():
             for line in (self.work / 'errors.jsonl').read_text().splitlines():
@@ -545,6 +550,17 @@ class Worker:
         with res_path.open('a') as f:
             def loop(mine):
                 for g in mine:
+                    # Antigravity appends to the same results file. A chunk takes days at the daily cap, so re-read
+                    # it before every batch and skip clips that were finished meanwhile (1,479 clips of chunks 2-4
+                    # were transcribed twice before this check existed).
+                    fresh = self.done_ids(res_path)
+                    kept = [c for c in g if c[0] not in fresh]
+                    if len(kept) < len(g):
+                        with self.lock:
+                            self.status['skipped_done_elsewhere'] = self.status.get('skipped_done_elsewhere', 0) + len(g) - len(kept)
+                    g = kept
+                    if not g:
+                        continue
                     if not ok[0] or not self.run_batch(n, g, f, raw_dir):
                         ok[0] = False
                         return

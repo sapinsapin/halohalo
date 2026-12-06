@@ -493,9 +493,8 @@ class Worker:
                 self.status['batch_size_now'] = 1
                 self.status['batch_fallback'] = f'mean similarity {mean:.2f} to single-clip reference < {self.a.reference_min_sim}; batch size set to 1'
 
-    def run_chunk(self, n):
-        res_path = self.work / 'results' / f'{n:05d}.jsonl'
-        res_path.parent.mkdir(exist_ok=True)
+    @staticmethod
+    def done_ids(res_path):
         done = set()
         if res_path.exists():
             for line in res_path.read_text().splitlines():
@@ -503,6 +502,12 @@ class Worker:
                     done.add(json.loads(line)['id'])
                 except ValueError:
                     pass  # a torn last line from a kill; the clip is simply redone
+        return done
+
+    def run_chunk(self, n):
+        res_path = self.work / 'results' / f'{n:05d}.jsonl'
+        res_path.parent.mkdir(exist_ok=True)
+        done = self.done_ids(res_path)
         failed = set()
         if (self.work / 'errors.jsonl').exists():
             for line in (self.work / 'errors.jsonl').read_text().splitlines():
@@ -531,6 +536,14 @@ class Worker:
                 while ok[0]:
                     with self.lock:
                         size = self.status.get('batch_size_now', self.a.batch_size)
+                        # Antigravity appends to the same results file. A chunk takes days at the daily cap, so
+                        # re-read it before every batch and skip clips that were finished meanwhile (447 clips of
+                        # chunk 0 were transcribed twice before this check existed).
+                        fresh = self.done_ids(res_path)
+                        skipped = [i for i in pending if i in fresh]
+                        if skipped:
+                            pending[:] = [i for i in pending if i not in fresh]
+                            self.status['skipped_done_elsewhere'] = self.status.get('skipped_done_elsewhere', 0) + len(skipped)
                         g = [(i, cache / f'{i}.opus') for i in pending[:size]]
                         del pending[:size]
                     if not g:
