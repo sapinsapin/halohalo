@@ -1,0 +1,82 @@
+# Two transcribers toward 500 transcribed hours (2026-12-06)
+
+Goal: 500 h of clips per language that carry a nonempty machine draft, with the trained Whisper models as a second
+transcriber beside the Gemini lanes. All drafts stay `review_status = draft`; nothing here verifies a transcript.
+
+## Who transcribes what
+
+| Transcriber | Where | Rate | Role |
+| --- | --- | --- | --- |
+| Gemini API workers (`2026-11-28/<lang>/gemini_<lang>.py`) | Mac, free tier | about 1 h of audio a day in total | pool order over `remote-<lang>-asr-rss-v1`; gives language labels and a translation as well as text |
+| Antigravity (native Gemini) | Mac, same result files | bursts | same chunks; the workers skip clips it finished |
+| Trained Whisper (`whisper_pool.py`) | dwnd-01, CPU now, GPU slots only with the owner's OK | CPU about 5-10 s per clip; GPU about 0.5 s per clip | bulk drafts of every frozen pool, longest clips first |
+
+The Whisper runs do not skip clips the Gemini lanes did, and the Gemini lanes do not skip Whisper clips: the overlap
+is the running quality sample (`compare_drafts.py`). A clip counts once however many engines drafted it.
+
+## The check for "done"
+
+```bash
+ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-12-06/coord/transcribed_ledger.py --languages ceb,ilo,pam,bik,hil,fil'
+```
+
+It joins every pool and every transcript source by clip audio SHA-256 and prints transcribed hours, the gap to 500 h
+and hours per engine and per pool. Done for a language = `transcribed_hours >= 500`.
+
+State on 2026-12-06 19:10 UTC (clip hours, drafts):
+
+| Language | Transcribed | In frozen pools | Open | 500 h reachable from frozen pools |
+| --- | ---: | ---: | ---: | --- |
+| ceb | 82.7 | 552.0 | 469.3 | yes |
+| ilo | 82.1 | 712.5 | 630.4 | yes |
+| pam | 2.0 | 2.0 | 0.1 | no: 260.9 h downloaded audio is on reth5et, which is offline |
+| bik | 80.9 | 290.2 | 209.4 | no: needs the radio captures imported |
+| hil | 199.2 | 476.7 | 277.5 | no: needs the 200 h radio capture imported |
+| fil | 89.8 | 344.9 | 255.1 | no: needs more pools frozen |
+
+To reach 500 h longest-first: ceb needs 224,835 more clips (every open clip of 2.2 s or longer), ilo 303,537
+(2.9 s or longer). At the GB10 rate of the November batch runs (0.47-0.51 s per clip) that is about 31 + 42 GPU-hours.
+
+## Models
+
+| Language | Model | Why |
+| --- | --- | --- |
+| ceb | whisper-sota round 3 checkpoint `runs/r3-ceb/sweep/sweep-20261204T095122/best` | test WER 19.12 vs 20.59 for the published model, FLEURS 16.88 vs 19.94 |
+| ilo | `sapinsapin/whisper-large-v3-pld-ilo-norm@00f3c481` | round 1 did not beat it (20.17 vs 20.23) |
+| pam | `sapinsapin/whisper-large-v3-pld-pam-norm@adbd714c` | round 1 did not beat it (19.23 vs 19.76, not significant); no pool yet |
+
+A local checkpoint is pinned by the SHA-256 of its `model.safetensors` (`asr_config.revision = sha256:...`).
+
+## Sample check (120 clips of 2 s or longer per language, CPU)
+
+Agreement after lower-casing and stripping punctuation, mean / median. No engine is a reference.
+
+| Pair | Clips | Word | Character |
+| --- | ---: | --- | --- |
+| ceb: Antigravity vs Gemini API (the yardstick) | 120 | 0.56 / 0.62 | 0.82 / 0.85 |
+| ceb: Whisper r3 vs Antigravity | 120 | 0.62 / 0.63 | 0.85 / 0.89 |
+| ceb: Whisper r3 vs Gemini API | 120 | 0.53 / 0.54 | 0.81 / 0.85 |
+| ilo: Whisper published vs Gemini API | 115 | 0.48 / 0.47 | 0.85 / 0.89 |
+| ilo: Whisper published vs Antigravity | 5 | 0.75 / 0.77 | 0.94 / 0.94 |
+
+The Cebuano Whisper draft agrees with each Gemini lane about as well as the lanes agree with each other.
+
+## Commands (dwnd, cwd `~/chika-curation/repo`)
+
+- CPU plan, both languages, one run at a time on 8 fast cores:
+  `setsid nohup curation/job_scripts/2026-12-06/coord/whisper_cpu_plan.sh >> ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log 2>&1 < /dev/null &`
+- Stop it: `touch ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/STOP` (pauses at the next chunk).
+- One run's state: `python3 curation/job_scripts/2026-12-06/coord/whisper_pool.py status --pool P --tag T`
+- Agreement: `python3 curation/job_scripts/2026-12-06/coord/compare_drafts.py --gemini-results .../mac/results --whisper NAME=DIR`
+- GPU slots: `whisper_gpu_slots.sh` (one-hour slots through `gpu_job.sh`). The GB10 is reserved for TTS; this needs
+  the owner's explicit OK and a board note first. Stop the CPU queue before starting GPU slots on the same pool.
+- Tests: `~/chika-curation/.venv-batchasr/bin/python -m unittest curation/job_scripts/2026-12-06/coord/test_whisper_pool.py`
+
+## Limits
+
+- Hours are clip hours of machine drafts. Podcasts code-switch; sources Gemini labels as mostly another language
+  (`bisaya-banter`, `subtle-ilokano-traits`) are left out of the Whisper runs but other sources still contain
+  English and Tagalog stretches (Gemini labelled 76-97 % of Cebuano podcast audio as Cebuano, by source).
+- Clips over 30 s are not attempted; clips under 1 s are left out of the plan.
+- `remote-ilo-asr-rss-v2` may repeat lessons of `rss-v1` as different audio (see the TTB title dedup in
+  `status/ilo.json`); it is last in the plan.
