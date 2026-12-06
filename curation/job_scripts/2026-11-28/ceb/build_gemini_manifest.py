@@ -25,6 +25,27 @@ from curation.schema import validate  # noqa: E402
 LID_LANG = {'fil', 'hil', 'ceb', 'bcl', 'bik', 'ilo', 'eng', 'war', 'pag', 'pam', 'tsg', 'other', 'none'}
 
 
+def normalise_lid(lid):
+    """Antigravity's native rows are not bound to the API worker's response schema, so a language code outside
+    LID_LANG can appear (first seen: 'spa' on a Spanish advert). Map such codes to 'other'; return what was mapped."""
+    mapped = {}
+
+    def fix(code):
+        if code in LID_LANG:
+            return code
+        mapped[code] = 'other'
+        return 'other'
+
+    lid['primary_language'] = fix(lid['primary_language'])
+    spoken = []
+    for code in lid['languages_spoken']:
+        code = fix(code)
+        if code != 'none' and code not in spoken:
+            spoken.append(code)
+    lid['languages_spoken'] = spoken
+    return mapped
+
+
 def check_lid(row):
     lid = row['lid']
     if lid['primary_language'] not in LID_LANG or any(c not in LID_LANG - {'none'} for c in lid['languages_spoken']):
@@ -42,14 +63,17 @@ def main():
     p.add_argument('--work', type=Path, required=True)
     a = p.parse_args()
     plan = json.loads((a.work / 'plan.json').read_text())
-    results = {}
+    results, duplicates = {}, 0
     for f in sorted((a.work / 'mac' / 'results').glob('*.jsonl')):
         for line in f.read_text().splitlines():
             try:
                 r = json.loads(line)
             except ValueError:
                 continue  # torn final line of a killed worker
-            results.setdefault(r['id'], r)  # first answer wins; later duplicates are ignored
+            if r['id'] in results:
+                duplicates += 1  # the clip was answered twice (API worker and Antigravity); the first answer wins
+            else:
+                results[r['id']] = r
     pool = {}
     with open(plan['pool']) as f:
         for line in f:
@@ -60,6 +84,7 @@ def main():
     out, stats = [], collections.Counter()
     per_source = collections.defaultdict(lambda: collections.Counter())
     hours = collections.Counter()
+    per_engine = collections.defaultdict(lambda: collections.Counter())
     for rid in sorted(results):
         rec, base = results[rid], pool.get(rid)
         if base is None:
@@ -73,7 +98,9 @@ def main():
         row.update(sentence=hyp, num_words=len(hyp.split()), asr_status='complete' if hyp else 'empty',
                    review_status='draft', split='unassigned')
         lid = dict(rec['lid'], model=model, audio_sha256=row['audio_sha256'], created_at=rec.get('created_at', now))
+        mapped = normalise_lid(lid)
         row['lid'] = lid
+        native = rec.get('source') == 'antigravity-read-file'  # Antigravity listening natively, not this API worker
         if hyp:
             spoken = list(lid['languages_spoken'])
             row['languages'] = spoken if 'ceb' in spoken else ['ceb'] + spoken
@@ -81,9 +108,15 @@ def main():
                                   'source_sentence_sha256': rec['source_sentence_sha256'], 'created_at': rec.get('created_at', now)}
         row['flags'] = sorted(set(row.get('flags', [])) | {'machine_transcript_unverified'})
         row.setdefault('provenance', {})['transcription'] = {
-            'engine': 'gemini-api', 'model': model, 'prompt_version': rec.get('prompt_version'), 'batch_size': rec.get('batch_size'),
+            'engine': 'antigravity-native' if native else 'gemini-api', 'model': model,
+            'prompt_version': rec.get('prompt_version'), 'batch_size': rec.get('batch_size'),
             'request': rec.get('request'), 'request_encoding': rec.get('request_encoding'), 'single_pass_lid_translation': True,
-            'worker': 'curation/job_scripts/2026-11-28/ceb/gemini_ceb.py', 'agent': 'claude-ceb'}
+            'agent': 'antigravity' if native else 'claude-ceb'}
+        if not native:
+            row['provenance']['transcription']['worker'] = 'curation/job_scripts/2026-11-28/ceb/gemini_ceb.py'
+        if mapped:
+            row['provenance']['transcription']['lid_codes_mapped'] = mapped
+            stats['lid_codes_mapped'] += 1
         validate(row)
         check_lid(row)
         out.append(row)
@@ -96,6 +129,8 @@ def main():
         if lid['matches_expected']:
             stats['lid_ceb'] += 1
             hours['lid_ceb'] += d
+        per_engine['antigravity-native' if native else 'gemini-api']['rows'] += 1
+        per_engine['antigravity-native' if native else 'gemini-api']['hours'] += d
         per_source[row['source_id']]['rows'] += 1
         per_source[row['source_id']]['lid_ceb'] += int(lid['matches_expected'])
         per_source[row['source_id']]['primary_' + lid['primary_language']] += 1
@@ -110,6 +145,8 @@ def main():
     summary = {'built_at': now, 'manifest_sha256': digest, 'plan_rows': plan['rows'], 'plan_hours': plan['hours'],
                **stats, 'hours': {k: round(v, 3) for k, v in hours.items()},
                'lid_ceb_pct_rows': round(100 * stats['lid_ceb'] / max(1, stats['rows']), 1),
+               'duplicate_results_ignored': duplicates,
+               'per_engine': {k: {'rows': v['rows'], 'hours': round(v['hours'], 3)} for k, v in sorted(per_engine.items())},
                'per_source': {k: dict(v) for k, v in sorted(per_source.items())},
                'status': 'machine drafts; review_status draft; rights unknown; not audio verified; do not publish without '
                          'the usual hash checks against published ceb configs'}

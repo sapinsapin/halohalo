@@ -7,14 +7,18 @@ converted to 16 kHz mono mp3 named <source>__<videoid>_<offset>.mp3 under DISC/s
 DISC/snippet_errors.jsonl and the item is skipped, never worked around.
 
   python3 sample_snippets.py DISC_DIR [N_PER_SOURCE] [only_id ...]
+
+YTDLP in the environment overrides the yt-dlp path (dwnd's by default); on the Mac, which YouTube does not wall,
+use YTDLP=~/.local/bin/yt-dlp.
 """
 import json
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-YTDLP = '/home/iotim/chika-curation/.venv-compute/bin/yt-dlp'
+YTDLP = os.path.expanduser(os.environ.get('YTDLP', '/home/iotim/chika-curation/.venv-compute/bin/yt-dlp'))
 
 
 def main():
