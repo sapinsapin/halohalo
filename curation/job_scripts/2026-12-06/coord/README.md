@@ -9,7 +9,7 @@ transcriber beside the Gemini lanes. All drafts stay `review_status = draft`; no
 | --- | --- | --- | --- |
 | Gemini API workers (`2026-11-28/<lang>/gemini_<lang>.py`) | Mac, free tier | about 1 h of audio a day in total | pool order over `remote-<lang>-asr-rss-v1`; gives language labels and a translation as well as text |
 | Antigravity (native Gemini) | Mac, same result files | bursts | same chunks; the workers skip clips it finished |
-| Trained Whisper (`whisper_pool.py`) | dwnd-01, CPU now, GPU slots only with the owner's OK | CPU about 5-10 s per clip; GPU about 0.5 s per clip | bulk drafts of every frozen pool, longest clips first |
+| Trained Whisper (`whisper_pool.py`) | dwnd-01, CPU now, GPU slots only with the owner's OK | CPU about 1.5x real time on 27 s clips (17 s per clip) and 4-9 s per short clip, less when other jobs share the box; GPU about 0.5 s per clip | bulk drafts of every frozen pool, longest clips first |
 
 The Whisper runs do not skip clips the Gemini lanes did, and the Gemini lanes do not skip Whisper clips: the overlap
 is the running quality sample (`compare_drafts.py`). A clip counts once however many engines drafted it.
@@ -71,6 +71,16 @@ The Cebuano Whisper draft agrees with each Gemini lane about as well as the lane
 - GPU slots: `whisper_gpu_slots.sh` (one-hour slots through `gpu_job.sh`). The GB10 is reserved for TTS; this needs
   the owner's explicit OK and a board note first. Stop the CPU queue before starting GPU slots on the same pool.
 - Tests: `~/chika-curation/.venv-batchasr/bin/python -m unittest curation/job_scripts/2026-12-06/coord/test_whisper_pool.py`
+
+## Stuck decodes on CPU
+
+About 3-4 % of clips (more among the longest segments, which are often music) make Whisper repeat one phrase. On the
+GPU `asr_batch` lets them run to 440 tokens and resamples up to five times; on CPU that cost minutes per clip and the
+first queue attempt did not finish one 64-clip chunk in 40 minutes. CPU runs therefore cap decode length by clip
+duration, stop a decode as soon as its output is periodic, keep the text but flag it
+(`asr_decode.loop_stopped`, `repetition_unresolved`) and do not resample. The ledger does not count flagged clips
+(`whisper_flagged_loop_hours`). Measured on the 16 longest `remote-ceb-asr-v5-v1` clips: 279 s for 432 s of audio,
+2 flagged.
 
 ## Limits
 
