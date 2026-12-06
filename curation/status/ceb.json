@@ -1,7 +1,7 @@
 {
  "language": "ceb",
- "updated_at": "2026-12-06T20:15:00+00:00",
- "repo_commit": "ce30562",
+ "updated_at": "2026-12-06T21:05:00+00:00",
+ "repo_commit": "5ac09b6",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
@@ -340,14 +340,15 @@
   },
   "cpu_queue": {
    "host": "dwnd-01",
-   "started_at": "2026-12-06T20:11:11Z",
+   "started_at": "2026-12-06T21:00:12Z (third start: the first two were stopped to add the decode-length cap and early loop stop)",
    "what": "CPU only (CUDA hidden, gpu.lock not taken), one run at a time for ceb and ilo in turn, 8 threads pinned to fast cores 5-8,15-18, nice 19; longest clips first: tier a >= 6 s, b >= 3 s, c >= 1 s",
    "start_cmd": "cd ~/chika-curation/repo && setsid nohup curation/job_scripts/2026-12-06/coord/whisper_cpu_plan.sh >> ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log 2>&1 < /dev/null &",
    "stop_cmd": "touch ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/STOP",
    "check_cmd": "ssh dwnd 'tail -5 ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log'",
    "claim": "job:whisper-cpu-queue until 2026-12-20",
    "does_not_survive_reboot": true,
-   "measured_rate": "sample runs: 4.5 s per clip alone, about 9 s per clip when two jobs or another session's CPU job share the cores"
+   "measured_rate": "16 longest ceb clips (27 s each): 279 s compute for 432 s of audio = 1.5x real time, box quiet; 120-clip samples of mixed length: 4.5 s per clip alone, about 9 s per clip when other CPU jobs share the cores",
+   "stuck_decodes": "on CPU a decode that turns periodic is stopped and flagged (asr_decode.loop_stopped + repetition_unresolved), no sampled retries; flagged clips are not counted by transcribed_ledger.py (2 of the 16 longest clips; 3.9 % of clips fell back in the November GPU run)"
   },
   "gpu": "not used. Batch ASR on the GB10 needs Tim's explicit OK (GB10 reserved for TTS); whisper_gpu_slots.sh is ready: one-hour slots through gpu_job.sh, 12 GiB declared, TTS takes turns between slots",
   "antigravity_2026_12_06": "active again: new native rows in chunk 2 from 19:11 UTC; the API worker skips clips it finishes (cdd02f0)",
