@@ -1,17 +1,17 @@
 {
  "language": "ilo",
- "updated_at": "2026-11-28T13:05:45+00:00",
+ "updated_at": "2026-12-06T17:45:06+00:00",
  "repo_commit": "cd286ca",
  "agent": "claude-ilo",
  "hours": {
   "raw_acquired": 838.624,
   "vad_retained": 480.724,
-  "transcribed": 74.322,
+  "transcribed": 77.656,
   "target_raw": 500,
   "gap_to_target_raw": 0.0,
   "transcribed_by_engine": {
    "whisper": 71.288,
-   "gemini": 3.034
+   "gemini_rss_v1_nonempty": 6.368
   },
   "raw_acquired_ttb_title_dedup_estimate": 690.04,
   "ttb_title_dedup": {
@@ -445,5 +445,47 @@
   "Shared module: commit the Mac tree's validate_lid_record in curation/schema.py (dwnd's committed schema.py does not check lid records; build_gemini_manifest.py checks them itself).",
   "More TV Patrol Ilocos: the 300-candidate discovery inventory is exhausted (318 recordings, 159.5 h). Further discovery or downloads need yt-dlp on dwnd (not installed) or the slow Mac link (about 60-85 KB/s to dwnd); coordinator call.",
   "AWR Ilocano (144 h) and TV Patrol may also contain re-broadcasts; only exact-file and exact-PCM duplicates are removed so far. Acoustic near-duplicate checks remain open."
- ]
+ ],
+ "refresh_2026_12_06": {
+  "gemini_rss_v1": {
+   "manifest": "dwnd remote-ilo-gemini-rss-v1/manifests/005855-5b34724087c8",
+   "rows": 5855,
+   "hours": 6.411,
+   "hours_nonempty": 6.368,
+   "plan_hours": 250.566,
+   "per_engine": {
+    "antigravity-native": {
+     "rows": 1579,
+     "hours": 1.736
+    },
+    "gemini-api": {
+     "rows": 4276,
+     "hours": 4.675
+    }
+   },
+   "duplicate_results_ignored": 1479,
+   "lid_ilo_pct_rows": 97.3,
+   "superseded": "005645-32c10745ec34 (built the same day before the fix; Antigravity rows carry the API worker as agent)"
+  },
+  "two_lane_overlap": "Antigravity wrote native transcripts into chunks the API worker was on (2026-12-02..04); the worker read the results file only at chunk start, so the same clips were done twice. Fixed in cdd02f0: the worker re-reads the file before every batch. Manifests keep the first answer per clip.",
+  "agreement_api_vs_antigravity": {
+   "clips": 1479,
+   "word_mean": 0.53,
+   "word_median": 0.55,
+   "char_mean": 0.85,
+   "char_median": 0.88,
+   "same_primary_language": "1448/1479",
+   "method": "difflib.SequenceMatcher on lower-cased word lists and on letters, clips both lanes transcribed in chunks 2-4",
+   "reading": "same sounds, different word boundaries and spellings in about half the words; drafts, not training-grade labels"
+  },
+  "gemini_worker": "restarted 2026-12-06 17:41 UTC, cap 240 requests per Pacific day (was 200), 5-clip batches, 15 s spacing; restart: cd curation/job_scripts/2026-11-28/ilo && nohup caffeinate -i python3 -u gemini_ilo.py worker --work ~/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1 --model gemini-3.5-flash-lite --batch-size 5 --max-seconds 40 --concurrency 1 --min-interval 15 --daily-requests 240 --sync",
+  "radio_ilo_v1": {
+   "acquired_hours": 177.18,
+   "complete_hours": 158.16,
+   "partial_hours": 19.02,
+   "target_hours": 200,
+   "fault": "bombo-laoag captured nothing 2026-12-02..12-06: the 12-02 restart left out --stations-file curation/ilo_radio_stations.json, so acquire_radio rejected it as an unknown station. Restarted with the file 2026-12-06 17:33 UTC.",
+   "not_done": "not yet imported, VAD-processed or frozen"
+  }
+ }
 }

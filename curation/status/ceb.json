@@ -1,11 +1,11 @@
 {
  "language": "ceb",
- "updated_at": "2026-11-28T12:36:31+00:00",
+ "updated_at": "2026-12-06T17:45:06+00:00",
  "repo_commit": "d47563e",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 78.8,
+  "transcribed": 81.26,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
@@ -197,14 +197,14 @@
   {
    "name": "gemini-ceb-rss-v1",
    "host": "mac",
-   "pid_or_tmux": "nohup pid 90996",
+   "pid_or_tmux": "nohup caffeinate; see status.json pid",
    "output": "mac ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1 (results, raw) -> dwnd ~/chika-curation/curation/outputs/remote-ceb-gemini-rss-v1/mac/ (synced every 30 min); manifests built on dwnd into .../manifests/<rows>-<sha12>/",
    "claim": "data:remote-ceb-gemini-rss-v1, lang:ceb",
    "started_at": "2026-11-28T12:21Z",
-   "state": "running: gemini-3.5-flash-lite, 1 clip/request, 1 concurrent, 12 s spacing, own cap 300 requests per Pacific day; stops cleanly on any 429 with retry > 10 min",
+   "state": "running since 2026-12-06 17:41 UTC: gemini-3.5-flash-lite, 1 clip/request, 15 s spacing, own cap 170 requests per Pacific day (was 120; the 100/day the stopped pam worker held is now split ceb +50, ilo +40, checks +10)",
    "check_cmd": "python3 -m json.tool ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1/status.json | head -30; ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-11-28/ceb/build_gemini_manifest.py --work ~/chika-curation/curation/outputs/remote-ceb-gemini-rss-v1'",
-   "restart_cmd": "cd ~/halohalo/repo/curation/job_scripts/2026-11-28/ceb && nohup python3 -u gemini_ceb.py worker --work ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1 --model gemini-3.5-flash-lite --thinking default --batch-size 1 --concurrency 1 --min-interval 12 --daily-requests 300 --sync >> ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1/worker.log 2>&1 &",
-   "repo_commit": "43137f6"
+   "restart_cmd": "cd ~/halohalo/repo/curation/job_scripts/2026-11-28/ceb && nohup caffeinate -i python3 -u gemini_ceb.py worker --work ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1 --model gemini-3.5-flash-lite --thinking default --batch-size 1 --concurrency 1 --min-interval 15 --daily-requests 170 --sync >> ~/halohalo/repo/curation/outputs/remote-ceb-gemini-rss-v1/worker.log 2>&1 &",
+   "repo_commit": "cdd02f0"
   },
   {
    "name": "radio-ceb-v1",
@@ -240,5 +240,46 @@
   "Radio: aksyon-radyo-cebu/davao and dytr-bohol were music or unclear on a Saturday evening test; retest on a weekday morning. brigada-davao simulcasts brigada-cebu; acoustic dedup is needed before counting Brigada hours.",
   "import_media imports only state=acquired radio chunks; partial chunks (stream drops) are left out of the prepared pool.",
   "Moving the key to dwnd would remove the slow Mac link (~45 KB/s down observed) from the loop; Tim to decide."
- ]
+ ],
+ "refresh_2026_12_06": {
+  "gemini_rss_v1": {
+   "manifest": "dwnd remote-ceb-gemini-rss-v1/manifests/002052-3f501a79648a",
+   "rows": 2052,
+   "hours": 2.476,
+   "hours_nonempty": 2.453,
+   "plan_hours": 267.955,
+   "per_engine": {
+    "antigravity-native": {
+     "rows": 1549,
+     "hours": 1.893
+    },
+    "gemini-api": {
+     "rows": 503,
+     "hours": 0.583
+    }
+   },
+   "duplicate_results_ignored": 447,
+   "lid_ceb_pct_rows": 85.3
+  },
+  "two_lane_overlap": "Antigravity wrote native transcripts into chunks the API worker was on (2026-12-02..04); the worker read the results file only at chunk start, so the same clips were done twice. Fixed in cdd02f0: the worker re-reads the file before every batch. Manifests keep the first answer per clip.",
+  "agreement_api_vs_antigravity": {
+   "clips": 447,
+   "word_mean": 0.55,
+   "word_median": 0.62,
+   "char_mean": 0.75,
+   "char_median": 0.85,
+   "same_primary_language": "396/447",
+   "shifted_to_neighbour_clip": 0,
+   "method": "difflib.SequenceMatcher on lower-cased word lists and on letters, clips both lanes transcribed in chunk 0",
+   "reading": "both lanes hear the same sounds but differ in about half the words; drafts, not training-grade labels"
+  },
+  "transcribed_hours_estimate": {
+   "whisper_published": 71.73,
+   "antigravity_podcast_queue": 7.08,
+   "gemini_rss_v1_nonempty": 2.453,
+   "total": 81.26
+  },
+  "radio_ceb_v1": "33.64 h acquired, stopped at target 2026-11-30; frozen pool remote-ceb-asr-radio-v1",
+  "mac_restart": "Mac rebooted 2026-12-06 16:42 UTC; worker restarted 17:29 UTC and again 17:41 UTC with the fix"
+ }
 }

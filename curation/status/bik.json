@@ -36,7 +36,7 @@
   "Bombo Naga/Legazpi aired Tagalog at 20:00 PHT 2026-11-28; decide long Bikol capture after the morning probe LID",
   "FCBH Bikol NT and the Bikol Multilingual Corpus need a person to ask (see docs/source_expansion_2026-11-25.md)"
  ],
- "updated_at": "2026-11-29T17:08:06+00:00",
+ "updated_at": "2026-12-06T17:45:06+00:00",
  "owner": "claude (coordinator)",
  "repo_commit": "d012659",
  "radio_probe_2026_11_29": {
@@ -65,6 +65,11 @@
   "window_pht": "05-21",
   "started": "2026-11-29",
   "stop": "touch radio-bik-v1/STOP",
-  "check": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-bik-v1/loop_status.json'"
+  "check": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-bik-v1/loop_status.json'",
+  "acquired_hours_2026_12_06": 71.83,
+  "complete_hours": 62.85,
+  "partial_hours": 8.98,
+  "fault_2026_12_02_to_06": "bombo-legazpi and bombo-naga captured nothing: the 12-02 restart left out --stations-file curation/bik_radio_stations.json, so acquire_radio rejected them as unknown stations; only brigada-naga ran. Restarted with the file 2026-12-06 17:33 UTC; first Bombo chunks due after 21:00 UTC (05:00 PHT).",
+  "restart": "cd ~/chika-curation/repo && setsid nohup python3 -u curation/job_scripts/2026-11-28/coord/radio_loop.py --stations bombo-legazpi,bombo-naga,brigada-naga --stations-file curation/bik_radio_stations.json --output ~/chika-curation/curation/outputs/radio-bik-v1 --target-hours 180 >> ~/chika-curation/curation/outputs/radio-bik-v1/loop.log 2>&1 < /dev/null &"
  }
 }
