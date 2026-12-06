@@ -27,7 +27,15 @@
       "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-fil-v1/loop_status.json'"
     }
   ],
-  "updated_at": "2026-11-28T12:31:17+00:00",
+  "updated_at": "2026-12-06T17:45:06+00:00",
   "owner": "claude (coordinator)",
-  "repo_commit": "d012659"
+  "repo_commit": "d012659",
+  "radio_long_capture_2026_12_06": {
+    "root": "dwnd:~/chika-curation/curation/outputs/radio-fil-v1",
+    "state": "stopped at target",
+    "acquired_hours": 60.79,
+    "complete_hours": 52.37,
+    "partial_hours": 8.42,
+    "not_done": "not yet imported, VAD-processed or frozen; held while dwnd is at 345 GiB free (loops stop at 200) and the home for processed clips is undecided"
+  }
 }
