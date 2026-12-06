@@ -23,12 +23,12 @@ ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-12-06/co
 It joins every pool and every transcript source by clip audio SHA-256 and prints transcribed hours, the gap to 500 h
 and hours per engine and per pool. Done for a language = `transcribed_hours >= 500`.
 
-State on 2026-12-06 19:10 UTC (clip hours, drafts):
+State on 2026-12-06 21:19 UTC (clip hours, drafts; Whisper rows flagged as stuck decodes are not counted, 1.1 h for ceb; bik, hil, fil and pam rows are from 19:10 UTC before that rule):
 
 | Language | Transcribed | In frozen pools | Open | 500 h reachable from frozen pools |
 | --- | ---: | ---: | ---: | --- |
-| ceb | 82.7 | 552.0 | 469.3 | yes |
-| ilo | 82.1 | 712.5 | 630.4 | yes |
+| ceb | 82.1 | 552.0 | 469.9 | yes |
+| ilo | 82.3 | 712.5 | 630.2 | yes |
 | pam | 2.0 | 2.0 | 0.1 | no: 260.9 h downloaded audio is on reth5et, which is offline |
 | bik | 80.9 | 290.2 | 209.4 | no: needs the radio captures imported |
 | hil | 199.2 | 476.7 | 277.5 | no: needs the 200 h radio capture imported |
