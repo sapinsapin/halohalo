@@ -122,6 +122,30 @@ class WhisperPoolTests(unittest.TestCase):
         self.assertEqual(self.ids(out), ['r1', 'r5', 'r0', 'r2'])
         self.assertEqual(json.loads((out / 'selection.json').read_text())['excluded_source'], 2)
 
+    def test_periodic_tail(self):
+        speech = list(range(100, 160))
+        self.assertFalse(wp.periodic_tail(speech))
+        self.assertFalse(wp.periodic_tail(speech + [7, 8, 9] * 6))        # 18 repeated tokens: could be speech
+        self.assertTrue(wp.periodic_tail(speech + [7, 8, 9] * 12))        # 36 tokens with period 3
+        self.assertTrue(wp.periodic_tail(speech + [5] * 33))              # one token over and over
+        self.assertFalse(wp.periodic_tail(speech + [5] * 32))             # needs min_span + period tokens
+        self.assertTrue(wp.periodic_tail(speech + list(range(24)) * 4))   # a 24-token phrase four times
+        self.assertFalse(wp.periodic_tail(speech + list(range(24)) * 3))
+        self.assertFalse(wp.periodic_tail(speech + list(range(30)) * 5))  # longer phrases are left to the ratio rule
+        self.assertFalse(wp.periodic_tail([]))
+
+    def test_cpu_config_stops_loops_and_does_not_resample(self):
+        out = self.pool / 'asr-l'
+        out.mkdir()
+        cpu, gpu = self.config(out), self.config(out, 'cuda')
+        self.assertEqual((cpu['loop_stop'], cpu['fallback_temperatures']), ({'min_span': 32, 'max_period': 24}, []))
+        self.assertNotIn('loop_stop', gpu)
+        self.assertEqual(gpu['fallback_temperatures'], [0.2, 0.4, 0.6, 0.8, 1.0])
+        looping = 'balik balik ' * 60
+        got = ab.with_fallback([looping, 'maayong buntag'], lambda idx, t: self.fail('no retries on cpu'), cpu)
+        self.assertTrue(got[0][1]['repetition_unresolved'])
+        self.assertNotIn('repetition_unresolved', got[1][1])
+
     def test_token_limit_follows_the_longest_clip_on_cpu_only(self):
         out = self.pool / 'asr-t'
         out.mkdir()
@@ -165,6 +189,17 @@ class WhisperPoolTests(unittest.TestCase):
         self.assertAlmostEqual(got['transcribed_hours'], (total * 3600 - 31.0) / 3600, places=3)  # all but r4
         self.assertAlmostEqual(got['whisper_and_gemini_hours'], 12.0 / 3600, places=3)  # r3 only: r2 has no Whisper text
         self.assertEqual(sorted(got['per_engine_hours']), ['antigravity-native', 'gemini-api', f'whisper:m@{REV[:8]}'])
+        # a Whisper row flagged as a stuck decode is not a transcript unless another engine drafted the clip
+        chunk = sorted((out / 'chunks').glob('chunk-*.jsonl'))[0]
+        rows = [json.loads(l) for l in chunk.read_text().splitlines()]
+        for r in rows:
+            if r['id'] in ('r1', 'r3'):
+                r['provenance']['asr_decode'] = {'repetition_unresolved': True, 'loop_stopped': True}
+        chunk.write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        (out / 'manifest.jsonl').unlink()
+        got = ledger.ledger(str(self.root), 'ceb')
+        self.assertAlmostEqual(got['whisper_flagged_loop_hours'], 8.0 / 3600, places=3)   # r1; r3 has a Gemini draft
+        self.assertAlmostEqual(got['transcribed_hours'], (total * 3600 - 31.0 - 8.0) / 3600, places=3)
 
 
 if __name__ == '__main__':
