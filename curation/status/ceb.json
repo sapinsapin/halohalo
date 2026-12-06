@@ -1,18 +1,18 @@
 {
  "language": "ceb",
- "updated_at": "2026-12-06T17:45:06+00:00",
- "repo_commit": "d47563e",
+ "updated_at": "2026-12-06T20:15:00+00:00",
+ "repo_commit": "ce30562",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 81.26,
+  "transcribed": 82.72,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
    "raw_acquired": "847 recordings, file runtime incl. music/ads/silence, deduplicated by episode key (RSS item id, YouTube id, radio station:stamp) then file SHA-256, Mac + dwnd",
    "raw_cebuano_estimate": "about 373 h of the 433 h RSS by per-show Cebuano share (Antigravity LID, one episode per show; bisaya-banter 5%, kasikas 57%) + 152 h GMA Bisdak (unmeasured) => roughly 510-525 h",
    "vad_retained": "padded VAD candidate hours, 837 recordings, one pool per recording (largest)",
-   "transcribed": "nonempty transcripts deduplicated by clip audio_sha256: ceb_dwnd_batch_asr_32311_v1 71.73 h (Whisper fine-tune, published), Antigravity Gemini podcast queue 7.08 h; claude-ceb Gemini job adds as it runs",
+   "transcribed": "2026-12-06 ledger (clip hours with a nonempty draft, one count per clip audio SHA-256): Whisper published fine-tune 72.34 h, Antigravity 9.67 h, Gemini API 1.25 h. Check: ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-12-06/coord/transcribed_ledger.py --languages ceb'",
    "untranscribed_frozen_pools": {
     "remote-ceb-asr-rss-v1": "216,034 clips / 267.96 h (Gemini job running)",
     "remote-ceb-asr-rss-new-v1": "100,942 clips / 121.34 h (verified complete; queued)",
@@ -281,5 +281,76 @@
   },
   "radio_ceb_v1": "33.64 h acquired, stopped at target 2026-11-30; frozen pool remote-ceb-asr-radio-v1",
   "mac_restart": "Mac rebooted 2026-12-06 16:42 UTC; worker restarted 17:29 UTC and again 17:41 UTC with the fix"
+ },
+ "whisper_second_transcriber_2026_12_06": {
+  "goal": "500 h of clips with a nonempty machine draft; trained Whisper as a second transcriber beside the Gemini API workers and Antigravity (Tim, 2026-12-06)",
+  "done_check": "ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-12-06/coord/transcribed_ledger.py --languages ceb'  -> transcribed_hours >= 500",
+  "ledger_2026_12_06T19_10Z": {
+   "transcribed_hours": 82.721,
+   "clip_hours_in_frozen_pools": 551.994,
+   "open_hours": 469.273,
+   "per_engine_hours": {
+    "whisper pld-ceb-norm@109c7f42": 72.344,
+    "antigravity-native": 9.667,
+    "gemini-api": 1.25
+   },
+   "open_by_pool_hours": {
+    "remote-ceb-asr-rss-v1": 265.37,
+    "remote-ceb-asr-rss-new-v1": 121.34,
+    "remote-ceb-asr-v5-v1": 52.83,
+    "remote-ceb-asr-radio-v1": 25.41,
+    "remote-ceb-asr-mac-archive-v1": 4.28
+   }
+  },
+  "to_reach_500_h": {
+   "clips": 224835,
+   "hours": 417.3,
+   "means": "every open clip of 2.2 s or longer, bisaya-banter left out",
+   "gpu_hours_estimate": 31,
+   "gpu_basis": "0.51 s per clip in the November GB10 run (32,311 clips in 16,540 s)",
+   "cpu_days_estimate": "13 or more if the queue had the fast cores to itself and only did ceb"
+  },
+  "model": {
+   "checkpoint": "~/work/whisper-sota/runs/r3-ceb/sweep/sweep-20261204T095122/best (dwnd)",
+   "pinned_by": "sha256 of model.safetensors in asr_config.revision",
+   "why": "whisper-sota round 3: test WER 19.12 vs 20.59 published, FLEURS 16.88 vs 19.94; verdicts PASS against the published model on both"
+  },
+  "left_out": {
+   "bisaya-banter": "about 5 % Cebuano (Antigravity LID), 10.9 h",
+   "clips_under_1_s": "7.4 h",
+   "clips_over_30_s": 0
+  },
+  "gemini_language_share_by_source": "share of drafted audio Gemini labelled Cebuano, 2,156 clips: kinabuhing-kristohanon 96 %, barok-and-takya 97 %, unsa-man-jud 86 %, brighter-bisaya 82 %, naysjuan-sessions 80 %, dili-ni-advice 76 %, cge-storya-ta 69 %",
+  "sample_agreement_120_clips": {
+   "note": "clips of 2 s or longer that both Gemini lanes drafted; similarity after lower-casing and stripping punctuation, mean/median; no engine is a reference",
+   "antigravity_vs_gemini_api": {
+    "word": "0.56/0.62",
+    "char": "0.82/0.85"
+   },
+   "whisper_r3_vs_antigravity": {
+    "word": "0.62/0.63",
+    "char": "0.85/0.89"
+   },
+   "whisper_r3_vs_gemini_api": {
+    "word": "0.53/0.54",
+    "char": "0.81/0.85"
+   },
+   "whisper_r3_empty": 0,
+   "whisper_r3_temperature_fallbacks": 1
+  },
+  "cpu_queue": {
+   "host": "dwnd-01",
+   "started_at": "2026-12-06T20:11:11Z",
+   "what": "CPU only (CUDA hidden, gpu.lock not taken), one run at a time for ceb and ilo in turn, 8 threads pinned to fast cores 5-8,15-18, nice 19; longest clips first: tier a >= 6 s, b >= 3 s, c >= 1 s",
+   "start_cmd": "cd ~/chika-curation/repo && setsid nohup curation/job_scripts/2026-12-06/coord/whisper_cpu_plan.sh >> ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log 2>&1 < /dev/null &",
+   "stop_cmd": "touch ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/STOP",
+   "check_cmd": "ssh dwnd 'tail -5 ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log'",
+   "claim": "job:whisper-cpu-queue until 2026-12-20",
+   "does_not_survive_reboot": true,
+   "measured_rate": "sample runs: 4.5 s per clip alone, about 9 s per clip when two jobs or another session's CPU job share the cores"
+  },
+  "gpu": "not used. Batch ASR on the GB10 needs Tim's explicit OK (GB10 reserved for TTS); whisper_gpu_slots.sh is ready: one-hour slots through gpu_job.sh, 12 GiB declared, TTS takes turns between slots",
+  "antigravity_2026_12_06": "active again: new native rows in chunk 2 from 19:11 UTC; the API worker skips clips it finishes (cdd02f0)",
+  "docs": "curation/job_scripts/2026-12-06/coord/README.md"
  }
 }
