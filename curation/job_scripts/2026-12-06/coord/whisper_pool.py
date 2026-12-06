@@ -11,7 +11,11 @@ What it adds to ``python -m curation.asr_batch``:
   * --device cpu (CUDA hidden, own lock, N threads) as well as --device cuda;
   * the run input is the pool minus clips another Whisper run of this pool already finished, longest clips first:
     every clip costs one padded 30 s encoder pass, so long clips give the most hours per compute second;
-  * --max-seconds and a STOP file end a run cleanly at a chunk boundary (status ``paused``); run it again to go on.
+  * --max-seconds and a STOP file end a run cleanly at a chunk boundary (status ``paused``); run it again to go on;
+  * on CPU the decode length is capped by clip length (24 + 16 tokens per second of the longest clip in the batch,
+    never above asr_batch's 440). About 3-4 % of clips make Whisper loop; uncapped, each loop and each of its up to
+    five sampled retries runs to 440 tokens, which is seconds on the GPU but minutes on CPU. Real speech in the
+    November runs stays under 30 characters (about 12 tokens) per second at the 99th percentile.
 
 Layout: OUTPUT = <pool dir>/asr-<tag>/ with input.jsonl + selection.json (frozen run input), then the asr_batch
 files plan.json, chunks/chunk-NNNNN.jsonl, worker.json and, when all chunks are done, manifest.jsonl + summary.json.
@@ -75,8 +79,17 @@ def checkpoint_identity(checkpoint, out):
     return sha
 
 
+def token_limit(config, audios, sample_rate=16000):
+    """max_new_tokens for one batch: the config value, or less when the config caps tokens by clip length."""
+    rate = config.get('max_new_tokens_per_second')
+    if not rate:
+        return config['max_new_tokens']
+    longest = max(len(a) for a in audios) / sample_rate
+    return max(1, min(config['max_new_tokens'], int(config.get('max_new_tokens_base', 0) + rate * longest)))
+
+
 def run_config(ab, language, device, out, model=None, revision=None, checkpoint=None, whisper_language='tagalog',
-               dtype=None):
+               dtype=None, tokens_per_second=None, tokens_base=24):
     """asr_batch config. A published revision on CUDA gives exactly asr_batch.make_config (same cache keys as the
     earlier batch runs); CPU runs and local checkpoints are marked so their drafts are never confused with those."""
     if bool(checkpoint) == bool(model):
@@ -99,6 +112,10 @@ def run_config(ab, language, device, out, model=None, revision=None, checkpoint=
         config.update(language=language, whisper_language=whisper_language)
     if device != 'cuda':
         config['device'] = device
+    if tokens_per_second is None:
+        tokens_per_second = 16 if device == 'cpu' else 0
+    if tokens_per_second:
+        config.update(max_new_tokens_per_second=tokens_per_second, max_new_tokens_base=tokens_base)
     return config
 
 
@@ -185,11 +202,11 @@ class Transcriber:
         self.model = WhisperForConditionalGeneration.from_pretrained(
             c['model'], dtype=getattr(torch, c['dtype']), **kw).to(self.device).eval()
 
-    def _generate(self, inputs, mask, **sampling):
+    def _generate(self, inputs, mask, limit, **sampling):
         c = self.config
         with self.torch.inference_mode():
             ids = self.model.generate(inputs, attention_mask=mask, language=c['whisper_language'], task=c['task'],
-                                      num_beams=c['num_beams'], max_new_tokens=c['max_new_tokens'],
+                                      num_beams=c['num_beams'], max_new_tokens=limit,
                                       return_timestamps=False, **sampling)
         return [t.strip() for t in self.processor.batch_decode(ids, skip_special_tokens=True)]
 
@@ -200,12 +217,13 @@ class Transcriber:
                                                     return_attention_mask=True)
         inputs = features.input_features.to(self.device, dtype=self.model.dtype)
         mask = features.attention_mask.to(self.device)
+        limit = token_limit(self.config, audios, self.ab.SAMPLE_RATE)
 
         def regenerate(indices, temperature):
             self.torch.manual_seed(int(temperature * 1000))
             idx = self.torch.tensor(indices, device=self.device)
-            return self._generate(inputs[idx], mask[idx], do_sample=True, temperature=temperature)
-        return self.ab.with_fallback(self._generate(inputs, mask), regenerate, self.config)
+            return self._generate(inputs[idx], mask[idx], limit, do_sample=True, temperature=temperature)
+        return self.ab.with_fallback(self._generate(inputs, mask, limit), regenerate, self.config)
 
 
 def run_slot(ab, pool_input, out, config, device='cpu', threads=8, batch_size=8, chunk_rows=64, min_mem_gib=25.0,
@@ -288,6 +306,8 @@ def main():
     p.add_argument('--max-rows', type=int)
     p.add_argument('--ids-file', help='only these clip ids (one per line)')
     p.add_argument('--order', choices=['longest-first', 'pool'], default='longest-first')
+    p.add_argument('--tokens-per-second', type=float,
+                   help='cap decode length at 24 + this many tokens per second of clip (default 16 on cpu, 0 = off on cuda)')
     p.add_argument('--exclude-sources', default='', help='comma-separated source ids that are mostly another language')
     a = p.parse_args()
     pool = Path(a.outputs) / a.pool
@@ -308,7 +328,8 @@ def main():
     if not a.language:
         raise SystemExit('--language is required')
     out.mkdir(parents=True, exist_ok=True)
-    config = run_config(ab, a.language, a.device, out, a.model, a.revision, a.checkpoint, a.whisper_language)
+    config = run_config(ab, a.language, a.device, out, a.model, a.revision, a.checkpoint, a.whisper_language,
+                        tokens_per_second=a.tokens_per_second)
     ids = None
     if a.ids_file:
         ids = {line.strip() for line in open(a.ids_file) if line.strip()}

@@ -81,6 +81,7 @@ class WhisperPoolTests(unittest.TestCase):
         row = json.loads((out / 'manifest.jsonl').read_text().splitlines()[0])
         self.assertEqual(row['provenance']['asr_config']['device'], 'cpu')
         self.assertEqual(row['provenance']['asr_config']['dtype'], 'float32')
+        self.assertEqual(row['provenance']['asr_config']['max_new_tokens_per_second'], 16)
         self.assertEqual((row['review_status'], row['asr_status']), ('draft', 'transcribed'))
 
     def test_time_budget_pauses_at_a_chunk_boundary_and_resumes(self):
@@ -120,6 +121,16 @@ class WhisperPoolTests(unittest.TestCase):
         out, res = self.slot('e', FakeModel(), exclude_sources=('other-language-show',))
         self.assertEqual(self.ids(out), ['r1', 'r5', 'r0', 'r2'])
         self.assertEqual(json.loads((out / 'selection.json').read_text())['excluded_source'], 2)
+
+    def test_token_limit_follows_the_longest_clip_on_cpu_only(self):
+        out = self.pool / 'asr-t'
+        out.mkdir()
+        cpu, gpu = self.config(out), self.config(out, 'cuda')
+        two, thirty = [np.zeros(16000), np.zeros(32000)], [np.zeros(30 * 16000)]
+        self.assertEqual(wp.token_limit(cpu, two), 24 + 16 * 2)
+        self.assertEqual(wp.token_limit(cpu, thirty), 440)  # never above asr_batch's ceiling
+        self.assertEqual(wp.token_limit(gpu, two), 440)     # unchanged decoding on the GPU path
+        self.assertNotIn('max_new_tokens_per_second', gpu)
 
     def test_configs(self):
         out = self.pool / 'asr-cfg'
