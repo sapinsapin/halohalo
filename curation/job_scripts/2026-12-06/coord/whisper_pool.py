@@ -26,6 +26,18 @@ What it adds to ``python -m curation.asr_batch``:
     289 s with autocast; 12 of 16 drafts were identical and character agreement with float32 was 0.988 (lowest
     0.93). Loading the whole model in bfloat16 was 3.3x but drifted further (0.979, lowest 0.72), so it is not
     offered. The mode is part of asr_config (``autocast``), so these drafts have their own cache keys.
+  * --cpu-autocast bfloat16-linear is the same for the encoder but decodes differently, because the token-by-token
+    decode is not matrix-product work. Profiled per batch of 8 on the GB10 CPU: the encoder pass is about 25 s and
+    each decoded token 0.8 s under autocast, of which a third is PyTorch's CPU attention kernel converting the
+    cached cross-attention keys and values (8 x 1500 positions x 32 layers) out of bfloat16 at every token, and
+    more goes to re-casting weights (autocast only caches cast weights under no_grad, not inference_mode). This
+    mode gives the decoder's linear layers bfloat16 weights once and runs everything else in the decoder in
+    float32: 0.5 s per token. 48 Cebuano clips of 2-25 s, 10 threads: float32 769 s, bfloat16 448 s,
+    bfloat16-linear 364 s; against float32 it has 40 of 48 drafts identical and character agreement 0.997 (lowest
+    0.97), bfloat16 39 of 48 and 0.997 (lowest 0.96).
+    Not offered: a shorter encoder window for short clips. Cut to the clip length plus 1 s or 3 s, the published
+    Kapampangan model added words (80 clips: 804 and 511 words against 451) and character agreement with its own
+    full-window draft fell to 0.69 and 0.87. These models need the padded 30 s.
 
 Layout: OUTPUT = <pool dir>/asr-<tag>/ with input.jsonl + selection.json (frozen run input), then the asr_batch
 files plan.json, chunks/chunk-NNNNN.jsonl, worker.json and, when all chunks are done, manifest.jsonl + summary.json.
@@ -55,6 +67,7 @@ from pathlib import Path
 OUTPUTS = Path(os.path.expanduser('~/chika-curation/curation/outputs'))
 REPO = Path(__file__).resolve().parents[4]
 WINDOW_SECONDS = 30.0
+CPU_AUTOCAST = ('bfloat16', 'bfloat16-linear')
 
 
 class SlotOver(Exception):
@@ -140,8 +153,8 @@ def run_config(ab, language, device, out, model=None, revision=None, checkpoint=
     if device == 'cpu':  # stop stuck decodes early and do not resample them (see the module docstring)
         config.update(loop_stop={'min_span': 32, 'max_period': 24}, fallback_temperatures=[])
     if cpu_autocast:
-        if device != 'cpu' or cpu_autocast != 'bfloat16':
-            raise ValueError('cpu_autocast is bfloat16 on cpu only')
+        if device != 'cpu' or cpu_autocast not in CPU_AUTOCAST:
+            raise ValueError('cpu_autocast is one of %s, on cpu only' % ', '.join(CPU_AUTOCAST))
         config['autocast'] = cpu_autocast  # float32 weights, matrix products in bfloat16 (see the module docstring)
     return config
 
@@ -228,6 +241,29 @@ class Transcriber:
         self.processor = WhisperProcessor.from_pretrained(c['model'], **kw)
         self.model = WhisperForConditionalGeneration.from_pretrained(
             c['model'], dtype=getattr(torch, c['dtype']), **kw).to(self.device).eval()
+        if c.get('autocast') == 'bfloat16-linear':
+            self.decoder_linears_to_bfloat16()
+
+    def decoder_linears_to_bfloat16(self):
+        """Give every linear layer of the decoder bfloat16 weights (cast once) with float32 in and out, so that the
+        rest of the decoder (attention, layer norms, the residual stream) runs in float32 without autocast."""
+        torch = self.torch
+
+        class Bf16Linear(torch.nn.Module):
+            def __init__(self, linear):
+                super().__init__()
+                cast = lambda t: torch.nn.Parameter(t.detach().to(torch.bfloat16), requires_grad=False)
+                self.weight = cast(linear.weight)
+                self.bias = None if linear.bias is None else cast(linear.bias)
+
+            def forward(self, x):
+                return torch.nn.functional.linear(x.to(torch.bfloat16), self.weight, self.bias).float()
+        for layer in self.model.model.decoder.layers:
+            for attention in (layer.self_attn, layer.encoder_attn):
+                for name in ('q_proj', 'k_proj', 'v_proj', 'out_proj'):
+                    setattr(attention, name, Bf16Linear(getattr(attention, name)))
+            layer.fc1, layer.fc2 = Bf16Linear(layer.fc1), Bf16Linear(layer.fc2)
+        self.model.proj_out = Bf16Linear(self.model.proj_out)  # a copy: the token embedding stays float32
 
     def _generate(self, inputs, mask, limit, **sampling):
         c = self.config
@@ -242,11 +278,18 @@ class Transcriber:
                                         dtype=torch.bool, device=input_ids.device)
             sampling = dict(sampling, stopping_criteria=StoppingCriteriaList([LoopStop()]))
         cast = c.get('autocast')
-        with self.torch.inference_mode(), self.torch.autocast('cpu', dtype=getattr(self.torch, cast or 'bfloat16'),
-                                                              enabled=bool(cast)):
-            ids = self.model.generate(inputs, attention_mask=mask, language=c['whisper_language'], task=c['task'],
-                                      num_beams=c['num_beams'], max_new_tokens=limit,
-                                      return_timestamps=False, **sampling)
+        decode = dict(attention_mask=mask, language=c['whisper_language'], task=c['task'], num_beams=c['num_beams'],
+                      max_new_tokens=limit, return_timestamps=False, **sampling)
+        if cast == 'bfloat16-linear':  # encoder under autocast, decoder as built by decoder_linears_to_bfloat16
+            from transformers.modeling_outputs import BaseModelOutput
+            with self.torch.inference_mode():
+                with self.torch.autocast('cpu', dtype=self.torch.bfloat16):
+                    encoded = self.model.model.encoder(inputs).last_hidden_state.float()
+                ids = self.model.generate(encoder_outputs=BaseModelOutput(last_hidden_state=encoded), **decode)
+        else:
+            with self.torch.inference_mode(), self.torch.autocast('cpu', dtype=self.torch.bfloat16,
+                                                                  enabled=bool(cast)):
+                ids = self.model.generate(inputs, **decode)
         self.loops = [False] * len(ids)
         if loop:
             special = set(self.processor.tokenizer.all_special_ids)
@@ -358,8 +401,10 @@ def main():
     p.add_argument('--tokens-per-second', type=float,
                    help='cap decode length at 24 + this many tokens per second of clip (default 16 on cpu, 0 = off on cuda)')
     p.add_argument('--exclude-sources', default='', help='comma-separated source ids that are mostly another language')
-    p.add_argument('--cpu-autocast', choices=['bfloat16'],
-                   help='cpu only: run matrix products in bfloat16 (weights stay float32); recorded as asr_config.autocast')
+    p.add_argument('--cpu-autocast', choices=CPU_AUTOCAST,
+                   help='cpu only: bfloat16 = every matrix product in bfloat16 under autocast; bfloat16-linear = the '
+                        'encoder the same way, in the decoder only the linear layers (the faster one, see the '
+                        'docstring); recorded as asr_config.autocast')
     a = p.parse_args()
     pool = Path(a.outputs) / a.pool
     out = Path(a.output) if a.output else pool / f'asr-{a.tag}'
