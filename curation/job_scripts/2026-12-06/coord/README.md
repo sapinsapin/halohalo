@@ -146,6 +146,20 @@ The Ilocano lane uses it since 2026-12-07 10:04 UTC and the Cebuano lane since 1
 `<model>-bf16lin-<tier>`, `asr_config.autocast = bfloat16-linear`. The plain-bfloat16 runs (`asr-r3-bf16-a`, paused
 at 960 clips, and the finished `asr-pub-bf16-a`) are kept and their clips skipped.
 
+Production pace in this mode, first chunks on 2026-12-07 with both lanes running and another session's GPU
+training at 96 %:
+
+| Lane | Minutes per 64-clip chunk | Seconds per clip | Mean clip | Real time | Loop-flagged |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cebuano, fast cores, 8 threads, `asr-r3-bf16lin-a` (4 chunks) | 5.0 | 4.7 | 16.6 s | 3.5x | 3 of 320 |
+| same tier in plain bfloat16, `asr-r3-bf16-a` (last 10 chunks) | 10.7 | 10.0 | 18.4 s | 1.8x | 8 of 960 |
+| Ilocano, slow cores, 10 threads, `asr-pub-bf16lin-a` (1 chunk) | 13.8 | 13.0 | 27.0 s | 2.1x | 12 of 128 |
+
+On the fast cores the gain over plain bfloat16 is 2.1x, more than the 1.23x of the 48-clip check on the slow
+cores; why was not isolated. The 12 flagged Ilocano clips are all TV Patrol Ilocos news clips whose draft ends in a
+repeated word or phrase (6 to 24 distinct words in the last 40); flagged clips are not counted as transcribed.
+Each lane holds about 12.5 GiB resident.
+
 What is left is memory traffic, not arithmetic: each token reads the decoder's weights and all cached keys and
 values. It probably shares the GB10's unified memory bandwidth with the GPU: one batch decoded at 0.37 s per token
 in float32 against 0.65-0.68 s for the same computation minutes before and after, and the only change found was a
