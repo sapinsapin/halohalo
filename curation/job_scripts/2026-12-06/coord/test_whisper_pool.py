@@ -175,6 +175,21 @@ class WhisperPoolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             wp.run_config(ab, 'ceb', 'cpu', out)
 
+    def test_cpu_autocast_is_recorded_and_cpu_only(self):
+        out = self.pool / 'asr-bf16'
+        out.mkdir()
+        plain = self.config(out)
+        self.assertNotIn('autocast', plain)  # unchanged config, so a float32 run resumes with the same cache keys
+        fast = wp.run_config(ab, 'ceb', 'cpu', out, model='sapinsapin/m', revision=REV, cpu_autocast='bfloat16')
+        self.assertEqual(fast, dict(plain, autocast='bfloat16'))
+        self.assertEqual(fast['dtype'], 'float32')
+        row = {'audio_sha256': 'a' * 64}
+        self.assertNotEqual(ab.cache_key(row, fast), ab.cache_key(row, plain))
+        with self.assertRaises(ValueError):
+            wp.run_config(ab, 'ceb', 'cuda', out, model='sapinsapin/m', revision=REV, cpu_autocast='bfloat16')
+        with self.assertRaises(ValueError):
+            wp.run_config(ab, 'ceb', 'cpu', out, model='sapinsapin/m', revision=REV, cpu_autocast='float16')
+
     def test_ledger_counts_each_clip_once_across_engines(self):
         out, _ = self.slot('a', FakeModel(empty={int(0.5 * 16000)}))  # r2 comes back empty
         res = self.root / 'remote-ceb-gemini-x-v1' / 'mac' / 'results'

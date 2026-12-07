@@ -21,6 +21,12 @@ What it adds to ``python -m curation.asr_batch``:
     are no sampled retries. Flagged clips do not count as transcribed in ``transcribed_ledger.py``; they are left
     for a GPU run with retries or for the Gemini lanes.
 
+  * --cpu-autocast bfloat16 (CPU only) keeps float32 weights and runs the matrix products in bfloat16. On the GB10's
+    Arm cores (bf16 and SVE2) that is 2.7x faster end to end: 16 Cebuano clips on 2 threads took 791 s in float32 and
+    289 s with autocast; 12 of 16 drafts were identical and character agreement with float32 was 0.988 (lowest
+    0.93). Loading the whole model in bfloat16 was 3.3x but drifted further (0.979, lowest 0.72), so it is not
+    offered. The mode is part of asr_config (``autocast``), so these drafts have their own cache keys.
+
 Layout: OUTPUT = <pool dir>/asr-<tag>/ with input.jsonl + selection.json (frozen run input), then the asr_batch
 files plan.json, chunks/chunk-NNNNN.jsonl, worker.json and, when all chunks are done, manifest.jsonl + summary.json.
 
@@ -104,7 +110,7 @@ def token_limit(config, audios, sample_rate=16000):
 
 
 def run_config(ab, language, device, out, model=None, revision=None, checkpoint=None, whisper_language='tagalog',
-               dtype=None, tokens_per_second=None, tokens_base=24):
+               dtype=None, tokens_per_second=None, tokens_base=24, cpu_autocast=None):
     """asr_batch config. A published revision on CUDA gives exactly asr_batch.make_config (same cache keys as the
     earlier batch runs); CPU runs and local checkpoints are marked so their drafts are never confused with those."""
     if bool(checkpoint) == bool(model):
@@ -133,6 +139,10 @@ def run_config(ab, language, device, out, model=None, revision=None, checkpoint=
         config.update(max_new_tokens_per_second=tokens_per_second, max_new_tokens_base=tokens_base)
     if device == 'cpu':  # stop stuck decodes early and do not resample them (see the module docstring)
         config.update(loop_stop={'min_span': 32, 'max_period': 24}, fallback_temperatures=[])
+    if cpu_autocast:
+        if device != 'cpu' or cpu_autocast != 'bfloat16':
+            raise ValueError('cpu_autocast is bfloat16 on cpu only')
+        config['autocast'] = cpu_autocast  # float32 weights, matrix products in bfloat16 (see the module docstring)
     return config
 
 
@@ -231,7 +241,9 @@ class Transcriber:
                     return torch.tensor([periodic_tail(row, **loop) for row in input_ids.tolist()],
                                         dtype=torch.bool, device=input_ids.device)
             sampling = dict(sampling, stopping_criteria=StoppingCriteriaList([LoopStop()]))
-        with self.torch.inference_mode():
+        cast = c.get('autocast')
+        with self.torch.inference_mode(), self.torch.autocast('cpu', dtype=getattr(self.torch, cast or 'bfloat16'),
+                                                              enabled=bool(cast)):
             ids = self.model.generate(inputs, attention_mask=mask, language=c['whisper_language'], task=c['task'],
                                       num_beams=c['num_beams'], max_new_tokens=limit,
                                       return_timestamps=False, **sampling)
@@ -346,6 +358,8 @@ def main():
     p.add_argument('--tokens-per-second', type=float,
                    help='cap decode length at 24 + this many tokens per second of clip (default 16 on cpu, 0 = off on cuda)')
     p.add_argument('--exclude-sources', default='', help='comma-separated source ids that are mostly another language')
+    p.add_argument('--cpu-autocast', choices=['bfloat16'],
+                   help='cpu only: run matrix products in bfloat16 (weights stay float32); recorded as asr_config.autocast')
     a = p.parse_args()
     pool = Path(a.outputs) / a.pool
     out = Path(a.output) if a.output else pool / f'asr-{a.tag}'
@@ -366,7 +380,7 @@ def main():
         raise SystemExit('--language is required')
     out.mkdir(parents=True, exist_ok=True)
     config = run_config(ab, a.language, a.device, out, a.model, a.revision, a.checkpoint, a.whisper_language,
-                        tokens_per_second=a.tokens_per_second)
+                        tokens_per_second=a.tokens_per_second, cpu_autocast=a.cpu_autocast)
     ids = None
     if a.ids_file:
         ids = {line.strip() for line in open(a.ids_file) if line.strip()}

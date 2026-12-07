@@ -1,7 +1,7 @@
 {
  "language": "pam",
  "agent": "claude-pam",
- "updated_at": "2026-12-06T20:15:00+00:00",
+ "updated_at": "2026-12-07T06:10:00+00:00",
  "repo_commit": "ce30562",
  "doc": "docs/kapampangan_sources_2026-11-29.md (video and archives); docs/kapampangan_sources_2026-11-28.md (podcasts, radio)",
  "hours": {
@@ -261,10 +261,62 @@
   "not_fetched": "2 Lubao videos (embedding disabled)"
  },
  "whisper_second_transcriber_2026_12_06": {
-  "state": "nothing to run: no frozen Kapampangan pool beyond the 2.04 h already drafted by Gemini",
+  "state": "the published Kapampangan Whisper is drafting remote-pam-asr-archive-v1 on CPU as an independent second draft (started 2026-12-07 05:43 UTC); no other frozen pool exists",
   "model_when_a_pool_exists": "sapinsapin/whisper-large-v3-pld-pam-norm@adbd714c4f2a8dd69e6d5ebb5972880d99588288 (whisper-sota round 1 did not beat it: 19.23 vs 19.76, not significant)",
   "blocked_on": "reth5et back online (260.9 h there), then move to dwnd, VAD and freeze remote-pam-asr-video-v1; or Tim's OK to store new downloads on dwnd instead",
-  "gemini_archive_pool": "remote-pam-gemini-archive-v1: 79 of 93 chunks, 1,580 of 1,858 clips; id, checksum and chars-per-second checks pass; chunks 79-92 open (the API worker takes them on 2026-12-08 if still open)",
+  "gemini_archive_pool": "remote-pam-gemini-archive-v1: complete, 93 of 93 chunks, 1,858 of 1,858 clips (Antigravity 1,678, Gemini API 180); see archive_handoff_2026_12_07",
   "done_check": "ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-12-06/coord/transcribed_ledger.py --languages pam'"
+ },
+ "archive_handoff_2026_12_07": {
+  "from": "Antigravity board note 2026-12-07 03:35 UTC: archive lane 100 % complete, manifest built, asks for validation and packaging",
+  "checked_at": "2026-12-07T05:45Z",
+  "verdict": "PASS (structure and consistency; accuracy not checked by ear)",
+  "results": {
+   "chunk_files": "93 of 93",
+   "clips": "1,858 of 1,858, ids unique and equal to the plan",
+   "mac_and_dwnd_copies": "identical (per-file sha256)",
+   "by_engine": {
+    "antigravity-gemini-native": 1678,
+    "gemini-3.5-flash-lite": 180
+   },
+   "empty": {
+    "clips": 62,
+    "hours": 0.018
+   },
+   "hours": {
+    "all": 1.219,
+    "nonempty": 1.201
+   },
+   "chars_per_second": {
+    "p1": 3.7,
+    "p50": 12.0,
+    "p99": 19.0,
+    "max": 22.1,
+    "over_25": 0
+   },
+   "repeated_text": "42 texts used more than once (110 clips), nearly all 1-3 words; 5 texts of 4+ words used twice, none inside one chunk; no looped text",
+   "hypothesis_equals_translation": 12,
+   "primary_language": {
+    "pam": 1794,
+    "none": 62,
+    "fil": 2
+   },
+   "pam_share": {
+    "clips_pct": 96.6,
+    "hours_pct": 98.4
+   }
+  },
+  "manifest": {
+   "path": "dwnd:~/chika-curation/curation/outputs/remote-pam-gemini-archive-v1/manifests/001858-21f786ec34e9/manifest.jsonl",
+   "sha256": "21f786ec34e9dc9727b04da3e3458dbdf2456c377999fc9e58a6162cb06fa5ec",
+   "rows": 1858,
+   "checks": "ids equal the plan; sentence, translation and LID equal the results files; audio_sha256, duration, source_id, recording_id and audio_path equal the frozen pool (pool sha256 equals the plan); all 1,858 audio files re-hashed and sized OK; review_status draft, rights unknown, split unassigned, schema sapinsapin.speech.v1",
+   "by_source": {
+    "jesus-film-kapampangan": 1344,
+    "grn-pampanga-words-of-life": 514
+   }
+  },
+  "not_done": "not packaged, not published: Hub publishing needs Tim; both sources are scripted religious recordings (rights unknown)",
+  "second_draft": "published pam Whisper (pld-pam-norm@adbd714c) on dwnd CPU over the 1,641 clips of 1 s or longer (1.171 h): remote-pam-asr-archive-v1/asr-pub-cpu-a/, queue dir whisper-cpu-queue-pam-2026-12-07; agreement with the Gemini drafts to be added when it ends"
  }
 }
