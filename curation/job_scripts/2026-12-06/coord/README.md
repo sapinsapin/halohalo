@@ -23,19 +23,26 @@ ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-12-06/co
 It joins every pool and every transcript source by clip audio SHA-256 and prints transcribed hours, the gap to 500 h
 and hours per engine and per pool. Done for a language = `transcribed_hours >= 500`.
 
-State on 2026-12-06 21:19 UTC (clip hours, drafts; Whisper rows flagged as stuck decodes are not counted, 1.1 h for ceb; bik, hil, fil and pam rows are from 19:10 UTC before that rule):
+State on 2026-12-07 05:57 UTC (clip hours, drafts; Whisper rows flagged as stuck decodes are not counted, 1.7 h for ceb; bik, hil and fil are from 05:46 UTC):
 
 | Language | Transcribed | In frozen pools | Open | 500 h reachable from frozen pools |
 | --- | ---: | ---: | ---: | --- |
-| ceb | 82.1 | 552.0 | 469.9 | yes |
-| ilo | 82.3 | 712.5 | 630.2 | yes |
-| pam | 2.0 | 2.0 | 0.1 | no: 260.9 h downloaded audio is on reth5et, which is offline |
-| bik | 80.9 | 290.2 | 209.4 | no: needs the radio captures imported |
-| hil | 199.2 | 476.7 | 277.5 | no: needs the 200 h radio capture imported |
+| ceb | 98.3 | 552.0 | 453.7 | yes |
+| ilo | 82.5 | 712.5 | 630.0 | yes |
+| pam | 2.0 | 2.0 | 0.0 | no: 260.9 h downloaded audio is on reth5et, which is offline |
+| bik | 80.8 | 290.2 | 209.4 | no: needs the radio captures imported (87.8 h captured so far) |
+| hil | 198.5 | 476.7 | 278.2 | no: needs the 200 h radio capture imported |
 | fil | 89.8 | 344.9 | 255.1 | no: needs more pools frozen |
+
+On 2026-12-06 21:19 UTC it was ceb 82.1, ilo 82.3: the CPU queue added 15.9 h of Cebuano in its first 8.8 h.
 
 To reach 500 h longest-first: ceb needs 224,835 more clips (every open clip of 2.2 s or longer), ilo 303,537
 (2.9 s or longer). At the GB10 rate of the November batch runs (0.47-0.51 s per clip) that is about 31 + 42 GPU-hours.
+The cost is per clip, not per hour: every clip pays one padded 30 s encoder pass, so the first CPU step (clips of
+6 s or longer) runs at 1.9x real time and the short tiers far below that.
+
+Before reading the ledger, copy the Mac result files to dwnd (the workers do not sync while they wait on quota):
+`python3 curation/job_scripts/2026-11-28/<lang>/sync_results.py --work ~/halohalo/repo/curation/outputs/remote-<lang>-gemini-rss-v1`
 
 ## Models
 
