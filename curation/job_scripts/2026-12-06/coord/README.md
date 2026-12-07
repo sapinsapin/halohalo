@@ -9,7 +9,7 @@ transcriber beside the Gemini lanes. All drafts stay `review_status = draft`; no
 | --- | --- | --- | --- |
 | Gemini API workers (`2026-11-28/<lang>/gemini_<lang>.py`) | Mac, free tier | about 1 h of audio a day in total | pool order over `remote-<lang>-asr-rss-v1`; gives language labels and a translation as well as text |
 | Antigravity (native Gemini) | Mac, same result files | bursts | same chunks; the workers skip clips it finished |
-| Trained Whisper (`whisper_pool.py`) | dwnd-01, CPU now, GPU slots only with the owner's OK | CPU about 1.5x real time on 27 s clips (17 s per clip) and 4-9 s per short clip, less when other jobs share the box; GPU about 0.5 s per clip | bulk drafts of every frozen pool, longest clips first |
+| Trained Whisper (`whisper_pool.py`) | dwnd-01, CPU now (bfloat16 since 2026-12-07), GPU slots only with the owner's OK | float32: 13 s per 25 s clip (1.9x real time) and about 4.5 s per short clip; bfloat16: about 3.5 s per 3 s clip while a training job of another session shared the cores; GPU about 0.5 s per clip | bulk drafts of every frozen pool, longest clips first |
 
 The Whisper runs do not skip clips the Gemini lanes did, and the Gemini lanes do not skip Whisper clips: the overlap
 is the running quality sample (`compare_drafts.py`). A clip counts once however many engines drafted it.
@@ -70,7 +70,7 @@ The Cebuano Whisper draft agrees with each Gemini lane about as well as the lane
 
 ## Commands (dwnd, cwd `~/chika-curation/repo`)
 
-- CPU plan, both languages, one run at a time on 8 fast cores:
+- CPU plan (pam archive pool first, then ceb and ilo in turn), one run at a time, 8 threads over the 10 fast cores, bfloat16:
   `setsid nohup curation/job_scripts/2026-12-06/coord/whisper_cpu_plan.sh >> ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log 2>&1 < /dev/null &`
 - Stop it: `touch ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/STOP` (pauses at the next chunk).
 - One run's state: `python3 curation/job_scripts/2026-12-06/coord/whisper_pool.py status --pool P --tag T`
@@ -78,6 +78,33 @@ The Cebuano Whisper draft agrees with each Gemini lane about as well as the lane
 - GPU slots: `whisper_gpu_slots.sh` (one-hour slots through `gpu_job.sh`). The GB10 is reserved for TTS; this needs
   the owner's explicit OK and a board note first. Stop the CPU queue before starting GPU slots on the same pool.
 - Tests: `~/chika-curation/.venv-batchasr/bin/python -m unittest curation/job_scripts/2026-12-06/coord/test_whisper_pool.py`
+
+## bfloat16 on CPU (2026-12-07)
+
+`--cpu-autocast bfloat16` keeps float32 weights and runs the matrix products in bfloat16 (the GB10's Arm cores have
+bf16 and SVE2). Controlled check, 16 Cebuano clips, 2 threads on two idle fast cores: float32 791 s, autocast 289 s
+(2.7x); float32 reproduced the stored 2026-12-06 drafts exactly. Loading the whole model in bfloat16 was 3.3x but
+drifted further from float32, so only autocast is offered.
+
+Same 120 Cebuano clips as the sample check above, mean / median:
+
+| Pair | Word | Character | Corpus WER |
+| --- | --- | --- | ---: |
+| Whisper r3 bfloat16 vs float32 | 0.96 / 1.00 | 0.98 / 1.00 | 0.06 |
+| Whisper r3 float32 vs Antigravity | 0.62 / 0.63 | 0.85 / 0.89 | 0.55 |
+| Whisper r3 bfloat16 vs Antigravity | 0.61 / 0.63 | 0.85 / 0.89 | 0.54 |
+| Whisper r3 float32 vs Gemini API | 0.53 / 0.54 | 0.81 / 0.85 | 0.60 |
+| Whisper r3 bfloat16 vs Gemini API | 0.52 / 0.54 | 0.81 / 0.85 | 0.59 |
+
+So bfloat16 changes some drafts a little and agrees with the Gemini lanes as well as float32 does. Every such draft
+carries `asr_config.autocast = bfloat16` and its own cache key; runs are tagged `<model>-bf16-<tier>`. The float32
+runs of 2026-12-06 (`asr-r3-cpu-a`, `asr-pub-cpu-a`) were paused at a chunk boundary and are kept; their clips are
+skipped by the new runs.
+
+Threads and cores: the run is nice 19, so a normal-priority job of another session that lands on one of its cores
+stalls all eight threads at the next barrier (seen 2026-12-07 06:29 UTC when a Whisper training job started: every
+thread dropped to 50 %). The plan now lets eight threads move over all ten fast cores (5-9,15-19). A second run on
+the ten slow cores did 15.6 s per clip in float32 and seemed to slow the main run; not used.
 
 ## Stuck decodes on CPU
 
