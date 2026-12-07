@@ -379,7 +379,14 @@
    "production_pace_before": "remote-ceb-asr-v5-v1 tier a, 8 threads: float32 13.6 s per clip (mean clip 24.9 s, 39 chunks); bfloat16 9.6 s per clip (mean clip 18.6 s, 14 chunks, box busier): not like for like",
    "earlier_runs_kept": "float32 (asr-r3-cpu-a, 2,496 clips) and bfloat16 autocast (asr-r3-bf16-a, 960 clips) of remote-ceb-asr-v5-v1 are paused where they were; later runs skip their clips",
    "rejected": "encoder window cut to clip length plus 1-3 s: the model adds words (coord/README.md)",
-   "memory": "about 9 GiB per lane; a step that stops on the 25 GiB MemAvailable floor is retried every 10 minutes",
+   "production_pace_2026_12_07": {
+    "conditions": "first chunks, both lanes running, another session's GPU training at 96 %",
+    "ceb_fast_cores": "asr-r3-bf16lin-a: 5.0 min per 64-clip chunk over 4 chunks, 4.7 s per clip, mean clip 16.6 s, 3.5x real time; 3 of 320 loop-flagged",
+    "ceb_plain_bfloat16_same_tier": "asr-r3-bf16-a, last 10 chunks: 10.7 min per chunk, 10.0 s per clip, mean clip 18.4 s, 1.8x real time; 8 of 960 loop-flagged",
+    "ilo_slow_cores": "asr-pub-bf16lin-a: 13.8 min per chunk (one chunk), 13.0 s per clip, mean clip 27.0 s, 2.1x real time; 12 of 128 loop-flagged, all TV Patrol Ilocos news clips ending in a repeated word or phrase",
+    "note": "2.1x over plain bfloat16 on the fast cores, more than the 1.23x of the 48-clip check on the slow cores; not isolated why"
+   },
+   "memory": "about 12.5 GiB resident per lane; a step that stops on the 25 GiB MemAvailable floor is retried every 10 minutes",
    "does_not_survive_reboot": true,
    "docs": "curation/job_scripts/2026-12-06/coord/README.md"
   }
