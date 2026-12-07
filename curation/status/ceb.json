@@ -5,7 +5,7 @@
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 101.1,
+  "transcribed": 109.9,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
@@ -359,6 +359,7 @@
   "ledger_2026_12_07T05_57Z": "2026-12-07 05:57 UTC ledger: 98.3 h, gap to 500 h 401.7 (Whisper published fine-tune 71.31 h, Whisper r3 15.90 h from the CPU queue, Antigravity 10.40 h, Gemini API 1.25 h); 1.7 h of Whisper rows flagged as stuck decodes are not counted",
   "antigravity_2026_12_07": "active: 560 new native rows (0.74 h) in chunk 2 between 2026-12-06 18:11 and 2026-12-07 05:50 UTC; aggregate checks pass (22 empty, chars per second p50 12.9, max 23.7, no repeated 5+ word text, no looped text; primary label ceb 0.655 h, eng 0.073 h). The Mac worker does not copy results to dwnd while it waits on quota, so dwnd was 567 rows behind until sync_results.py was run by hand at 05:52 UTC; run it before reading the ledger.",
   "ledger_2026_12_07T08_33Z": "2026-12-07 08:33 UTC ledger: 101.1 h, gap to 500 h 398.9 (Whisper published fine-tune 71.31 h, Whisper r3 18.34 h from the CPU queue, Antigravity 10.59 h, Gemini API 1.39 h); 1.7 h of Whisper rows flagged as stuck decodes are not counted",
+  "ledger_2026_12_07T12_43Z": "2026-12-07 12:43 UTC ledger: 109.9 h, gap to 500 h 390.1 (Whisper published fine-tune 71.31 h, Whisper r3 26.99 h from the CPU lanes, Antigravity 10.68 h, Gemini API 1.45 h); 1.8 h of Whisper rows flagged as stuck decodes are not counted. The lane was at chunk 20 of 109 of remote-ceb-asr-v5-v1 tier a, 7.4 min per chunk since another session's GPU training started at 10:35 UTC",
   "cpu_lanes_2026_12_07": {
    "since": "ilo lane 2026-12-07T10:04Z, ceb lane 2026-12-07T10:15Z",
    "mode": "--cpu-autocast bfloat16-linear (encoder under bfloat16 autocast; decoder linear layers with bfloat16 weights, attention and the rest in float32); tags <model>-bf16lin-<tier>; asr_config.autocast = bfloat16-linear",
