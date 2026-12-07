@@ -1,7 +1,7 @@
 {
  "language": "pam",
  "agent": "claude-pam",
- "updated_at": "2026-12-07T06:10:00+00:00",
+ "updated_at": "2026-12-07T10:10:00+00:00",
  "repo_commit": "ce30562",
  "doc": "docs/kapampangan_sources_2026-11-29.md (video and archives); docs/kapampangan_sources_2026-11-28.md (podcasts, radio)",
  "hours": {
@@ -14,7 +14,7 @@
   "video_listed_hours_kept_sources": 2929.0,
   "video_planned_hours": 499.8,
   "video_downloaded_hours": 0,
-  "transcribed_note": "2026-12-06 ledger: 1.96 h of the 2.04 h in the two frozen pools carry a draft (Gemini API 0.98 h, Antigravity 0.98 h). The 260.9 h of downloaded video audio is on reth5et (offline since 2026-11-30) and is in no pool."
+  "transcribed_note": "2026-12-07 08:33 UTC ledger: 1.96 h of the 2.04 h in the two frozen pools carry a draft (Antigravity 1.03 h, Gemini API 0.98 h); 1.17 h of the archive pool also carry a trained-Whisper draft (two-engine overlap 1.2 h). The 260.9 h of downloaded video audio is on reth5et (offline since 2026-11-30) and is in no pool."
  },
  "by_source": [
   {
@@ -261,7 +261,7 @@
   "not_fetched": "2 Lubao videos (embedding disabled)"
  },
  "whisper_second_transcriber_2026_12_06": {
-  "state": "the published Kapampangan Whisper is drafting remote-pam-asr-archive-v1 on CPU as an independent second draft (started 2026-12-07 05:43 UTC); no other frozen pool exists",
+  "state": "the published Kapampangan Whisper drafted remote-pam-asr-archive-v1 on CPU as an independent second draft: 1,641 of 1,641 clips of 1 s or longer (1.171 h), finished 2026-12-07 07:40 UTC; no other frozen pool exists",
   "model_when_a_pool_exists": "sapinsapin/whisper-large-v3-pld-pam-norm@adbd714c4f2a8dd69e6d5ebb5972880d99588288 (whisper-sota round 1 did not beat it: 19.23 vs 19.76, not significant)",
   "blocked_on": "reth5et back online (260.9 h there), then move to dwnd, VAD and freeze remote-pam-asr-video-v1; or Tim's OK to store new downloads on dwnd instead",
   "gemini_archive_pool": "remote-pam-gemini-archive-v1: complete, 93 of 93 chunks, 1,858 of 1,858 clips (Antigravity 1,678, Gemini API 180); see archive_handoff_2026_12_07",
@@ -317,6 +317,39 @@
    }
   },
   "not_done": "not packaged, not published: Hub publishing needs Tim; both sources are scripted religious recordings (rights unknown)",
-  "second_draft": "published pam Whisper (pld-pam-norm@adbd714c) on dwnd CPU over the 1,641 clips of 1 s or longer (1.171 h): remote-pam-asr-archive-v1/asr-pub-cpu-a/, queue dir whisper-cpu-queue-pam-2026-12-07; agreement with the Gemini drafts to be added when it ends"
+  "second_draft": {
+   "model": "sapinsapin/whisper-large-v3-pld-pam-norm@adbd714c4f2a8dd69e6d5ebb5972880d99588288, dwnd CPU",
+   "clips": "1,641 clips of 1 s or longer (1.171 h): 192 in float32 (remote-pam-asr-archive-v1/asr-pub-cpu-a, paused there) and 1,449 in bfloat16 (asr-pub-bf16-a, complete 2026-12-07 07:40 UTC)",
+   "empty": 0,
+   "loop_flagged": 0,
+   "agreement_note": "clips both engines drafted nonempty; similarity after lower-casing and stripping punctuation, mean/median, and corpus WER of the Gemini lane against Whisper; no engine is a reference; compare_drafts.py, saved as dwnd:~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/pam-archive-compare.json",
+   "antigravity_vs_whisper_bfloat16": {
+    "clips": 1287,
+    "word": "0.53/0.53",
+    "char": "0.86/0.88",
+    "wer": 0.52
+   },
+   "antigravity_vs_whisper_float32": {
+    "clips": 150,
+    "word": "0.58/0.60",
+    "char": "0.89/0.91",
+    "wer": 0.47
+   },
+   "gemini_api_vs_whisper_bfloat16": {
+    "clips": 138,
+    "word": "0.41/0.40",
+    "char": "0.84/0.87",
+    "wer": 0.66
+   },
+   "gemini_api_vs_whisper_float32": {
+    "clips": 41,
+    "word": "0.38/0.35",
+    "char": "0.81/0.86",
+    "wer": 0.71
+   },
+   "reading": "character agreement is at the level of the Cebuano sample (0.85/0.89 against Antigravity); word agreement is lower, as expected for clips of about 2 s (few words, so one differing word costs a lot). The float32 and bfloat16 rows are different clips, so they do not compare the two modes. Accuracy was not checked by ear.",
+   "pace": "bfloat16, 8 threads on the fast cores shared with another session's training job: 2.6 s of compute per clip (1,257 clips of 1.9 s mean in 3,280 s)",
+   "window_test": "80 of these clips were also run with the encoder window cut to clip length plus 1 s and plus 3 s: the model added words (804 and 511 against 451) and character agreement with its own full-window draft fell to 0.69 and 0.87, so the full 30 s window stays (coord/README.md)"
+  }
  }
 }

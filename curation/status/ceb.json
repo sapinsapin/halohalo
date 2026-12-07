@@ -1,11 +1,11 @@
 {
  "language": "ceb",
- "updated_at": "2026-12-07T05:58:00+00:00",
+ "updated_at": "2026-12-07T10:16:00+00:00",
  "repo_commit": "e7bf865",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 98.3,
+  "transcribed": 101.1,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
@@ -357,6 +357,31 @@
   "docs": "curation/job_scripts/2026-12-06/coord/README.md",
   "ledger_2026_12_06T21_19Z": "2026-12-06 21:19 UTC ledger: 82.1 h (Whisper published fine-tune 71.31 h, Whisper r3 0.42 h from the new CPU queue, Antigravity 9.67 h, Gemini API 1.25 h); 1.1 h of Whisper rows flagged as stuck decodes are not counted",
   "ledger_2026_12_07T05_57Z": "2026-12-07 05:57 UTC ledger: 98.3 h, gap to 500 h 401.7 (Whisper published fine-tune 71.31 h, Whisper r3 15.90 h from the CPU queue, Antigravity 10.40 h, Gemini API 1.25 h); 1.7 h of Whisper rows flagged as stuck decodes are not counted",
-  "antigravity_2026_12_07": "active: 560 new native rows (0.74 h) in chunk 2 between 2026-12-06 18:11 and 2026-12-07 05:50 UTC; aggregate checks pass (22 empty, chars per second p50 12.9, max 23.7, no repeated 5+ word text, no looped text; primary label ceb 0.655 h, eng 0.073 h). The Mac worker does not copy results to dwnd while it waits on quota, so dwnd was 567 rows behind until sync_results.py was run by hand at 05:52 UTC; run it before reading the ledger."
+  "antigravity_2026_12_07": "active: 560 new native rows (0.74 h) in chunk 2 between 2026-12-06 18:11 and 2026-12-07 05:50 UTC; aggregate checks pass (22 empty, chars per second p50 12.9, max 23.7, no repeated 5+ word text, no looped text; primary label ceb 0.655 h, eng 0.073 h). The Mac worker does not copy results to dwnd while it waits on quota, so dwnd was 567 rows behind until sync_results.py was run by hand at 05:52 UTC; run it before reading the ledger.",
+  "ledger_2026_12_07T08_33Z": "2026-12-07 08:33 UTC ledger: 101.1 h, gap to 500 h 398.9 (Whisper published fine-tune 71.31 h, Whisper r3 18.34 h from the CPU queue, Antigravity 10.59 h, Gemini API 1.39 h); 1.7 h of Whisper rows flagged as stuck decodes are not counted",
+  "cpu_lanes_2026_12_07": {
+   "since": "ilo lane 2026-12-07T10:04Z, ceb lane 2026-12-07T10:15Z",
+   "mode": "--cpu-autocast bfloat16-linear (encoder under bfloat16 autocast; decoder linear layers with bfloat16 weights, attention and the rest in float32); tags <model>-bf16lin-<tier>; asr_config.autocast = bfloat16-linear",
+   "why": "profile of a batch of 8 on this CPU: encoder pass 20-25 s, each decoded token 0.75-0.82 s under plain bfloat16 autocast (a third of it the CPU attention kernel converting cached cross-attention keys and values); 0.51 s per token in the new mode",
+   "check_48_ceb_clips": {
+    "float32_seconds": 769,
+    "bfloat16_seconds": 448,
+    "bfloat16_linear_seconds": 364,
+    "bfloat16_linear_vs_float32": "40 of 48 drafts identical, character agreement 0.997 (lowest 0.97)",
+    "bfloat16_vs_float32": "39 of 48 identical, 0.997 (lowest 0.96)",
+    "loop_flagged": "2 in every mode"
+   },
+   "lanes": {
+    "ceb": "8 threads over fast cores 5-9,15-19, queue dir whisper-cpu-queue-2026-12-06 (ONLY=ceb)",
+    "ilo": "10 threads on slow cores 0-4,10-14, queue dir whisper-cpu-queue-2026-12-06-slow (ONLY=ilo CORES=0-4,10-14 THREADS=10)"
+   },
+   "second_lane_cost": "tests on the slow cores 08:25-10:03 UTC did not slow the fast-core run (10.4 min per chunk against 10.9 before)",
+   "production_pace_before": "remote-ceb-asr-v5-v1 tier a, 8 threads: float32 13.6 s per clip (mean clip 24.9 s, 39 chunks); bfloat16 9.6 s per clip (mean clip 18.6 s, 14 chunks, box busier): not like for like",
+   "earlier_runs_kept": "float32 (asr-r3-cpu-a, 2,496 clips) and bfloat16 autocast (asr-r3-bf16-a, 960 clips) of remote-ceb-asr-v5-v1 are paused where they were; later runs skip their clips",
+   "rejected": "encoder window cut to clip length plus 1-3 s: the model adds words (coord/README.md)",
+   "memory": "about 9 GiB per lane; a step that stops on the 25 GiB MemAvailable floor is retried every 10 minutes",
+   "does_not_survive_reboot": true,
+   "docs": "curation/job_scripts/2026-12-06/coord/README.md"
+  }
  }
 }
