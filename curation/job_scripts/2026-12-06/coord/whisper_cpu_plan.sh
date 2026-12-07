@@ -20,7 +20,9 @@ export MODEL_pam="--model sapinsapin/whisper-large-v3-pld-pam-norm --revision ad
 export EXTRA_ceb="--exclude-sources bisaya-banter --cpu-autocast bfloat16"
 export EXTRA_ilo="--exclude-sources subtle-ilokano-traits --cpu-autocast bfloat16"
 export EXTRA_pam="--cpu-autocast bfloat16"
-export CORES="${CORES:-5-8,15-18}"
+# Eight threads may use all ten fast cores: a normal-priority job of another session that lands on a core this
+# nice-19 run is pinned to stalls every thread at the next barrier, so leave the scheduler two cores of slack.
+export CORES="${CORES:-5-9,15-19}"
 Q="$HOME/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06"
 steps=("pam:remote-pam-asr-archive-v1:pub-bf16-a:1")
 for tier in a:6 b:3 c:1; do
