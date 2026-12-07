@@ -1,12 +1,12 @@
 {
  "language": "ilo",
- "updated_at": "2026-12-07T05:58:00+00:00",
+ "updated_at": "2026-12-07T10:16:00+00:00",
  "repo_commit": "e7bf865",
  "agent": "claude-ilo",
  "hours": {
   "raw_acquired": 838.624,
   "vad_retained": 480.724,
-  "transcribed": 82.5,
+  "transcribed": 82.7,
   "target_raw": 500,
   "gap_to_target_raw": 0.0,
   "transcribed_by_engine": {
@@ -567,6 +567,30 @@
   "ledger_2026_12_06T21_19Z": "2026-12-06 21:19 UTC ledger: 82.3 h (Whisper 71.27 h, Gemini API 7.23 h, Antigravity 3.83 h)",
   "ledger_2026_12_07T05_57Z": "2026-12-07 05:57 UTC ledger: 82.5 h, gap to 500 h 417.5 (Whisper 71.27 h, Gemini API 7.23 h, Antigravity 3.98 h). The CPU queue has not reached an Ilocano step yet (first: remote-ilo-asr-v5-v1, after the Cebuano 6 s tier, about 2026-12-08 01:00 UTC).",
   "antigravity_2026_12_07": "active: 340 native rows (0.36 h) in chunk 7 since 2026-12-06 18:19 UTC, latest 2026-12-07 05:48 UTC; aggregate checks pass (0 empty, chars per second p50 14.1, max 19.4, three 5+ word texts used twice, no looped text; primary label ilo 0.357 h, eng 0.006 h); no clip drafted twice in the lane.",
-  "radio_capture_done": "radio-ilo-v1 reached its 200 h target on 2026-12-07 (201.2 h: bombo-vigan, aksyon-radyo-laoag, bombo-laoag); not imported or VAD-ed yet (disk: 245 GiB free on dwnd)."
+  "radio_capture_done": "radio-ilo-v1 reached its 200 h target on 2026-12-07 (201.2 h: bombo-vigan, aksyon-radyo-laoag, bombo-laoag); not imported or VAD-ed yet (disk: 245 GiB free on dwnd).",
+  "ledger_2026_12_07T08_33Z": "2026-12-07 08:33 UTC ledger: 82.7 h, gap to 500 h 417.3 (Whisper 71.27 h, Gemini API 7.41 h, Antigravity 4.03 h)",
+  "cpu_lanes_2026_12_07": {
+   "since": "ilo lane 2026-12-07T10:04Z, ceb lane 2026-12-07T10:15Z",
+   "mode": "--cpu-autocast bfloat16-linear (encoder under bfloat16 autocast; decoder linear layers with bfloat16 weights, attention and the rest in float32); tags <model>-bf16lin-<tier>; asr_config.autocast = bfloat16-linear",
+   "why": "profile of a batch of 8 on this CPU: encoder pass 20-25 s, each decoded token 0.75-0.82 s under plain bfloat16 autocast (a third of it the CPU attention kernel converting cached cross-attention keys and values); 0.51 s per token in the new mode",
+   "check_48_ceb_clips": {
+    "float32_seconds": 769,
+    "bfloat16_seconds": 448,
+    "bfloat16_linear_seconds": 364,
+    "bfloat16_linear_vs_float32": "40 of 48 drafts identical, character agreement 0.997 (lowest 0.97)",
+    "bfloat16_vs_float32": "39 of 48 identical, 0.997 (lowest 0.96)",
+    "loop_flagged": "2 in every mode"
+   },
+   "lanes": {
+    "ceb": "8 threads over fast cores 5-9,15-19, queue dir whisper-cpu-queue-2026-12-06 (ONLY=ceb)",
+    "ilo": "10 threads on slow cores 0-4,10-14, queue dir whisper-cpu-queue-2026-12-06-slow (ONLY=ilo CORES=0-4,10-14 THREADS=10)"
+   },
+   "second_lane_cost": "tests on the slow cores 08:25-10:03 UTC did not slow the fast-core run (10.4 min per chunk against 10.9 before)",
+   "rejected": "encoder window cut to clip length plus 1-3 s: the model adds words (coord/README.md)",
+   "memory": "about 9 GiB per lane; a step that stops on the 25 GiB MemAvailable floor is retried every 10 minutes",
+   "does_not_survive_reboot": true,
+   "docs": "curation/job_scripts/2026-12-06/coord/README.md",
+   "first_ilocano_step": "remote-ilo-asr-v5-v1 tier a (6 s and longer): 12,051 clips, 48.2 h, started 2026-12-07 10:04 UTC on the slow-core lane"
+  }
  }
 }
