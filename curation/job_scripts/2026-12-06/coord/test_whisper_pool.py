@@ -189,6 +189,11 @@ class WhisperPoolTests(unittest.TestCase):
             wp.run_config(ab, 'ceb', 'cuda', out, model='sapinsapin/m', revision=REV, cpu_autocast='bfloat16')
         with self.assertRaises(ValueError):
             wp.run_config(ab, 'ceb', 'cpu', out, model='sapinsapin/m', revision=REV, cpu_autocast='float16')
+        split = wp.run_config(ab, 'ceb', 'cpu', out, model='sapinsapin/m', revision=REV, cpu_autocast='bfloat16-linear')
+        self.assertEqual(split, dict(plain, autocast='bfloat16-linear'))  # its own mode, so its own cache keys
+        self.assertEqual(len({ab.cache_key(row, x) for x in (plain, fast, split)}), 3)
+        with self.assertRaises(ValueError):
+            wp.run_config(ab, 'ceb', 'cuda', out, model='sapinsapin/m', revision=REV, cpu_autocast='bfloat16-linear')
 
     def test_ledger_counts_each_clip_once_across_engines(self):
         out, _ = self.slot('a', FakeModel(empty={int(0.5 * 16000)}))  # r2 comes back empty
