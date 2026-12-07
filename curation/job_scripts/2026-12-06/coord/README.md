@@ -160,6 +160,10 @@ cores; why was not isolated. The 12 flagged Ilocano clips are all TV Patrol Iloc
 repeated word or phrase (6 to 24 distinct words in the last 40); flagged clips are not counted as transcribed.
 Each lane holds about 12.5 GiB resident.
 
+The pace moves with what the GPU is doing. After another session's training run started at 10:35 UTC (48 GiB on
+the GPU, MemAvailable around 30 GiB, swap nearly full) the Cebuano lane took 7.4 minutes per chunk (12 chunks,
+11:14-12:43 UTC) and the Ilocano lane 22 (4 chunks).
+
 What is left is memory traffic, not arithmetic: each token reads the decoder's weights and all cached keys and
 values. It probably shares the GB10's unified memory bandwidth with the GPU: one batch decoded at 0.37 s per token
 in float32 against 0.65-0.68 s for the same computation minutes before and after, and the only change found was a
@@ -175,8 +179,14 @@ the training job starting.)
 Tried and rejected: a shorter encoder window for short clips. With the window cut to the clip length plus 1 s or
 3 s (80 Kapampangan clips, median 2 s), the model added words (804 and 511 words against 451 with the full window),
 14 and 2 clips were loop-flagged against 1, and character agreement with its own full-window draft fell to 0.69 and
-0.87 (0.62 and 0.78 against the Gemini drafts, full window 0.84). The fine-tunes need the padded 30 s; wider
-windows were not tried.
+0.87 (0.62 and 0.78 against the Gemini drafts, full window 0.84). Fixed wider windows fail the same way: on 64
+Ilocano clips of 2-7 s in `bfloat16-linear` mode, a 15 s window took 337 s against 466 s and a 10 s window 278 s,
+but only 16 and 12 of 64 drafts matched the full-window draft (word error 0.40 and 0.34 against it, 864 and 794
+words against 747, one loop-flagged clip each against none). The fine-tunes need the padded 30 s.
+
+The same 64 clips are a cross-check of the CPU mode against the GB10 drafts of November (same model, CUDA
+float16, full window): 57 of 64 identical after lower-casing and stripping punctuation, character agreement 0.992
+(lowest 0.73), word error 0.03.
 
 ## Stuck decodes on CPU
 
@@ -196,3 +206,47 @@ duration, stop a decode as soon as its output is periodic, keep the text but fla
 - Clips over 30 s are not attempted; clips under 1 s are left out of the plan.
 - `remote-ilo-asr-rss-v2` may repeat lessons of `rss-v1` as different audio (see the TTB title dedup in
   `status/ilo.json`); it is last in the plan.
+
+## A Mac GPU lane (`mac_lane.py`, 2026-12-07): works, not running
+
+`whisper_pool.py --device mps` decodes on an Apple GPU with the CPU decode policy (token cap, loop stop, no
+resampling). `mac_lane.py` wraps it for a Mac that is far from dwnd: it freezes the step's input on dwnd, fetches
+the audio chunk by chunk (tar over ssh, every file checked against its SHA-256), deletes it when the chunk is
+written, and sends each finished chunk back to `<pool>/asr-<tag>/chunks/` on dwnd, where the ledger counts it like
+any other run. It is a guest on a laptop: it decodes only on AC power and after five minutes without keyboard or
+trackpad input, unloads the model when it has to wait, backs off for ten minutes when the Mac starts swapping, and
+waits while less than 10 GiB of disk are free.
+
+Pilot on the control Mac (MacBook Pro M4, 32 GB), published Ilocano model, float16, batches of 8:
+
+| Clips | Seconds per clip | Real time | Against the draft dwnd already had |
+| --- | ---: | ---: | --- |
+| 64 from the November GB10 run, mean 9.4 s | 1.38 | 6.9x | 62 of 64 identical to the GB10 draft (CUDA float16), character agreement 1.000 (lowest 0.98) |
+| 64 of 27 s, first chunk of today's CPU run | 2.40 | 11.2x | 36 of 64 identical to the CPU draft, character agreement 0.974 (lowest 0.74); 6 loop-flagged |
+
+The shortest batch of 8 took 7.9 s, so the floor is about 1 s per clip. The slow-core lane takes 13 s per 27 s
+clip and the fast-core lane 4.7 s per 17 s clip.
+
+End-to-end check on `remote-ilo-asr-rss-v2`, 6 s and longer (`asr-pub-mps-a`, 9,379 clips, 20.7 h frozen): 2 chunks,
+128 clips, 0.95 h in 6 min 20 s including the load; the chunk files on dwnd are byte-identical to the Mac's and the
+ledger counts 0.84 h. 12 of the 128 were loop-flagged, the same share as the CPU lane had on its first 27 s clips:
+the published Ilocano model loops on about 9 % of 27-30 s clips on either device. The run is paused there
+(`--max-seconds`) and resumes at chunk 2.
+
+It is not left running, because this Mac is short of memory and disk and that is its owner's call: another model
+server holds about 16 GB of the 32 GB (a first pilot that loaded float16 and float32 together pushed the Mac 5 GB
+further into swap; float16 alone, about 7 GB, ran twice without new swap), 11 GiB of disk are free, and the link to
+dwnd is a relayed 0.4 MB/s (enough: 64 clips of 27 s are 27 MB). To start it (from the repo root on the Mac;
+`caffeinate -i` keeps the Mac awake while it runs):
+
+    caffeinate -i curation/outputs/whisper-mac/venv/bin/python curation/job_scripts/2026-12-06/coord/mac_lane.py lane \
+        --language ilo --model sapinsapin/whisper-large-v3-pld-ilo-norm --revision 00f3c4812849d7abfc0bb3519741b466457368ab \
+        --exclude-sources subtle-ilokano-traits remote-ilo-asr-rss-v2:pub-mps-a:6 remote-ilo-asr-rss-new-v1:pub-mps-a:6 \
+        >> curation/outputs/whisper-mac/logs/lane.log 2>&1 &
+
+Give it steps from the end of the dwnd order (`whisper_cpu_plan.sh`). Everything it needs is in
+`curation/outputs/whisper-mac` on the Mac (7 GiB: a venv with torch, transformers 5.19.0, soundfile and numpy, and
+the public model, 5.75 GiB); delete that folder to get the space back. Not done yet: the frozen input of a 3 s or
+1 s tier is large (a row is about 8 kB, `remote-ilo-asr-rss-v2` has 288,000 rows under 6 s), so it should be
+slimmed before it is copied to the Mac; the Cebuano checkpoint (5.8 GB) is only on dwnd; and resampling of
+loop-flagged clips, which the GPU could afford, is off as on the CPU.

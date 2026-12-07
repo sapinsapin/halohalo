@@ -6,7 +6,7 @@
  "hours": {
   "raw_acquired": 838.624,
   "vad_retained": 480.724,
-  "transcribed": 82.7,
+  "transcribed": 88.1,
   "target_raw": 500,
   "gap_to_target_raw": 0.0,
   "transcribed_by_engine": {
@@ -569,6 +569,16 @@
   "antigravity_2026_12_07": "active: 340 native rows (0.36 h) in chunk 7 since 2026-12-06 18:19 UTC, latest 2026-12-07 05:48 UTC; aggregate checks pass (0 empty, chars per second p50 14.1, max 19.4, three 5+ word texts used twice, no looped text; primary label ilo 0.357 h, eng 0.006 h); no clip drafted twice in the lane.",
   "radio_capture_done": "radio-ilo-v1 reached its 200 h target on 2026-12-07 (201.2 h: bombo-vigan, aksyon-radyo-laoag, bombo-laoag); not imported or VAD-ed yet (disk: 245 GiB free on dwnd).",
   "ledger_2026_12_07T08_33Z": "2026-12-07 08:33 UTC ledger: 82.7 h, gap to 500 h 417.3 (Whisper 71.27 h, Gemini API 7.41 h, Antigravity 4.03 h)",
+  "ledger_2026_12_07T12_43Z": "2026-12-07 12:43 UTC ledger: 88.1 h, gap to 500 h 411.9 (Whisper 75.48 h, Gemini API 8.28 h, Antigravity 4.31 h); 0.6 h of Whisper rows flagged as stuck decodes are not counted. The CPU lane was at chunk 8 of 189 of remote-ilo-asr-v5-v1 tier a (22 min per chunk since 10:35 UTC); 0.84 h came from the Mac GPU check",
+  "mac_gpu_lane_2026_12_07": {
+   "state": "built and checked end to end, NOT running: paused at chunk 2 of 147 of remote-ilo-asr-rss-v2/asr-pub-mps-a (6 s and longer, 9,379 clips, 20.7 h frozen). Waits for Tim's decision because the Mac is short of memory and disk",
+   "code": "coord/mac_lane.py and whisper_pool.py --device mps (float16, the CPU decode policy); tests in coord/test_mac_lane.py",
+   "pilot": "MacBook Pro M4 32 GB, published Ilocano model, batches of 8: 1.38 s per clip on 64 clips of mean 9.4 s (6.9x real time), 62 of 64 drafts identical to the November GB10 drafts, character agreement 1.000 (lowest 0.98); 2.40 s per clip on 64 clips of 27 s (11.2x), 36 of 64 identical to today's CPU drafts, character agreement 0.974 (lowest 0.74)",
+   "end_to_end": "2 chunks, 128 clips, 0.95 h in 6 min 20 s; chunk files on dwnd byte-identical to the Mac's; ledger counts 0.84 h; 12 of 128 loop-flagged (the CPU lane had 12 of 128 on its first 27 s clips too)",
+   "guards": "AC power only, 5 minutes without keyboard or trackpad input, model unloaded while waiting, 10 minute back-off when the Mac swaps, waits under 10 GiB free disk",
+   "mac_resources": "another model server holds about 16 GB of the 32 GB; float16 lane about 7 GB, ran twice without new swap; 11 GiB disk free; curation/outputs/whisper-mac is 7 GiB (venv + public model); link to dwnd about 0.4 MB/s",
+   "docs": "curation/job_scripts/2026-12-06/coord/README.md, last section"
+  },
   "cpu_lanes_2026_12_07": {
    "since": "ilo lane 2026-12-07T10:04Z, ceb lane 2026-12-07T10:15Z",
    "mode": "--cpu-autocast bfloat16-linear (encoder under bfloat16 autocast; decoder linear layers with bfloat16 weights, attention and the rest in float32); tags <model>-bf16lin-<tier>; asr_config.autocast = bfloat16-linear",

@@ -38,6 +38,10 @@ What it adds to ``python -m curation.asr_batch``:
     Not offered: a shorter encoder window for short clips. Cut to the clip length plus 1 s or 3 s, the published
     Kapampangan model added words (80 clips: 804 and 511 words against 451) and character agreement with its own
     full-window draft fell to 0.69 and 0.87. These models need the padded 30 s.
+    Fixed 15 s and 10 s windows were tried on 64 Ilocano clips of 2-7 s on 2026-12-07 and rejected for the same
+    reason (16 and 12 of 64 identical to the full-window draft, character agreement 0.89 and 0.91).
+  * --device mps (an Apple GPU) loads float16 by default (--dtype) and keeps the CPU decode policy: the length cap,
+    the loop stop and no sampled retries. ``mac_lane.py`` drives it on a Mac that pulls its audio from dwnd.
 
 Layout: OUTPUT = <pool dir>/asr-<tag>/ with input.jsonl + selection.json (frozen run input), then the asr_batch
 files plan.json, chunks/chunk-NNNNN.jsonl, worker.json and, when all chunks are done, manifest.jsonl + summary.json.
@@ -147,10 +151,10 @@ def run_config(ab, language, device, out, model=None, revision=None, checkpoint=
     if device != 'cuda':
         config['device'] = device
     if tokens_per_second is None:
-        tokens_per_second = 16 if device == 'cpu' else 0
+        tokens_per_second = 0 if device == 'cuda' else 16
     if tokens_per_second:
         config.update(max_new_tokens_per_second=tokens_per_second, max_new_tokens_base=tokens_base)
-    if device == 'cpu':  # stop stuck decodes early and do not resample them (see the module docstring)
+    if device != 'cuda':  # cpu, mps: stop stuck decodes early and do not resample them (see the module docstring)
         config.update(loop_stop={'min_span': 32, 'max_period': 24}, fallback_temperatures=[])
     if cpu_autocast:
         if device != 'cpu' or cpu_autocast not in CPU_AUTOCAST:
@@ -234,6 +238,8 @@ class Transcriber:
         c = self.config
         if self.device == 'cuda' and not torch.cuda.is_available():
             raise RuntimeError('CUDA is not available')
+        if self.device == 'mps' and not torch.backends.mps.is_available():
+            raise RuntimeError('the Apple GPU (mps) is not available')
         if self.device == 'cpu':
             torch.set_num_threads(self.threads)
         kw = {} if c['revision'].startswith('sha256:') else {'revision': c['revision']}
@@ -243,6 +249,15 @@ class Transcriber:
             c['model'], dtype=getattr(torch, c['dtype']), **kw).to(self.device).eval()
         if c.get('autocast') == 'bfloat16-linear':
             self.decoder_linears_to_bfloat16()
+
+    def unload(self):
+        """Give the memory back (a paused Mac lane); the next call loads the model again."""
+        if self.model is not None:
+            self.model = self.processor = None
+            import gc
+            gc.collect()
+            if self.device == 'mps':
+                self.torch.mps.empty_cache()
 
     def decoder_linears_to_bfloat16(self):
         """Give every linear layer of the decoder bfloat16 weights (cast once) with float32 in and out, so that the
@@ -387,7 +402,9 @@ def main():
     p.add_argument('--revision')
     p.add_argument('--checkpoint')
     p.add_argument('--whisper-language', default='tagalog')
-    p.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
+    p.add_argument('--device', choices=['cpu', 'cuda', 'mps'], default='cpu',
+                   help='mps = Apple GPU (a Mac lane, see mac_lane.py); decodes with the cpu policy')
+    p.add_argument('--dtype', choices=['float16', 'float32'], help='default float16 on cuda, float32 elsewhere')
     p.add_argument('--gb10-ok', help='date (YYYY-MM-DD) of the owner\'s OK for batch ASR on the GB10; needed for cuda')
     p.add_argument('--threads', type=int, default=8)
     p.add_argument('--batch-size', type=int, default=8)
@@ -414,7 +431,7 @@ def main():
     if a.device == 'cpu':
         os.environ['CUDA_VISIBLE_DEVICES'] = ''  # before torch is imported
         os.environ.setdefault('OMP_NUM_THREADS', str(a.threads))
-    elif not a.gb10_ok:
+    elif a.device == 'cuda' and not a.gb10_ok:
         raise SystemExit('--device cuda needs --gb10-ok YYYY-MM-DD: the GB10 is reserved for TTS (see the docstring)')
     sys.path.insert(0, str(REPO))
     from curation import asr_batch as ab
@@ -425,7 +442,7 @@ def main():
         raise SystemExit('--language is required')
     out.mkdir(parents=True, exist_ok=True)
     config = run_config(ab, a.language, a.device, out, a.model, a.revision, a.checkpoint, a.whisper_language,
-                        tokens_per_second=a.tokens_per_second, cpu_autocast=a.cpu_autocast)
+                        dtype=a.dtype, tokens_per_second=a.tokens_per_second, cpu_autocast=a.cpu_autocast)
     ids = None
     if a.ids_file:
         ids = {line.strip() for line in open(a.ids_file) if line.strip()}
