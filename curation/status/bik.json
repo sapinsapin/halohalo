@@ -9,7 +9,10 @@
    "canonical": 206.34,
    "radio_tests": 1.3
   },
-  "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28"
+  "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28",
+  "radio_long_capture_acquired": 87.83,
+  "transcribed": 80.8,
+  "transcribed_note": "2026-12-07 05:46 UTC ledger: 80.8 h of 290.2 h in frozen pools carry a draft (77.8 h published Bikol Whisper, 3.1 h Antigravity); open 209.4 h = remote-bik-asr-rss-v1 108.6, dzgb-v1 78.7, v5-v1 22.1. 500 h needs these drafted and the radio captures imported."
  },
  "jobs": [
   {
@@ -36,7 +39,7 @@
   "Bombo Naga/Legazpi aired Tagalog at 20:00 PHT 2026-11-28; decide long Bikol capture after the morning probe LID",
   "FCBH Bikol NT and the Bikol Multilingual Corpus need a person to ask (see docs/source_expansion_2026-11-25.md)"
  ],
- "updated_at": "2026-12-06T17:45:06+00:00",
+ "updated_at": "2026-12-07T05:56:00+00:00",
  "owner": "claude (coordinator)",
  "repo_commit": "d012659",
  "radio_probe_2026_11_29": {
@@ -67,9 +70,26 @@
   "stop": "touch radio-bik-v1/STOP",
   "check": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-bik-v1/loop_status.json'",
   "acquired_hours_2026_12_06": 71.83,
-  "complete_hours": 62.85,
+  "complete_hours": 78.85,
   "partial_hours": 8.98,
   "fault_2026_12_02_to_06": "bombo-legazpi and bombo-naga captured nothing: the 12-02 restart left out --stations-file curation/bik_radio_stations.json, so acquire_radio rejected them as unknown stations; only brigada-naga ran. Restarted with the file 2026-12-06 17:33 UTC; first Bombo chunks due after 21:00 UTC (05:00 PHT).",
-  "restart": "cd ~/chika-curation/repo && setsid nohup python3 -u curation/job_scripts/2026-11-28/coord/radio_loop.py --stations bombo-legazpi,bombo-naga,brigada-naga --stations-file curation/bik_radio_stations.json --output ~/chika-curation/curation/outputs/radio-bik-v1 --target-hours 180 >> ~/chika-curation/curation/outputs/radio-bik-v1/loop.log 2>&1 < /dev/null &"
+  "restart": "cd ~/chika-curation/repo && setsid nohup python3 -u curation/job_scripts/2026-11-28/coord/radio_loop.py --stations bombo-legazpi,bombo-naga,brigada-naga --stations-file curation/bik_radio_stations.json --output ~/chika-curation/curation/outputs/radio-bik-v1 --target-hours 180 >> ~/chika-curation/curation/outputs/radio-bik-v1/loop.log 2>&1 < /dev/null &",
+  "acquired_hours_2026_12_07": 87.83,
+  "checked_at": "2026-12-07T05:37Z",
+  "bombo_naga_off_air": "bombo-naga has never captured: 44 of 44 attempts failed (10 on 2026-11-30, 34 on 2026-12-06/07) with HTTP 503 from the stream host. Checked 2026-12-07 05:47 UTC (13:47 PHT): all three known mounts (stream.zenolive.com/a0zn713mz9duv, stream.zeno.fm/4byxf2w0xy5tv, /gtrah2w0xy5tv) answer 503 while bombo-legazpi on the same host answers 200 audio/aac, and bomboradyo.com/live-stream still lists a0zn713mz9duv for Naga. So the station feed is down at the source; the address is right. The loop keeps retrying every 30 minutes at no cost. bombo-legazpi captures since 2026-12-06 21:00 UTC (9 chunks acquired, 0 failures).",
+  "other_bikol_streams_live_2026_12_07": {
+   "checked_at": "2026-12-07T05:49Z (13:49 PHT)",
+   "result": "HTTP 200 with an audio content type",
+   "stations": [
+    "idol-fm-naga",
+    "radyo-gwapito-naga",
+    "bicol-star-teleradyo",
+    "radyo-oragon-catanduanes",
+    "dwaq-good-news-legazpi",
+    "brigada-daet"
+   ],
+   "not_added_because": "dwnd has 245 GiB free and the radio loops stop below 200 GiB (--min-free-gib 200); content and language of these stations are unchecked. Add idol-fm-naga and bicol-star-teleradyo (talk formats) once disk is freed."
+  },
+  "projection": "two stations capture about 32 h a day in the 05-21 PHT window, so 180 h is reached around 2026-12-10"
  }
 }

@@ -1,12 +1,12 @@
 {
  "language": "ilo",
- "updated_at": "2026-12-06T21:20:00+00:00",
+ "updated_at": "2026-12-07T05:58:00+00:00",
  "repo_commit": "e7bf865",
  "agent": "claude-ilo",
  "hours": {
   "raw_acquired": 838.624,
   "vad_retained": 480.724,
-  "transcribed": 82.3,
+  "transcribed": 82.5,
   "target_raw": 500,
   "gap_to_target_raw": 0.0,
   "transcribed_by_engine": {
@@ -564,6 +564,9 @@
   "antigravity_2026_12_06": "its duplicate native rows in chunks 2-5 were removed at 18:19 UTC (each finished chunk now has exactly 1,000 rows; 100 native rows remain in chunks 4-5) and it is drafting chunk 7 (45 rows by 19:22 UTC). Not announced on the board.",
   "caveat": "remote-ilo-asr-rss-v2 may repeat rss-v1 lessons as different audio (TTB title dedup above); it is last in the plan",
   "docs": "curation/job_scripts/2026-12-06/coord/README.md",
-  "ledger_2026_12_06T21_19Z": "2026-12-06 21:19 UTC ledger: 82.3 h (Whisper 71.27 h, Gemini API 7.23 h, Antigravity 3.83 h)"
+  "ledger_2026_12_06T21_19Z": "2026-12-06 21:19 UTC ledger: 82.3 h (Whisper 71.27 h, Gemini API 7.23 h, Antigravity 3.83 h)",
+  "ledger_2026_12_07T05_57Z": "2026-12-07 05:57 UTC ledger: 82.5 h, gap to 500 h 417.5 (Whisper 71.27 h, Gemini API 7.23 h, Antigravity 3.98 h). The CPU queue has not reached an Ilocano step yet (first: remote-ilo-asr-v5-v1, after the Cebuano 6 s tier, about 2026-12-08 01:00 UTC).",
+  "antigravity_2026_12_07": "active: 340 native rows (0.36 h) in chunk 7 since 2026-12-06 18:19 UTC, latest 2026-12-07 05:48 UTC; aggregate checks pass (0 empty, chars per second p50 14.1, max 19.4, three 5+ word texts used twice, no looped text; primary label ilo 0.357 h, eng 0.006 h); no clip drafted twice in the lane.",
+  "radio_capture_done": "radio-ilo-v1 reached its 200 h target on 2026-12-07 (201.2 h: bombo-vigan, aksyon-radyo-laoag, bombo-laoag); not imported or VAD-ed yet (disk: 245 GiB free on dwnd)."
  }
 }

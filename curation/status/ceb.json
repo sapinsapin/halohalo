@@ -1,11 +1,11 @@
 {
  "language": "ceb",
- "updated_at": "2026-12-06T21:20:00+00:00",
+ "updated_at": "2026-12-07T05:58:00+00:00",
  "repo_commit": "e7bf865",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 82.1,
+  "transcribed": 98.3,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
@@ -349,11 +349,14 @@
    "does_not_survive_reboot": true,
    "measured_rate": "16 longest ceb clips (27 s each): 279 s compute for 432 s of audio = 1.5x real time, box quiet; 120-clip samples of mixed length: 4.5 s per clip alone, about 9 s per clip when other CPU jobs share the cores",
    "stuck_decodes": "on CPU a decode that turns periodic is stopped and flagged (asr_decode.loop_stopped + repetition_unresolved), no sampled retries; flagged clips are not counted by transcribed_ledger.py (2 of the 16 longest clips; 3.9 % of clips fell back in the November GPU run)",
-   "first_chunk": "ceb v5 tier a, chunk 0: 64 clips of 27 s, 1,728 s of audio in 1,062 s compute (1.6x real time), 0 empty, 8 flagged as stuck decodes"
+   "first_chunk": "ceb v5 tier a, chunk 0: 64 clips of 27 s, 1,728 s of audio in 1,062 s compute (1.6x real time), 0 empty, 8 flagged as stuck decodes",
+   "progress_2026_12_07T05_46Z": "step ceb:remote-ceb-asr-v5-v1:r3-cpu-a (clips of 6 s or longer, 10,413 clips, 42.64 h): 37 of 163 chunks, 2,368 clips, 16.56 h of audio in 8.76 h of compute = 1.89x real time, 13.3 s per clip. That speed holds only for long clips: each clip costs one padded 30 s encoder pass, so the 2-6 s tiers run nearer 4.5 s per clip. At CPU speed the 224,835 clips to 500 h take roughly 12 days from now; the GB10 batch rate was 0.5 s per clip (about 31 h)."
   },
   "gpu": "not used. Batch ASR on the GB10 needs Tim's explicit OK (GB10 reserved for TTS); whisper_gpu_slots.sh is ready: one-hour slots through gpu_job.sh, 12 GiB declared, TTS takes turns between slots",
   "antigravity_2026_12_06": "active again: new native rows in chunk 2 from 19:11 UTC; the API worker skips clips it finishes (cdd02f0)",
   "docs": "curation/job_scripts/2026-12-06/coord/README.md",
-  "ledger_2026_12_06T21_19Z": "2026-12-06 21:19 UTC ledger: 82.1 h (Whisper published fine-tune 71.31 h, Whisper r3 0.42 h from the new CPU queue, Antigravity 9.67 h, Gemini API 1.25 h); 1.1 h of Whisper rows flagged as stuck decodes are not counted"
+  "ledger_2026_12_06T21_19Z": "2026-12-06 21:19 UTC ledger: 82.1 h (Whisper published fine-tune 71.31 h, Whisper r3 0.42 h from the new CPU queue, Antigravity 9.67 h, Gemini API 1.25 h); 1.1 h of Whisper rows flagged as stuck decodes are not counted",
+  "ledger_2026_12_07T05_57Z": "2026-12-07 05:57 UTC ledger: 98.3 h, gap to 500 h 401.7 (Whisper published fine-tune 71.31 h, Whisper r3 15.90 h from the CPU queue, Antigravity 10.40 h, Gemini API 1.25 h); 1.7 h of Whisper rows flagged as stuck decodes are not counted",
+  "antigravity_2026_12_07": "active: 560 new native rows (0.74 h) in chunk 2 between 2026-12-06 18:11 and 2026-12-07 05:50 UTC; aggregate checks pass (22 empty, chars per second p50 12.9, max 23.7, no repeated 5+ word text, no looped text; primary label ceb 0.655 h, eng 0.073 h). The Mac worker does not copy results to dwnd while it waits on quota, so dwnd was 567 rows behind until sync_results.py was run by hand at 05:52 UTC; run it before reading the ledger."
  }
 }
