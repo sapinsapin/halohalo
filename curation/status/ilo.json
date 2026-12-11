@@ -416,7 +416,7 @@
    },
    "check_cmd": "python3 -m json.tool /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/status.json; pgrep -fl 'gemini_ilo.py worker'",
    "stop_cmd": "touch /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/STOP",
-   "restart_cmd": "cd /Users/timsan/halohalo/repo/curation/job_scripts/2026-11-28/ilo && nohup caffeinate -i python3 -u gemini_ilo.py worker --work /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1 --model gemini-3.5-flash-lite --batch-size 5 --max-seconds 40 --concurrency 1 --min-interval 12 --daily-requests 250 --sync >> /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/worker.log 2>&1 &",
+   "restart_cmd": "cd /Users/timsan/halohalo/repo/curation/job_scripts/2026-11-28/ilo && nohup caffeinate -i python3 -u gemini_ilo.py worker --work /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1 --model gemini-3.5-flash-lite --thinking minimal --batch-size 5 --max-seconds 40 --concurrency 1 --min-interval 15 --daily-requests 240 --sync >> /Users/timsan/halohalo/repo/curation/outputs/remote-ilo-gemini-rss-v1/worker.log 2>&1 &",
    "build_manifest_cmd": "ssh dwnd 'cd ~/chika-curation/repo && python3 curation/job_scripts/2026-11-28/ilo/build_gemini_manifest.py --work ~/chika-curation/curation/outputs/remote-ilo-gemini-rss-v1'"
   }
  ],
