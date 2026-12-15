@@ -1,18 +1,18 @@
 {
  "language": "ilo",
- "updated_at": "2026-12-07T10:16:00+00:00",
+ "updated_at": "2026-12-15T18:10:00+00:00",
  "repo_commit": "e7bf865",
  "agent": "claude-ilo",
  "hours": {
   "raw_acquired": 838.624,
   "vad_retained": 480.724,
-  "transcribed": 88.1,
+  "transcribed": 206.71,
   "target_raw": 500,
   "gap_to_target_raw": 0.0,
   "transcribed_by_engine": {
-   "whisper": 71.288,
-   "gemini_api": 7.233,
-   "antigravity_native": 3.614
+   "whisper": 193.91,
+   "gemini_api": 10.98,
+   "antigravity_native": 4.54
   },
   "raw_acquired_ttb_title_dedup_estimate": 690.04,
   "ttb_title_dedup": {
@@ -608,6 +608,8 @@
    "does_not_survive_reboot": true,
    "docs": "curation/job_scripts/2026-12-06/coord/README.md",
    "first_ilocano_step": "remote-ilo-asr-v5-v1 tier a (6 s and longer): 12,051 clips, 48.2 h, started 2026-12-07 10:04 UTC on the slow-core lane"
-  }
+  },
+  "ledger_2026_12_15T18_00Z": "2026-12-15 18:00 UTC ledger: 206.71 h, gap to 500 h 293.29 (Whisper published pld-ilo-norm 193.91 h, Gemini API 10.98 h, Antigravity 4.54 h); 2.72 h carry both a Whisper and a Gemini draft (counted once); 4.04 h of Whisper rows flagged as stuck decodes are not counted. open: remote-ilo-asr-rss-v2 220.71 h, remote-ilo-asr-rss-v1 194.31 h, remote-ilo-asr-rss-new-v1 75.75 h, remote-ilo-asr-v5-v1 12.03 h; ilo lane resumed on remote-ilo-asr-rss-v2 tier a. Almost all the gain since 2026-12-07 came from the two CPU lanes between 2026-12-07 and 2026-12-10 on the short-clip RSS pools while the GPU was idle.",
+  "outage_2026_12_10": "dwnd was off the tailnet from about 2026-12-10 11:55 UTC and rebooted 2026-12-11 11:27 UTC; nothing restarted the CPU lanes, so they were down from about 2026-12-10 11:55 to 2026-12-15 17:55 UTC (restarted with lane.sh fast|slow). The Mac rebooted about 2026-12-10 03:00 UTC and stopped the Gemini workers; restarted 2026-12-11 08:50 UTC, ilo again 2026-12-15 18:00 UTC."
  }
 }
