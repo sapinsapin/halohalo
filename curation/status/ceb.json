@@ -1,11 +1,11 @@
 {
  "language": "ceb",
- "updated_at": "2026-12-07T10:16:00+00:00",
+ "updated_at": "2026-12-15T18:10:00+00:00",
  "repo_commit": "e7bf865",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 109.9,
+  "transcribed": 346.44,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
@@ -390,6 +390,8 @@
    "memory": "about 12.5 GiB resident per lane; a step that stops on the 25 GiB MemAvailable floor is retried every 10 minutes",
    "does_not_survive_reboot": true,
    "docs": "curation/job_scripts/2026-12-06/coord/README.md"
-  }
+  },
+  "ledger_2026_12_15T18_00Z": "2026-12-15 18:00 UTC ledger: 346.44 h, gap to 500 h 153.56 (Whisper r3 264.71 h from the CPU lanes, Whisper published fine-tune 71.31 h, Antigravity 11.25 h, Gemini API 2.73 h); 3.02 h carry both a Whisper and a Gemini draft (counted once); 8.39 h of Whisper rows flagged as stuck decodes are not counted. open: remote-ceb-asr-rss-v1 130.60 h, remote-ceb-asr-rss-new-v1 59.43 h, remote-ceb-asr-v5-v1 4.70 h; ceb lane resumed on remote-ceb-asr-rss-v1 tier b. Almost all the gain since 2026-12-07 came from the two CPU lanes between 2026-12-07 and 2026-12-10 on the short-clip RSS pools while the GPU was idle.",
+  "outage_2026_12_10": "dwnd was off the tailnet from about 2026-12-10 11:55 UTC and rebooted 2026-12-11 11:27 UTC; nothing restarted the CPU lanes, so they were down from about 2026-12-10 11:55 to 2026-12-15 17:55 UTC (restarted with lane.sh fast|slow). The Mac rebooted about 2026-12-10 03:00 UTC and stopped the Gemini workers; restarted 2026-12-11 08:50 UTC, ilo again 2026-12-15 18:00 UTC."
  }
 }
