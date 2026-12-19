@@ -55,7 +55,7 @@ Ilocano, it should reach 500 h in roughly 3 to 4 days (an estimate, not yet meas
 
 - The lane step lists are in [`coord/lane.sh`](curation/job_scripts/2026-12-06/coord/lane.sh); `~/chika-curation/lane.sh`
   on dwnd calls it. A finished step is skipped and a paused one resumes. The two lists must never share a step.
-- Board claim for the lanes: `job:whisper-cpu-queue` (until 2026-12-21 08:28 UTC; renew it while they run).
+- Board claim for the lanes: `job:whisper-cpu-queue` (until 2026-12-22 09:52 UTC; renew it while they run).
 - Finished, nothing running: the Bikol radio loop (181.6 h, stopped on 2026-12-16), the Kapampangan video pipeline
   (2026-12-15, below).
 - The Gemini workers cannot move to another desktop unless the owner sets up a Gemini key there. If the
