@@ -15,6 +15,9 @@
 #   slow cores:  ONLY=ilo CORES=0-4,10-14 THREADS=10 QDIR=$Q/whisper-cpu-queue-2026-12-06-slow \
 #                setsid nohup .../whisper_cpu_plan.sh >> $Q/whisper-cpu-queue-2026-12-06-slow/queue.log 2>&1 < /dev/null &
 # Without ONLY it is one lane that alternates the two languages. Stop a lane: touch <its queue dir>/STOP
+# STEPS="<lang:pool:tag:min_seconds> ..." replaces the list below with an explicit one (2026-12-19, after Cebuano passed
+# 500 h): give each lane a set of steps the other lane does not have. Two lanes must never share a step: asr_batch takes
+# a non-blocking run lock, so the second one fails, and its input selection can change the first one's input.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 export MODEL_ceb="--checkpoint $HOME/work/whisper-sota/runs/r3-ceb/sweep/sweep-20261204T095122/best"
@@ -38,6 +41,7 @@ for tier in a:6 b:3 c:1; do
     "ceb:remote-ceb-asr-mac-archive-v1:r3-bf16lin-$t:$s" "ilo:remote-ilo-asr-rss-v2:pub-bf16lin-$t:$s"
   )
 done
+if [ -n "${STEPS:-}" ]; then read -r -a steps <<<"$STEPS"; fi
 if [ -n "${ONLY:-}" ]; then  # one language only, so two lanes never meet on a step
   kept=(); for s in "${steps[@]}"; do [[ "$s" == "$ONLY:"* ]] && kept+=("$s"); done; steps=("${kept[@]}")
 fi
