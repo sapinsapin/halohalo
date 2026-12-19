@@ -39,7 +39,7 @@
   "Bombo Naga/Legazpi aired Tagalog at 20:00 PHT 2026-11-28; decide long Bikol capture after the morning probe LID",
   "FCBH Bikol NT and the Bikol Multilingual Corpus need a person to ask (see docs/source_expansion_2026-11-25.md)"
  ],
- "updated_at": "2026-12-07T05:56:00+00:00",
+ "updated_at": "2026-12-19T09:40Z",
  "owner": "claude (coordinator)",
  "repo_commit": "d012659",
  "radio_probe_2026_11_29": {
@@ -91,5 +91,9 @@
    "not_added_because": "dwnd has 245 GiB free and the radio loops stop below 200 GiB (--min-free-gib 200); content and language of these stations are unchecked. Add idol-fm-naga and bicol-star-teleradyo (talk formats) once disk is freed."
   },
   "projection": "two stations capture about 32 h a day in the 05-21 PHT window, so 180 h is reached around 2026-12-10"
+ },
+ "radio_bik_v1_2026_12_19": {
+  "state": "capture finished 2026-12-16 at 181.6 h (target 180 h); not imported yet",
+  "import": "prepare_pipeline.py --kind radio --lang bik; blocked: dwnd 208 GiB free vs the 200 GiB floor"
  }
 }
