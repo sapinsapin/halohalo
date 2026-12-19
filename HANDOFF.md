@@ -116,11 +116,12 @@ Ilocano, it should reach 500 h in roughly 3 to 4 days (an estimate, not yet meas
 - On CPU the fine-tunes need the full padded 30 s window. Shorter windows were tested twice and rejected; do not test
   again. The published Ilocano model loops on about 9 % of 27-30 s clips; the ledger flags those rows and does not count them.
 
-## Older open work (written 2026-11-17, not rechecked on 2026-12-19)
+## Older open work (written 2026-11-17, partly rechecked on 2026-12-19)
 
-The 250 h target below was replaced by the 500 h goal above. The rest was not rechecked.
+The 250 h target below was replaced by the 500 h goal above. On 2026-12-19 the branch and pull-request items were
+rechecked against GitHub; the curation and porting items were not.
 
-- Tracking issue for curation: sapinsapin/halohalo#8. Older aggregate state: `curation/STATUS.json` (per-language
+- Tracking issue for curation: sapinsapin/halohalo#8 (still open, last updated 2026-11-15). Older aggregate state: `curation/STATUS.json` (per-language
   files in `curation/status/` are newer). Contributor MCP notes: `docs/contributor_mcp_handoff.md`.
 
 ### Chika curation
@@ -139,10 +140,13 @@ The 250 h target below was replaced by the 500 h goal above. The rest was not re
   workstation. After that: regenerate `docs/porting_report.md` and package the results.
 - [ ] **Revisit whisper-small on ExecuTorch Core ML** when the upstream conversion issue is fixed
   (coremltools 9.0 with torch 2.14.1).
-- [ ] **Reconcile the `bantaywika` branch** with origin; a local copy has diverged in both directions.
+- [x] **Reconcile the `bantaywika` branch** with origin. Done: on 2026-12-19 the local branch on the Windows
+  desktop equals `origin/bantaywika` at `d6b9d58` (merge of `feat/fil-moss-stage12`, 2026-11-17). It is not merged
+  into `main`, which last moved on 2026-09-23 (`3d6aaad`); whether it should be is the maintainers' call.
 
 ### Pull requests
-- [ ] **Merge, finish or close PRs #5, #6 and #7.** #5 is open; #6 and #7 have been drafts since October.
+- [ ] **Merge, finish or close PRs #5, #6 and #7.** Unchanged on 2026-12-19: #5 is open (last activity
+  2026-09-17); #6 and #7 are drafts (last activity 2026-10-06 and 2026-10-17).
 
 ### Finished recently (as of 2026-11-17)
 - Orpheus MLX and the 1B CTC model on ExecuTorch Core ML were built.
