@@ -27,7 +27,7 @@
       "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-fil-v1/loop_status.json'"
     }
   ],
-  "updated_at": "2026-12-06T17:45:06+00:00",
+  "updated_at": "2026-12-20T19:15Z",
   "owner": "claude (coordinator)",
   "repo_commit": "d012659",
   "radio_long_capture_2026_12_06": {
@@ -37,5 +37,13 @@
     "complete_hours": 52.37,
     "partial_hours": 8.42,
     "not_done": "not yet imported, VAD-processed or frozen; held while dwnd is at 345 GiB free (loops stop at 200) and the home for processed clips is undecided"
+  },
+  "whisper_gpu_slots_2026_12_20": {
+    "approved": "Tim in chat 2026-12-20: 'GB10 one-hour slots' (TTS keeps priority)",
+    "script": "curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh (commit 3c415ff)",
+    "queue_dir": "outputs/whisper-gpu-queue-2026-12-20",
+    "claim": "job:whisper-gpu-slots",
+    "state": "queued after hil: remote-fil-asr-rss-v1/asr-pub-gpu-a",
+    "model": "sapinsapin/whisper-large-v3-pld-fil-norm@ee5b4f0cd1af616b38f742ae05b644d6783b52fe"
   }
 }

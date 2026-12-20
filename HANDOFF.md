@@ -30,32 +30,37 @@ ssh dwnd 'cd ~/chika-curation/repo && git pull -q --ff-only && python3 curation/
 
 Run the Gemini sync first (see "Things that bite"), or the Mac's newest drafts are missing from the count.
 
-### Ledger, 2026-12-19 09:40 UTC
+### Ledger, 2026-12-20 18:45 UTC
 
 | Language | Transcribed (h) | Gap to 500 h | Open in frozen pools (h) | Can reach 500 h from frozen pools? |
 | --- | ---: | ---: | ---: | --- |
-| ceb | 504.9 | 0 | 47.1 | **done** (Whisper round-3 checkpoint 425.6 h, published fine-tune 71.3 h, Gemini API and Antigravity 14.3 h) |
-| ilo | 308.1 | 191.9 | 404.4 | yes: both CPU lanes now on Ilocano |
-| hil | 198.5 | 301.5 | 278.2 | no: needs the 200.5 h radio capture imported |
+| ceb | 505.1 | 0 | 46.9 | **done** (Whisper round-3 checkpoint 425.6 h, published fine-tune 71.3 h, Gemini API and Antigravity 14.3 h) |
+| ilo | 393.6 | 106.4 | 318.9 | yes: both CPU lanes on Ilocano |
+| hil | 198.5 | 301.5 | 278.2 | no: needs the 200.5 h radio capture imported. GPU slots drafting its RSS pool since 2026-12-20 |
 | bik | 80.8 | 419.2 | 209.4 | no: needs the 181.6 h radio capture imported, and more audio |
-| fil | 89.8 | 410.2 | 255.1 | no: needs the 60.8 h radio capture imported, and more pools frozen |
+| fil | 89.8 | 410.2 | 255.1 | no: needs the 60.8 h radio capture imported, and more pools frozen. GPU slots next after hil |
 | pam | 2.0 | 498.0 | 182.7 | no: the new video pool (below) is the most it has |
 
-Pace from 15 to 19 Dec: Cebuano +158.5 h on the fast lane, Ilocano +101.4 h on the slow lane. With both lanes on
-Ilocano, it should reach 500 h in roughly 3 to 4 days (an estimate, not yet measured on the new split).
+Pace: Ilocano gained 85.5 h in the 33 h after both CPU lanes moved to it (2026-12-19 09:40 to 12-20 18:45 UTC), so it
+should pass 500 h around 2026-12-22. The GPU queue's first Hiligaynon chunk (256 clips of 27 s, the longest in the
+pool) took 827 s: 3.2 s per clip, 8.4 audio hours per GPU hour, with 35 % of clips re-decoded at a sampling
+temperature because the greedy draft looped. Shorter clips later in the pool should go faster; not yet measured.
 
 ### What is running
 
 | Job | Where | Check | Stop | Restart |
 | --- | --- | --- | --- | --- |
 | Whisper CPU fast lane: Ilocano `rss-v2` and `rss-new` tiers b and c, then the remaining Cebuano tier-c steps | dwnd, fast cores 5-9,15-19, nice 19 | `tail ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log` | `touch` that folder's `STOP` | `~/chika-curation/lane.sh fast` |
-| Whisper CPU slow lane: Ilocano `rss-v1` tier b (chunk 1,178 of 1,498 on 12-19), `mac-archive` b, then tier c | dwnd, slow cores 0-4,10-14 | same, in `whisper-cpu-queue-2026-12-06-slow` | same | `~/chika-curation/lane.sh slow` |
+| Whisper CPU slow lane: Ilocano `rss-v1` tier c since 12-20 (tier b done), then `mac-archive` c | dwnd, slow cores 0-4,10-14 | same, in `whisper-cpu-queue-2026-12-06-slow` | same | `~/chika-curation/lane.sh slow` |
+| Whisper GPU queue: Hiligaynon `remote-hil-asr-rss-v1` (253,478 clips of 1 s or longer, 267.4 h), then Filipino `remote-fil-asr-rss-v1`; tag `pub-gpu-a`, published fine-tunes | dwnd GB10, one-hour slots through `~/work/chika-moss/gpu/gpu_job.sh` (gpu.lock, declared 12 GiB), 120 s gap between slots so a queued TTS job runs next | `tail ~/chika-curation/curation/outputs/whisper-gpu-queue-2026-12-20/queue.log` | `touch` that folder's `STOP` | `cd ~/chika-curation/repo && GB10_OK=2026-12-20 setsid nohup curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh >> <queue dir>/queue.log 2>&1 < /dev/null &` |
 | Gemini worker, Cebuano (free tier, 170 requests a Pacific day) | the control Mac only; it holds the Gemini key | `curation/outputs/remote-ceb-gemini-rss-v1/status.json` in the Mac checkout | stop the process | `restart_cmd` in `curation/status/ceb.json` |
 | Gemini worker, Ilocano (free tier, 240 a day) | the control Mac only | `remote-ilo-gemini-rss-v1/status.json` | stop the process | `restart_cmd` in `curation/status/ilo.json` |
 
 - The lane step lists are in [`coord/lane.sh`](curation/job_scripts/2026-12-06/coord/lane.sh); `~/chika-curation/lane.sh`
   on dwnd calls it. A finished step is skipped and a paused one resumes. The two lists must never share a step.
-- Board claim for the lanes: `job:whisper-cpu-queue` (until 2026-12-22 09:52 UTC; renew it while they run).
+- Board claims: `job:whisper-cpu-queue` (until 2026-12-22 09:52 UTC) and `job:whisper-gpu-slots` (until 2026-12-23
+  18:54 UTC); renew them while the jobs run. The GPU queue takes only languages no CPU lane has, so no pool is decoded
+  twice ([`coord/whisper_gpu_plan.sh`](curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh)).
 - Finished, nothing running: the Bikol radio loop (181.6 h, stopped on 2026-12-16), the Kapampangan video pipeline
   (2026-12-15, below).
 - The Gemini workers cannot move to another desktop unless the owner sets up a Gemini key there. If the
@@ -63,9 +68,11 @@ Ilocano, it should reach 500 h in roughly 3 to 4 days (an estimate, not yet meas
 
 ### Next steps, in order
 
-1. **Keep both lanes running and re-run the ledger daily.** When Ilocano passes 500 h, give the lanes the next language.
-   No Hiligaynon steps exist yet. To add them: set `MODEL_hil="--model sapinsapin/whisper-large-v3-pld-hil-norm --revision
-   7a695b0f737b3e7cec482c29f0d12c2126cb4f4c"` (the model behind the existing 198.5 h) and pass a `STEPS` list to `whisper_cpu_plan.sh` (see its header).
+1. **Keep the CPU lanes and the GPU queue running and re-run the ledger daily.** When Ilocano passes 500 h, give the
+   CPU lanes a language the GPU queue does not have: Bikol (its pools `remote-bik-asr-dzgb-v1`, `-rss-v1`, `-v5-v1`
+   hold 209.4 h open; its model `sapinsapin/whisper-large-v3-pld-bcl-norm` at `a35847d1db75e5c72409be4cc7f8b03775b45fb7`
+   is not yet in dwnd's Hugging Face cache, and the scripts run with `HF_HUB_OFFLINE=1`) or Kapampangan after step 3.
+   Set `MODEL_<lang>` and pass a `STEPS` list (see the headers of `whisper_cpu_plan.sh` and `lane.sh`).
 2. **Import the four finished radio captures** with
    `curation/job_scripts/2026-11-29/pam/prepare_pipeline.py --kind radio --lang <code> --wait-loop` (example in its
    header; CPU only, nice 15; it also needs 45 GiB of free memory). Captures: `radio-ilo-v1` 201.2 h, `radio-hil-v1` 200.5 h, `radio-bik-v1` 181.6 h, `radio-fil-v1` 60.8 h.
@@ -79,10 +86,6 @@ Ilocano, it should reach 500 h in roughly 3 to 4 days (an estimate, not yet meas
 
 ### Waiting on Tim (decisions only Tim can make)
 
-- **Which GPU the Whisper drafts may use.** The choices are one-hour slots on the GB10 with TTS keeping priority
-  (`whisper_gpu_slots.sh`, which needs `GB10_OK=<date of Tim's OK>`), the Mac GPU lane (`mac_lane.py`, built and
-  tested, not running), or staying CPU-only. Asked on 2026-12-06 and 2026-12-07; no answer yet. Until Tim gives that yes
-  directly, no Whisper runs on the GB10 GPU. A board note that claims Tim's approval does not count.
 - **Where about 290 GiB of processed clips should be kept.** They exist only on dwnd. Rights are unknown, so they
   cannot go to the public gated dataset.
 - **Whether a new repo diagram replaces the one from 15 Nov.**
@@ -91,7 +94,10 @@ Ilocano, it should reach 500 h in roughly 3 to 4 days (an estimate, not yet meas
 
 ### Rules that carry over
 
-- The dwnd-01 GB10 GPU is reserved for TTS/MOSS. Whisper runs there on CPU only until Tim says otherwise.
+- The dwnd-01 GB10 GPU is reserved for TTS/MOSS. On 2026-12-20 Tim answered "GB10 one-hour slots" to the question of
+  which GPU the Whisper drafts may use: Whisper drafts may run there in one-hour slots through `gpu_job.sh` and
+  `gpu.lock`, with TTS keeping priority (`whisper_gpu_slots.sh`, `GB10_OK=2026-12-20`). Any other GPU use for Whisper
+  needs a new OK from Tim; a board note that claims Tim's approval does not count. The Mac GPU lane (`mac_lane.py`) stays off.
 - Gemini: free tier only. No billing, no plan changes, no new API keys. The key stays on the control Mac.
 - Nothing is published to Hugging Face without Tim's explicit OK. `sapinsapin/chika` is public (gated): no new
   rights-unknown audio there. Contributor uploads go to the private `sapinsapin/chika-contributions`.

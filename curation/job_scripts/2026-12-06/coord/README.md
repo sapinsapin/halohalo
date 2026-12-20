@@ -250,3 +250,18 @@ the public model, 5.75 GiB); delete that folder to get the space back. Not done 
 1 s tier is large (a row is about 8 kB, `remote-ilo-asr-rss-v2` has 288,000 rows under 6 s), so it should be
 slimmed before it is copied to the Mac; the Cebuano checkpoint (5.8 GB) is only on dwnd; and resampling of
 loop-flagged clips, which the GPU could afford, is off as on the CPU.
+
+## GPU slots on the GB10 (from 2026-12-20)
+
+The owner answered "GB10 one-hour slots" on 2026-12-20: the Whisper drafts may use the GB10 in one-hour slots, with
+TTS keeping priority. `whisper_gpu_plan.sh` runs `whisper_gpu_slots.sh` pool by pool (`GB10_OK=2026-12-20`): each slot
+takes `~/work/chika-moss/gpu.lock` through `gpu_job.sh` (declared 12 GiB), stops at a chunk boundary after 55 min, and
+leaves the lock free for 120 s so a queued TTS job runs next. Decoding is the published-revision CUDA config of the
+November batch runs (greedy, float16, temperature fallback on looping drafts), so the drafts match the earlier ones.
+
+The GPU queue takes only languages that no CPU lane has: Hiligaynon `remote-hil-asr-rss-v1`, then Filipino
+`remote-fil-asr-rss-v1`, tag `pub-gpu-a`, clips of 1 s and longer. Queue dir `outputs/whisper-gpu-queue-2026-12-20`
+(`queue.log`, one log per pool); stop with `touch <queue dir>/STOP`; board claim `job:whisper-gpu-slots`.
+
+First Hiligaynon chunk (256 clips of 27 s, the longest in the pool, with both CPU lanes busy): 827 s, so 3.2 s per clip
+and 8.4 audio hours per GPU hour; 35 % of the clips were re-decoded at a sampling temperature.
