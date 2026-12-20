@@ -41,7 +41,7 @@
     "aksyon-radyo-iloilo (401 since 2026-11-28)",
     "rmn-bacolod (Taglish, unclear)"
   ],
-  "updated_at": "2026-12-06T17:45:06+00:00",
+  "updated_at": "2026-12-20T19:15Z",
   "owner": "claude (coordinator)",
   "repo_commit": "d012659",
   "radio_long_capture_2026_12_06": {
@@ -51,5 +51,13 @@
     "complete_hours": 173.18,
     "partial_hours": 27.35,
     "not_done": "not yet imported, VAD-processed or frozen; held while dwnd is at 345 GiB free (loops stop at 200) and the home for processed clips is undecided"
+  },
+  "whisper_gpu_slots_2026_12_20": {
+    "approved": "Tim in chat 2026-12-20: 'GB10 one-hour slots' (TTS keeps priority)",
+    "script": "curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh (commit 3c415ff)",
+    "queue_dir": "outputs/whisper-gpu-queue-2026-12-20",
+    "claim": "job:whisper-gpu-slots",
+    "state": "running since 2026-12-20 18:54 UTC: remote-hil-asr-rss-v1/asr-pub-gpu-a, 253,478 clips >= 1 s, 267.4 h; first chunk (27 s clips) 3.2 s per clip, 8.4 audio h per GPU h, 35 % temperature fallbacks",
+    "model": "sapinsapin/whisper-large-v3-pld-hil-norm@7a695b0f737b3e7cec482c29f0d12c2126cb4f4c"
   }
 }
