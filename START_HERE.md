@@ -14,10 +14,10 @@ row is `draft`, and the right to use the audio is `unknown` for all of it.
 | --- | ---: | ---: | ---: | --- | ---: |
 | Cebuano (`ceb`) | 525.5 | 354,803 | 552.0 | an agent listening, Gemini, Whisper | 31.0 GiB |
 | Ilocano (`ilo`) | 695.9 | 715,187 | 712.5 | an agent listening, Gemini, Whisper | 38.1 GiB |
-| Hiligaynon (`hil`) | 465.5 | 372,853 | 476.7 | Whisper | 19.0 GiB |
-| Filipino (`fil`) | 340.2 | 247,942 | 332.6 | Whisper | 15.8 GiB |
+| Hiligaynon (`hil`) | 465.5 | 372,853 | 476.7 | an agent listening, Whisper | 19.0 GiB |
+| Filipino (`fil`) | 340.2 | 247,942 | 332.6 | an agent listening, Whisper | 15.8 GiB |
 | Bikol (`bik`) | 287.8 | 166,167 | 290.2 | an agent listening, Whisper | 13.4 GiB |
-| Kapampangan (`pam`) | 2.0 | 2,763 | 184.8 | an agent listening, Gemini, Whisper | 11.3 GiB |
+| Kapampangan (`pam`) | 2.2 | 2,826 | 184.8 | an agent listening, Gemini, Whisper | 11.3 GiB |
 
 The tables also hold older runs that the ledger does not read (Hiligaynon 1.5 h, Filipino 7.8 h more). They are marked `ledger_source = false`.
 For Filipino and Hiligaynon the drafted hours include clips from those early runs that are in no clip list, so "drafted" can be larger than "all clips".
@@ -161,6 +161,9 @@ It worked if `queue` says 3 clips and `audio_files_missing` 0, `next` lists thre
 - Some rows are music or noise. Rows where Whisper got stuck repeating itself have `decode_loop = true`. They stay in the
   table and do not count as drafted.
 - Two transcribers that agree can both be wrong. They are not independent evidence of what was said.
+- 250 clips (50 per language, none in Kapampangan) are the comparison set of November: `gold-chika-v1` in `runs`. Their
+  reference text was written by Gemini and checked by no person. Keep them, and every row with the same `audio_sha256`, out of
+  any training set.
 - Speakers are unknown, so nothing here can prove that a training set and a test set have different speakers.
 - About 16,000 drafted Filipino clips and 1,200 Hiligaynon clips come from early runs and are in no clip list. Whether their
   audio still exists was not checked.

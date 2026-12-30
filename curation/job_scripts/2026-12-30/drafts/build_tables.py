@@ -7,7 +7,7 @@ curation.transcribe_batch. Prints counts only, never text. Needs pyarrow; about 
   python curation/job_scripts/2026-12-30/drafts/build_tables.py --outputs OUTPUTS --out WORK/hf --languages pam,ceb
 
 The tables hold transcripts of rights-unknown audio: never commit them, never publish them.
---pause-log FILE waits while the last line with "timed run" in that shared log says one is starting.
+--pause-log FILE waits while a task in that shared log has a timed run that it has not reported as ended.
 """
 import argparse, glob, hashlib, json, os, re, sys, time
 from collections import Counter, defaultdict
@@ -36,15 +36,27 @@ CLIP = pa.schema([
     ('has_draft', pa.bool_()), ('attempted', pa.bool_()), ('in_local_publish_folder', pa.bool_())])
 
 
+def timed_runs(lines):
+    """The tasks whose own last line about a timed run, retest or check does not say it ended ('- HH:MM  TASK  timed run ...')."""
+    running = set()
+    for line in lines:
+        m = re.match(r'- \S+\s+(\S+)\s+timed (?:run|retest|check)s?\b(\s+ended\b)?', line, re.I)
+        if m:
+            (running.discard if m[2] else running.add)(m[1])
+    return running
+
+
 def wait_quiet(log):
-    """Wait while the last 'timed run' line of the shared log says one is starting (at most 2 h)."""
-    for _ in range(240):
-        try:
-            hits = [l for l in open(log, encoding='utf-8') if 'timed run' in l.lower() and '  T8  ' not in l]
-        except (OSError, TypeError):
+    """Wait while a timed run is on, according to the shared log. Without --pause-log it does not wait."""
+    told = False
+    while log:  # a wrong path stops the job
+        with open(log, encoding='utf-8') as f:
+            running = timed_runs(f)
+        if not running:
             return
-        if not hits or 'starting' not in hits[-1].lower():
-            return
+        if not told:
+            print('waiting for a timed run of', ', '.join(sorted(running)), flush=True)
+            told = True
         time.sleep(30)
 
 

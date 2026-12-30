@@ -21,10 +21,11 @@ import json
 import os
 import re
 import sys
-import time
 from pathlib import Path
 
 from huggingface_hub import CommitOperationAdd, HfApi
+
+from build_tables import wait_quiet
 
 SHARD = 450 * 2**20
 
@@ -75,14 +76,6 @@ def upload(api, repo, pairs, message, replace=False):
             raise SystemExit(f'STOP: {path} on the Hub differs from the local file')
     after = must_be_private(api, repo)
     print(json.dumps({'uploaded': [p for _, p in todo], 'commit': c.oid, 'private_after': after.private, 'hashes': 'match'}), flush=True)
-
-
-def wait_quiet(log):
-    while log:
-        hits = [l for l in open(log, encoding='utf-8') if 'timed run' in l.lower() and '  T8  ' not in l]
-        if not hits or 'starting' not in hits[-1].lower():
-            return
-        time.sleep(30)
 
 
 def audio(api, a):

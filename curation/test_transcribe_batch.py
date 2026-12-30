@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from curation.transcribe_batch import check, fetch, main, make_queue, next_batch, read_queue, read_results, save
+from curation.transcribe_batch import check, compare, fetch, main, make_queue, next_batch, read_queue, read_results, save
 
 LID = {'primary_language': 'pam', 'languages_spoken': ['pam'], 'code_switched': False, 'matches_expected': True,
        'confidence': 'high', 'audio_type': 'speech'}
@@ -94,6 +94,21 @@ class TranscribeBatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, 'outside'):
                     fetch([{**row, 'audio_path': bad}], root, 'org/name')
         self.assertEqual([p.read_bytes() for p in sorted(root.rglob('*'))[1:]], [data, data])
+
+    def test_compare_counts_clips_not_versions(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        drafts = self.root / 'drafts.parquet'
+        def table(clips, versions):
+            pq.write_table(pa.Table.from_pylist([{'audio_sha256': f'c{c}', 'transcriber': 'whisper', 'transcript': 'one two' if v == 0 else 'xyz',
+                                                  'counts_as_draft': True} for c in range(clips) for v in range(versions)]), drafts)
+        answers = [{'audio_sha256': f'c{c}', 'hypothesis': 'one two'} for c in range(8)]
+        table(1, 6)
+        self.assertFalse(compare(answers, drafts)['ok'])
+        table(5, 2)
+        out = compare(answers, drafts)
+        self.assertTrue(out['ok'])
+        self.assertEqual(out['per_transcriber']['whisper']['compared'], 5)
 
     def test_answers_must_be_a_list(self):
         with self.assertRaisesRegex(SystemExit, 'JSON list'):

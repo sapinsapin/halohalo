@@ -238,7 +238,9 @@ def compare(results, drafts, min_median=0.5):
     for d in pq.read_table(drafts, columns=['audio_sha256', 'transcriber', 'transcript', 'counts_as_draft']).to_pylist():
         if d['counts_as_draft'] and d['audio_sha256'] in mine:
             ratio = difflib.SequenceMatcher(None, mine[d['audio_sha256']], d['transcript'].lower(), autojunk=False).ratio()
-            scores.setdefault(d['transcriber'], []).append(ratio)
+            per_clip = scores.setdefault(d['transcriber'], {})  # several versions of one clip count once, the closest
+            per_clip[d['audio_sha256']] = max(ratio, per_clip.get(d['audio_sha256'], 0))
+    scores = {k: list(v.values()) for k, v in scores.items()}
     best = max((statistics.median(v) for v in scores.values() if len(v) >= 5), default=0)
     return {'ok': best >= min_median, 'best_median': round(best, 2), 'answers': len(mine), 'per_transcriber': {k: {'compared': len(v), 'median': round(statistics.median(v), 2),
                                                           'lowest': round(min(v), 2)} for k, v in scores.items()}}
