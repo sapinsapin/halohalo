@@ -20,9 +20,13 @@ Q="${QDIR:-$outputs/whisper-gpu-queue-2026-12-20}"
 SLOTS="${SLOTS:-$here/whisper_gpu_slots.sh}"
 export MODEL_hil="--model sapinsapin/whisper-large-v3-pld-hil-norm --revision 7a695b0f737b3e7cec482c29f0d12c2126cb4f4c"
 export MODEL_fil="--model sapinsapin/whisper-large-v3-pld-fil-norm --revision ee5b4f0cd1af616b38f742ae05b644d6783b52fe"
+export MODEL_bik="--model sapinsapin/whisper-large-v3-pld-bcl-norm --revision a35847d1db75e5c72409be4cc7f8b03775b45fb7"
 # Clips under 1 s are left out, as on the CPU lanes (under 4 % of pool hours, mostly not words).
 EXTRA="${EXTRA:---min-seconds 1}"
-read -r -a steps <<<"${STEPS:-hil:remote-hil-asr-rss-v1:pub-gpu-a fil:remote-fil-asr-rss-v1:pub-gpu-a}"
+# hil and fil finished on 2026-12-21 and 12-22 (skipped on rerun); Bikol added 2026-12-30 after its model was cached.
+default_steps="hil:remote-hil-asr-rss-v1:pub-gpu-a fil:remote-fil-asr-rss-v1:pub-gpu-a"
+default_steps+=" bik:remote-bik-asr-rss-v1:pub-gpu-a bik:remote-bik-asr-dzgb-v1:pub-gpu-a bik:remote-bik-asr-v5-v1:pub-gpu-a"
+read -r -a steps <<<"${STEPS:-$default_steps}"  # one line: read stops at the first newline
 mkdir -p "$Q"
 for step in "${steps[@]}"; do
   IFS=: read -r lang pool tag <<<"$step"
