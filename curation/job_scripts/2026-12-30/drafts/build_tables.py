@@ -170,6 +170,21 @@ def build(a, lang):
             add(c, r.get('source') or 'native', r.get('model_version') or 'unknown', '', os.path.relpath(p, o).split('/')[0],
                 r.get('hypothesis'), False, False, r.get('translation_en'), r.get('lid'), r.get('created_at'))
 
+    # the 250-clip comparison set of November: Gemini's versions, found by clip id; the clips have drafts already
+    gold = {'bik': 'bcl'}.get(lang, lang)
+    refs = {r['id']: r for r in rows(f'{o}/gold-chika-v1/{gold}/refs.jsonl')} if os.path.isfile(f'{o}/gold-chika-v1/{gold}/refs.jsonl') else {}
+    keys = list(meta({}))
+    known = {r['clip_id']: {k: r[k] for k in keys} for r in table.values()} if refs else {}
+    for p in sorted(glob.glob(f'{o}/gold-chika-v1/gemini/*/{gold}.jsonl')):
+        for r in rows(p):
+            ref = refs.get(r['id']) or {}
+            c = known.get(ref.get('chika_id'))
+            if c is None or c['audio_sha256'] != ref['audio_sha256']:
+                stats['comparison_row_not_matched'] += 1
+                continue
+            add(c, 'antigravity-native' if 'antigravity' in p else 'gemini-api', r.get('model_version') or 'unknown', '',
+                'gold-chika-v1', r.get('hypothesis'), False, False, r.get('translation_en'), r.get('lid'))
+
     good = {r['audio_sha256'] for r in table.values() if r['counts_as_draft']}
     tried = {r['audio_sha256'] for r in table.values()}
     pub = published(o, lang)

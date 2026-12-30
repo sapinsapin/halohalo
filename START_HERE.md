@@ -49,19 +49,21 @@ Every command on this page and in the guide uses these names. Set them first:
 cd ~/chika-curation/repo && git pull --ff-only                # the checkout of this repository
 OUTPUTS=~/chika-curation/curation/outputs                     # the data folder
 PY=~/chika-curation/.venv-publish/bin/python                  # has pyarrow and huggingface_hub; the system python3 does not
-(cd ~/chika-curation && python3 agent_sync.py status)         # the claim board
+(cd ~/chika-curation && python3 agent_sync.py status)         # the claim board: who holds what
+(cd ~/chika-curation && python3 agent_sync.py log -n 30)      # results and warnings the others left
 ```
 
 ## What to do next
 
 1. Read [AGENTS.md](AGENTS.md): how to share the machine and how to claim. Then the top of [HANDOFF.md](HANDOFF.md): what
    is running and what waits for the owner. If a number differs from the ledger, believe the ledger.
-2. Look at the board. **If someone holds the claim for an item below, do not start it.** Leave them a note, or take the next one.
+2. Look at the board and its log. **If someone holds the claim for an item below, do not start it.** Leave them a note
+   (`python3 agent_sync.py note --agent <you> "..."`), or take the next one.
 3. Take the first item that is free:
 
 | Language | What is missing | Next step |
 | --- | --- | --- |
-| Kapampangan | 498 h | The largest gap. 169,005 clips (182.7 h) are ready and undrafted: see below |
+| Kapampangan | 498 h | The largest gap. 150,522 clips of a second or longer (178.8 h) had no draft on 30 December. An agent is drafting 77.5 h of them now: see below |
 | Bikol | 212 h | All clips of a second or longer were tried. Needs new audio |
 | Filipino | 160 h | All clips of a second or longer were tried. Needs new audio |
 | Hiligaynon | 34 h | All clips of a second or longer were tried. The 200 h radio recording already held should close the gap |
@@ -70,25 +72,28 @@ PY=~/chika-curation/.venv-publish/bin/python                  # has pyarrow and 
 - **The radio recordings** (200 h Hiligaynon, 182 h Bikol, 61 h Filipino, before silence is cut out) are on the GB10 but not
   yet cut into clips. The import needs 200 GiB of free disk; the server has about 150. Freeing or buying space is for the owner.
 - **Kapampangan, Bikol and Filipino cannot reach 500 h with the audio we hold**, even after every import. They need new sources.
+- **If everything above is taken or blocked,** make a small listening sample of a language you can hear, under your own claim.
+  A second, independent version of clips that already have a draft is useful in every language.
 - **The bigger gap is quality, not hours.** No language has a set of clips transcribed by a person to measure these drafts
   against. That needs a speaker of the language.
 
 ### Kapampangan: the state of the language check
 
-Pool `remote-pam-asr-video-v1`. A first check on 6 December listened to only a few 30-second pieces per source, and no
-speaker of Kapampangan took part. "Pass" means: mostly Kapampangan, or Kapampangan mixed with some English or Tagalog.
+Pool `remote-pam-asr-video-v1`. A first check on 6 December used a few 30-second pieces per source. A larger one on
+30 December sampled 626 clips; its result is on the board. Both were made by machines; no speaker of Kapampangan took part.
 
-| Source | Clips | Hours | First check |
+| Source | Clips | Hours | 6 December, then 30 December |
 | --- | ---: | ---: | --- |
-| `yt-ccmi-kapampangan-service` | 52,187 | 41.0 | **doubtful**: one of three services was Kapampangan, one was English. Check it recording by recording |
-| `yt-edtech-mtb-kapampangan` | 44,619 | 48.6 | pass |
-| `yt-umpukan-kapampangan` | 35,376 | 43.5 | pass, with Tagalog |
-| `yt-deped-mtb-kapampangan` | 20,403 | 24.1 | pass, with English lesson words |
-| `yt-cltv36-kapampangan-shows` | 13,564 | 22.9 | pass |
-| `yt-kapampangan-podcast` | 2,731 | 2.4 | mixed |
-| `yt-thearchannel-ptv-bk` | 125 | 0.2 | pass |
+| `yt-ccmi-kapampangan-service` | 52,187 | 41.0 | one of three services was Kapampangan, one was English. **Held: do not draft it yet** |
+| `yt-edtech-mtb-kapampangan` | 44,619 | 48.6 | pass, pass |
+| `yt-umpukan-kapampangan` | 35,376 | 43.5 | pass with Tagalog, pass |
+| `yt-deped-mtb-kapampangan` | 20,403 | 24.1 | pass with English lesson words, pass |
+| `yt-cltv36-kapampangan-shows` | 13,564 | 22.9 | pass, pass |
+| `yt-kapampangan-podcast` | 2,731 | 2.4 | mixed, pass |
+| `yt-thearchannel-ptv-bk` | 125 | 0.2 | pass, pass |
 
-A larger check started on 30 December; look for its result on the board (`remote-pam-asr-video-v1`) before you draft.
+Drafting of the six sources that passed began on 30 December on the CPU: 25,036 clips of 6 seconds and longer, 77.5 h. After
+that, 78,916 clips of 1 to 6 seconds (61.5 h) of the same sources are left, and 46,570 clips (39.7 h) of the held source.
 
 ## How to transcribe more
 
@@ -98,12 +103,14 @@ A larger check started on 30 December; look for its result on the board (`remote
 | Listening, by any agent or person that can hear audio | small sets, a second opinion, checking the language | [docs/transcription_guide.md](docs/transcription_guide.md), a full example from claim to check |
 | Gemini, free tier | a small daily amount, with a language label and a translation | `curation/job_scripts/2026-11-28/<lang>/`. Needs a key that only the owner can place. Never turn on billing |
 
-**Whisper on the CPU** needs no permission, but it needs a claim: `job:whisper-cpu-queue` and `data:<pool>`. This drafts the
-Kapampangan pool without the doubtful source. It can be stopped and started again; it goes on where it was:
+**Whisper on the CPU** needs no permission, but it needs a claim: `job:whisper-cpu-queue` and `data:<pool>`. This example is for
+the Kapampangan pool without the held source. **Choose a tag that no folder in the pool uses yet**
+(`ls $OUTPUTS/remote-pam-asr-video-v1`): a tag keeps the clip selection of its first start, and a second start with other
+options silently goes on with the old one. Started again with the same tag, it goes on where it was:
 
 ```sh
 HF_HUB_OFFLINE=1 nice -n 19 taskset -c 5-9,15-19 ~/chika-curation/.venv-batchasr/bin/python \
-    curation/job_scripts/2026-12-06/coord/whisper_pool.py run --pool remote-pam-asr-video-v1 --tag pub-bf16lin-a \
+    curation/job_scripts/2026-12-06/coord/whisper_pool.py run --pool remote-pam-asr-video-v1 --tag <new tag> \
     --language pam --batch-size 8 --chunk-rows 64 \
     --model sapinsapin/whisper-large-v3-pld-pam-norm --revision adbd714c4f2a8dd69e6d5ebb5972880d99588288 \
     --device cpu --threads 8 --cpu-autocast bfloat16-linear --min-seconds 1 --exclude-sources yt-ccmi-kapampangan-service

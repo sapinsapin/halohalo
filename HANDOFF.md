@@ -51,7 +51,7 @@ Run the Gemini sync first (see "Things that bite"), or the Mac's newest drafts a
 | hil | 465.5 | 34.5 | 11.2 | no: pools are used up (the rest is clips under 1 s). The 200.5 h radio capture would take it past 500 h |
 | fil | 340.2 | 159.8 | 4.7 | no: pools used up. Needs the 60.8 h radio capture imported and more audio |
 | bik | 287.8 | 212.2 | 2.4 | no: pools used up (queue finished 2026-12-30). Even with the 181.6 h radio capture it needs more audio |
-| pam | 2.0 | 498.0 | 182.7 | no: the video pool (below) waits for a language check |
+| pam | 2.0 | 498.0 | 182.7 | no: the video pool (below) is being drafted, one source is held |
 
 GPU throughput (one-hour slots on the GB10, published fine-tunes, clips of 1 s and longer): Hiligaynon
 `remote-hil-asr-rss-v1`, 253,478 clips, 267.4 h, ran 2026-12-20 18:54 to 12-21 21:27 UTC. Filipino
@@ -63,6 +63,7 @@ No draft was empty.
 
 | Job | Where | Check | Stop | Restart |
 | --- | --- | --- | --- | --- |
+| Whisper CPU drafts, Kapampangan: six sources of `remote-pam-asr-video-v1`, clips of 6 s and longer (since 2026-12-30 15:08 UTC) | dwnd, both CPU lanes | board claims `job:whisper-cpu-queue` and `data:remote-pam-asr-video-v1` | ask the holder of the claim | the same |
 | Gemini worker, Cebuano (free tier, 170 requests a Pacific day) | the control Mac only; it holds the Gemini key | `curation/outputs/remote-ceb-gemini-rss-v1/status.json` in the Mac checkout | stop the process | `restart_cmd` in `curation/status/ceb.json` |
 | Gemini worker, Ilocano (free tier, 240 a day) | the control Mac only | `remote-ilo-gemini-rss-v1/status.json` | stop the process | `restart_cmd` in `curation/status/ilo.json` |
 

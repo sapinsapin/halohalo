@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from curation.transcribe_batch import check, main, make_queue, next_batch, read_queue, read_results, save
+from curation.transcribe_batch import check, fetch, main, make_queue, next_batch, read_queue, read_results, save
 
 LID = {'primary_language': 'pam', 'languages_spoken': ['pam'], 'code_switched': False, 'matches_expected': True,
        'confidence': 'high', 'audio_type': 'speech'}
@@ -69,6 +69,35 @@ class TranscribeBatchTests(unittest.TestCase):
                 main(args)
             self.assertNotIn(caught.exception.code, (0, None))
         self.assertFalse((self.root / 'n.jsonl').exists())
+
+    def test_fetch_stays_inside_the_root_and_checks_hashes(self):
+        import io
+        from unittest import mock
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        data = b'a' * 100
+        def hub(audio):
+            buf = io.BytesIO()
+            pq.write_table(pa.Table.from_pylist([{'audio_sha256': hashlib.sha256(data).hexdigest(),
+                                                  'audio': {'bytes': audio, 'path': 'a.flac'}}]), buf)
+            fs = mock.Mock(**{'glob.return_value': ['shard'], 'open.side_effect': lambda p: io.BytesIO(buf.getvalue())})
+            return mock.patch('huggingface_hub.HfFileSystem', return_value=fs)
+        row = read_queue(self.queue)[0]
+        twins = [{**row, 'audio_path': 'x/1.flac'}, {**row, 'audio_path': 'x/2.flac'}]
+        root = self.root / 'new'
+        with hub(b'other'), self.assertRaisesRegex(SystemExit, 'SHA-256'):
+            fetch(twins, root, 'org/name')
+        self.assertEqual(list(root.rglob('*.flac')), [])
+        with hub(data):
+            self.assertEqual(fetch(twins, root, 'org/name'), {'ok': True, 'fetched': 1, 'not_in_the_dataset': 0})
+            for bad in ('../out.flac', str(self.root / 'out.flac')):
+                with self.assertRaisesRegex(SystemExit, 'outside'):
+                    fetch([{**row, 'audio_path': bad}], root, 'org/name')
+        self.assertEqual([p.read_bytes() for p in sorted(root.rglob('*'))[1:]], [data, data])
+
+    def test_answers_must_be_a_list(self):
+        with self.assertRaisesRegex(SystemExit, 'JSON list'):
+            save({'id': 'a'}, self.queue, self.results, 'm', 's')
 
     def test_limits_report_what_was_left_out(self):
         rows, left = make_queue(self.pool, 'pam', per_source=1)
