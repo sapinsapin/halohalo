@@ -1,12 +1,12 @@
 {
  "language": "ilo",
- "updated_at": "2026-12-20T19:15Z",
+ "updated_at": "2026-12-30T06:15Z",
  "repo_commit": "e7bf865",
  "agent": "claude-ilo",
  "hours": {
   "raw_acquired": 838.624,
   "vad_retained": 480.724,
-  "transcribed": 393.6,
+  "transcribed": 695.9,
   "target_raw": 500,
   "gap_to_target_raw": 0.0,
   "transcribed_by_engine": {
@@ -620,6 +620,7 @@
    "gap": 106.4,
    "open_hours": 318.9,
    "state": "+85.5 h in 33 h with both CPU lanes on Ilocano; slow lane on rss-v1 tier c, fast lane on rss-v2 tier b"
-  }
+  },
+  "ledger_2026_12_30T05_48Z": "done: 695.9 h; open 16.6 h; CPU slow lane finished all steps 2026-12-26"
  }
 }

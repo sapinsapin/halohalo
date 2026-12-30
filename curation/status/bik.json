@@ -39,7 +39,7 @@
   "Bombo Naga/Legazpi aired Tagalog at 20:00 PHT 2026-11-28; decide long Bikol capture after the morning probe LID",
   "FCBH Bikol NT and the Bikol Multilingual Corpus need a person to ask (see docs/source_expansion_2026-11-25.md)"
  ],
- "updated_at": "2026-12-19T09:40Z",
+ "updated_at": "2026-12-30T06:15Z",
  "owner": "claude (coordinator)",
  "repo_commit": "d012659",
  "radio_probe_2026_11_29": {
@@ -95,5 +95,18 @@
  "radio_bik_v1_2026_12_19": {
   "state": "capture finished 2026-12-16 at 181.6 h (target 180 h); not imported yet",
   "import": "prepare_pipeline.py --kind radio --lang bik; blocked: dwnd 208 GiB free vs the 200 GiB floor"
+ },
+ "whisper_gpu_slots_2026_12_30": {
+  "approved": "GB10 one-hour slots: Tim OK 2026-12-20; model download: Tim OK 2026-12-29",
+  "model": "sapinsapin/whisper-large-v3-pld-bcl-norm@a35847d1db75e5c72409be4cc7f8b03775b45fb7 (cached on dwnd 2026-12-30, safetensors sha256 015cf08d..., loads offline)",
+  "script": "curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh (commit 6cd0e92)",
+  "steps": [
+   "remote-bik-asr-rss-v1 (65,842 clips >= 1 s)",
+   "remote-bik-asr-dzgb-v1",
+   "remote-bik-asr-v5-v1"
+  ],
+  "tag": "pub-gpu-a",
+  "state": "running since 2026-12-30 06:01 UTC",
+  "claim": "job:whisper-gpu-slots"
  }
 }

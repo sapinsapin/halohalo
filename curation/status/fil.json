@@ -8,7 +8,8 @@
       "rss": 638.95,
       "radio_tests": 0.33
     },
-    "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28"
+    "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28",
+    "transcribed": 340.2
   },
   "jobs": [
     {
@@ -27,7 +28,7 @@
       "check_cmd": "ssh dwnd 'cat ~/chika-curation/curation/outputs/radio-fil-v1/loop_status.json'"
     }
   ],
-  "updated_at": "2026-12-20T19:15Z",
+  "updated_at": "2026-12-30T06:15Z",
   "owner": "claude (coordinator)",
   "repo_commit": "d012659",
   "radio_long_capture_2026_12_06": {
@@ -43,7 +44,10 @@
     "script": "curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh (commit 3c415ff)",
     "queue_dir": "outputs/whisper-gpu-queue-2026-12-20",
     "claim": "job:whisper-gpu-slots",
-    "state": "queued after hil: remote-fil-asr-rss-v1/asr-pub-gpu-a",
+    "state": "complete 2026-12-22 10:42 UTC: 175,241 clips, 250.4 h, 0 empty, 1,350 temperature fallbacks",
     "model": "sapinsapin/whisper-large-v3-pld-fil-norm@ee5b4f0cd1af616b38f742ae05b644d6783b52fe"
+  },
+  "whisper_second_transcriber_2026_12_06": {
+    "ledger_2026_12_30T05_48Z": "gap 159.8 h; pools used up (open 4.7 h)"
   }
 }

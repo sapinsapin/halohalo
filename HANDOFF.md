@@ -1,4 +1,4 @@
-# halohalo handoff (updated 2026-12-19)
+# halohalo handoff (updated 2026-12-30)
 
 Open work in this repo, written so a session on another desktop can pick it up. This repo is public: aggregates
 only, never transcript text from rights-unknown audio, no keys or tokens. Tasks that involve partners or licensing
@@ -11,7 +11,7 @@ are tracked privately by the maintainers and are not listed here.
 2. The new desktop needs its own SSH login to dwnd-01 (`ssh dwnd`, user `iotim`, reached over Tailscale). Keys are
    never copied between machines, so the owner sets this up. If ssh times out, check `tailscale status` first.
 3. Read the board: `ssh dwnd 'cd ~/chika-curation && python3 agent_sync.py status && python3 agent_sync.py log -n 30'`.
-4. Run the ledger (below), then check that both CPU lanes are running (below). Restart any job that is down.
+4. Run the ledger (below), then check that the jobs under "What is running" are up. Restart any that is down.
 5. Machine-readable state per language: `curation/status/<lang>.json`. Method, measurements and commands for the
    Whisper drafts: [curation/job_scripts/2026-12-06/coord/README.md](curation/job_scripts/2026-12-06/coord/README.md).
 
@@ -30,67 +30,68 @@ ssh dwnd 'cd ~/chika-curation/repo && git pull -q --ff-only && python3 curation/
 
 Run the Gemini sync first (see "Things that bite"), or the Mac's newest drafts are missing from the count.
 
-### Ledger, 2026-12-20 18:45 UTC
+### Ledger, 2026-12-30 05:48 UTC
 
 | Language | Transcribed (h) | Gap to 500 h | Open in frozen pools (h) | Can reach 500 h from frozen pools? |
 | --- | ---: | ---: | ---: | --- |
-| ceb | 505.1 | 0 | 46.9 | **done** (Whisper round-3 checkpoint 425.6 h, published fine-tune 71.3 h, Gemini API and Antigravity 14.3 h) |
-| ilo | 393.6 | 106.4 | 318.9 | yes: both CPU lanes on Ilocano |
-| hil | 198.5 | 301.5 | 278.2 | no: needs the 200.5 h radio capture imported. GPU slots drafting its RSS pool since 2026-12-20 |
-| bik | 80.8 | 419.2 | 209.4 | no: needs the 181.6 h radio capture imported, and more audio |
-| fil | 89.8 | 410.2 | 255.1 | no: needs the 60.8 h radio capture imported, and more pools frozen. GPU slots next after hil |
-| pam | 2.0 | 498.0 | 182.7 | no: the new video pool (below) is the most it has |
+| ceb | 525.5 | 0 | 26.5 | **done** |
+| ilo | 695.9 | 0 | 16.6 | **done** (both CPU lanes, finished 2026-12-26) |
+| hil | 465.5 | 34.5 | 11.2 | no: pools are used up (the rest is clips under 1 s). The 200.5 h radio capture would take it past 500 h |
+| fil | 340.2 | 159.8 | 4.7 | no: pools used up. Needs the 60.8 h radio capture imported and more audio |
+| bik | 80.8 | 419.2 | 209.4 | no: GPU slots drafting its three pools since 2026-12-30 (up to about 290 h). Then the 181.6 h radio capture and more audio |
+| pam | 2.0 | 498.0 | 182.7 | no: the video pool (below) waits for a language check |
 
-Pace: Ilocano gained 85.5 h in the 33 h after both CPU lanes moved to it (2026-12-19 09:40 to 12-20 18:45 UTC), so it
-should pass 500 h around 2026-12-22. The GPU queue's first Hiligaynon chunk (256 clips of 27 s, the longest in the
-pool) took 827 s: 3.2 s per clip, 8.4 audio hours per GPU hour, with 35 % of clips re-decoded at a sampling
-temperature because the greedy draft looped. Shorter clips later in the pool should go faster; not yet measured.
+GPU throughput (one-hour slots on the GB10, published fine-tunes, clips of 1 s and longer): Hiligaynon
+`remote-hil-asr-rss-v1`, 253,478 clips, 267.4 h, ran 2026-12-20 18:54 to 12-21 21:27 UTC. Filipino
+`remote-fil-asr-rss-v1`, 175,241 clips, 250.4 h, ran to 12-22 10:42 UTC. That is about 10 audio hours an hour of
+wall time, including the gaps between slots. Temperature fallbacks: 1.7 % of hil clips, 0.8 % of fil clips.
+No draft was empty.
 
 ### What is running
 
 | Job | Where | Check | Stop | Restart |
 | --- | --- | --- | --- | --- |
-| Whisper CPU fast lane: Ilocano `rss-v2` and `rss-new` tiers b and c, then the remaining Cebuano tier-c steps | dwnd, fast cores 5-9,15-19, nice 19 | `tail ~/chika-curation/curation/outputs/whisper-cpu-queue-2026-12-06/queue.log` | `touch` that folder's `STOP` | `~/chika-curation/lane.sh fast` |
-| Whisper CPU slow lane: Ilocano `rss-v1` tier c since 12-20 (tier b done), then `mac-archive` c | dwnd, slow cores 0-4,10-14 | same, in `whisper-cpu-queue-2026-12-06-slow` | same | `~/chika-curation/lane.sh slow` |
-| Whisper GPU queue: Hiligaynon `remote-hil-asr-rss-v1` (253,478 clips of 1 s or longer, 267.4 h), then Filipino `remote-fil-asr-rss-v1`; tag `pub-gpu-a`, published fine-tunes | dwnd GB10, one-hour slots through `~/work/chika-moss/gpu/gpu_job.sh` (gpu.lock, declared 12 GiB), 120 s gap between slots so a queued TTS job runs next | `tail ~/chika-curation/curation/outputs/whisper-gpu-queue-2026-12-20/queue.log` | `touch` that folder's `STOP` | `cd ~/chika-curation/repo && GB10_OK=2026-12-20 setsid nohup curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh >> <queue dir>/queue.log 2>&1 < /dev/null &` |
+| Whisper GPU queue: Bikol `remote-bik-asr-rss-v1` (65,842 clips of 1 s or longer), then `-dzgb-v1`, then `-v5-v1` (about 124k clips in all); tag `pub-gpu-a`, model `sapinsapin/whisper-large-v3-pld-bcl-norm@a35847d1` | dwnd GB10, one-hour slots through `~/work/chika-moss/gpu/gpu_job.sh` (gpu.lock, declared 12 GiB), 120 s gap between slots so a queued TTS job runs next | `tail ~/chika-curation/curation/outputs/whisper-gpu-queue-2026-12-20/queue.log` | `touch` that folder's `STOP` | `cd ~/chika-curation/repo && GB10_OK=2026-12-20 setsid -f bash curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh >> <queue dir>/queue.log 2>&1 < /dev/null` (finished steps are skipped) |
 | Gemini worker, Cebuano (free tier, 170 requests a Pacific day) | the control Mac only; it holds the Gemini key | `curation/outputs/remote-ceb-gemini-rss-v1/status.json` in the Mac checkout | stop the process | `restart_cmd` in `curation/status/ceb.json` |
 | Gemini worker, Ilocano (free tier, 240 a day) | the control Mac only | `remote-ilo-gemini-rss-v1/status.json` | stop the process | `restart_cmd` in `curation/status/ilo.json` |
 
-- The lane step lists are in [`coord/lane.sh`](curation/job_scripts/2026-12-06/coord/lane.sh); `~/chika-curation/lane.sh`
-  on dwnd calls it. A finished step is skipped and a paused one resumes. The two lists must never share a step.
-- Board claims: `job:whisper-cpu-queue` (until 2026-12-22 09:52 UTC) and `job:whisper-gpu-slots` (until 2026-12-23
-  18:54 UTC); renew them while the jobs run. The GPU queue takes only languages no CPU lane has, so no pool is decoded
-  twice ([`coord/whisper_gpu_plan.sh`](curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh)).
-- Finished, nothing running: the Bikol radio loop (181.6 h, stopped on 2026-12-16), the Kapampangan video pipeline
-  (2026-12-15, below).
+- The CPU lanes are idle: every step of [`coord/lane.sh`](curation/job_scripts/2026-12-06/coord/lane.sh) is done
+  (slow lane 2026-12-26, fast lane 2026-12-28). `~/chika-curation/lane.sh fast|slow` would only skip finished steps;
+  give them a new `STEPS` list first (see the headers of `lane.sh` and `whisper_cpu_plan.sh`).
+- Board claim: `job:whisper-gpu-slots` (until 2027-01-01 06:01 UTC); renew it while the queue runs. GPU and CPU must
+  never draft the same pool at once: a pool's run input is frozen when its run starts.
+- The Bikol model was downloaded to dwnd's Hugging Face cache on 2026-12-30 (Tim OK 2026-12-29). Its weights match
+  the published SHA-256 (`015cf08d…`), and it loads offline. The scripts run with `HF_HUB_OFFLINE=1`.
 - The Gemini workers cannot move to another desktop unless the owner sets up a Gemini key there. If the
   control Mac reboots, restart them there.
 
 ### Next steps, in order
 
-1. **Keep the CPU lanes and the GPU queue running and re-run the ledger daily.** When Ilocano passes 500 h, give the
-   CPU lanes a language the GPU queue does not have: Bikol (its pools `remote-bik-asr-dzgb-v1`, `-rss-v1`, `-v5-v1`
-   hold 209.4 h open; its model `sapinsapin/whisper-large-v3-pld-bcl-norm` at `a35847d1db75e5c72409be4cc7f8b03775b45fb7`
-   is not yet in dwnd's Hugging Face cache, and the scripts run with `HF_HUB_OFFLINE=1`) or Kapampangan after step 3.
-   Set `MODEL_<lang>` and pass a `STEPS` list (see the headers of `whisper_cpu_plan.sh` and `lane.sh`).
-2. **Import the four finished radio captures** with
+1. **Let the Bikol GPU queue finish** (about half a day from 2026-12-30 06:01 UTC), then re-run the ledger. Bikol
+   should reach about 290 h.
+2. **Import the radio captures** with
    `curation/job_scripts/2026-11-29/pam/prepare_pipeline.py --kind radio --lang <code> --wait-loop` (example in its
-   header; CPU only, nice 15; it also needs 45 GiB of free memory). Captures: `radio-ilo-v1` 201.2 h, `radio-hil-v1` 200.5 h, `radio-bik-v1` 181.6 h, `radio-fil-v1` 60.8 h.
-   **Blocked on disk**: dwnd had 208 GiB free on 2026-12-19, falling about 10 GiB a day from other sessions' training
-   output. The pipeline's disk floor is 200 GiB. Don't delete other sessions' files; ask the owner.
+   header; CPU only, nice 15; it also needs 45 GiB of free memory). Captures: `radio-hil-v1` 200.5 h (takes Hiligaynon
+   past 500 h), `radio-bik-v1` 181.6 h, `radio-fil-v1` 60.8 h, `radio-ilo-v1` 201.2 h (Ilocano is already done).
+   **Blocked on disk**: dwnd had 167 GiB free on 2026-12-30, and the pipeline's disk floor is 200 GiB. One import
+   needs roughly 25-30 GiB (the 261 h Kapampangan import used 30 GiB). Don't delete other sessions' files.
 3. **Kapampangan.** The 260.9 h of video audio is on dwnd (`acquire-pam-video-v2`). Import, VAD and freeze finished
    on 2026-12-15 into `remote-pam-asr-video-v1`: 169,005 clips, 182.7 h. Before drafting, check the language of each
-   source by sampling. Then draft with the published `whisper-large-v3-pld-pam-norm` on a free CPU lane (the whisper-sota
-   notes on dwnd, §3.22 in `~/work/whisper-sota`, settled on beam 5 for pam). Copy route and access record: `video_download_2026_11_30` in `curation/status/pam.json`.
-4. **Watch the disks.** dwnd 208 GiB free. The control Mac had 40 GiB free; the Mac download jobs stop below 20 GiB.
+   source by sampling. Then draft with the published `whisper-large-v3-pld-pam-norm`, on the idle CPU lanes or the GPU
+   queue (the whisper-sota notes on dwnd, §3.22 in `~/work/whisper-sota`, settled on beam 5 for pam). Copy route and
+   access record: `video_download_2026_11_30` in `curation/status/pam.json`.
+4. **Watch the disks.** dwnd 167 GiB free (2026-12-30). The control Mac had 27 GiB free; the Mac download jobs stop
+   below 20 GiB.
 
 ### Waiting on Tim (decisions only Tim can make)
 
+- **The radio imports need disk below the 200 GiB floor** (or space freed by the owner). Importing `radio-hil-v1`
+  alone would take Hiligaynon past 500 h.
 - **Where about 290 GiB of processed clips should be kept.** They exist only on dwnd. Rights are unknown, so they
   cannot go to the public gated dataset.
 - **Whether a new repo diagram replaces the one from 15 Nov.**
-- Optional: Cebuano is past 500 h. Should its Gemini quota stay on Cebuano (more two-engine overlap for checking)
-  or move to a language that is short?
+- Optional: Cebuano and Ilocano are past 500 h. Should the two Gemini workers keep their free-tier quota on them
+  (more two-engine overlap for checking) or move to a language that is short?
 
 ### Rules that carry over
 
@@ -111,11 +112,11 @@ temperature because the greedy draft looped. Shorter clips later in the pool sho
 
 ### Things that bite
 
-- **Nothing restarts jobs after a reboot.** After a dwnd reboot, run `lane.sh fast` and `lane.sh slow`. After a Mac
-  reboot, restart both Gemini workers. On 2026-12-10/11 the lanes were down for five days before anyone noticed.
+- **Nothing restarts jobs after a reboot.** After a dwnd reboot, restart the GPU queue (and the CPU lanes, if they have
+  steps left). After a Mac reboot, restart both Gemini workers. On 2026-12-10/11 the lanes were down for five days before anyone noticed.
 - SSH to dwnd drops often. Use `-o BatchMode=yes -o ServerAliveInterval=10`, a retry loop, and `setsid nohup` for
   remote jobs. Feed restart scripts with `ssh dwnd 'bash -s' < script`, so an "already running" check does not match
-  its own command line.
+  its own command line. Start detached jobs with `setsid -f`: with `setsid nohup … &` the local ssh can hang.
 - The Gemini workers do not copy results to dwnd while they wait on quota. Before the ledger, on the Mac:
   `python3 curation/job_scripts/2026-11-28/<lang>/sync_results.py --work <checkout>/curation/outputs/remote-<lang>-gemini-rss-v1`.
 - Without dwnd, a Gemini worker finishes the chunks it already has and exits at the first chunk it must fetch.

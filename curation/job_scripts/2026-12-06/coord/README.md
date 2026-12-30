@@ -265,3 +265,8 @@ The GPU queue takes only languages that no CPU lane has: Hiligaynon `remote-hil-
 
 First Hiligaynon chunk (256 clips of 27 s, the longest in the pool, with both CPU lanes busy): 827 s, so 3.2 s per clip
 and 8.4 audio hours per GPU hour; 35 % of the clips were re-decoded at a sampling temperature.
+
+Results: Hiligaynon `remote-hil-asr-rss-v1` finished 2026-12-21 21:27 UTC (253,478 clips, 267.4 h, 1.7 % temperature
+fallbacks), Filipino `remote-fil-asr-rss-v1` 2026-12-22 10:42 UTC (175,241 clips, 250.4 h, 0.8 %): about 10 audio
+hours per hour of wall time, gaps included. Bikol (`sapinsapin/whisper-large-v3-pld-bcl-norm@a35847d1`, cached on
+dwnd 2026-12-30) runs next: `remote-bik-asr-rss-v1`, `-dzgb-v1`, `-v5-v1`.

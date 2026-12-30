@@ -9,7 +9,8 @@
       "canonical": 254.8,
       "radio_tests": 2.0
     },
-    "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28"
+    "method": "coord/inventory_raw.py dump on Mac + dwnd, merged by original sha256 and episode key, 2026-11-28",
+    "transcribed": 465.5
   },
   "jobs": [
     {
@@ -41,7 +42,7 @@
     "aksyon-radyo-iloilo (401 since 2026-11-28)",
     "rmn-bacolod (Taglish, unclear)"
   ],
-  "updated_at": "2026-12-20T19:15Z",
+  "updated_at": "2026-12-30T06:15Z",
   "owner": "claude (coordinator)",
   "repo_commit": "d012659",
   "radio_long_capture_2026_12_06": {
@@ -57,7 +58,10 @@
     "script": "curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh (commit 3c415ff)",
     "queue_dir": "outputs/whisper-gpu-queue-2026-12-20",
     "claim": "job:whisper-gpu-slots",
-    "state": "running since 2026-12-20 18:54 UTC: remote-hil-asr-rss-v1/asr-pub-gpu-a, 253,478 clips >= 1 s, 267.4 h; first chunk (27 s clips) 3.2 s per clip, 8.4 audio h per GPU h, 35 % temperature fallbacks",
+    "state": "complete 2026-12-21 21:27 UTC: 253,478 clips, 267.4 h, 0 empty, 4,329 temperature fallbacks",
     "model": "sapinsapin/whisper-large-v3-pld-hil-norm@7a695b0f737b3e7cec482c29f0d12c2126cb4f4c"
+  },
+  "whisper_second_transcriber_2026_12_06": {
+    "ledger_2026_12_30T05_48Z": "gap 34.5 h; pools used up (open 11.2 h, mostly clips under 1 s); radio-hil-v1 import (200.5 h) would pass 500 h"
   }
 }

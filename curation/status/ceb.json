@@ -1,11 +1,11 @@
 {
  "language": "ceb",
- "updated_at": "2026-12-19T09:40Z",
+ "updated_at": "2026-12-30T06:15Z",
  "repo_commit": "e7bf865",
  "hours": {
   "raw_acquired": 586.63,
   "vad_retained": 527.58,
-  "transcribed": 504.9,
+  "transcribed": 525.5,
   "target_raw": 500,
   "gap_to_target_raw": -86.63,
   "notes": {
@@ -396,6 +396,7 @@
   "ledger_2026_12_19T09_40Z": {
    "transcribed_hours": 504.9,
    "state": "done: 504.9 h >= 500 h (drafts, one count per clip sha256)"
-  }
+  },
+  "ledger_2026_12_30T05_48Z": "done: 525.5 h; open 26.5 h; CPU fast lane finished all steps 2026-12-28"
  }
 }
