@@ -1,5 +1,7 @@
 # Working alongside other agents (Claude Code, Antigravity, people)
 
+New here? Read [START_HERE.md](START_HERE.md) first: what exists, what to do next, and the rules.
+
 Several agents run Chika curation jobs at the same time on **dwnd-01** (`ssh dwnd`, user `iotim`, workspace
 `~/chika-curation`) and publish to **`sapinsapin/chika`** on Hugging Face. To avoid two agents using the GPU, writing
 the same output directory or racing commits to the dataset, everyone uses one claim board on dwnd-01.
@@ -12,7 +14,7 @@ ssh dwnd 'cd ~/chika-curation && python3 agent_sync.py log -n 30'        # what 
 ```
 
 Read the log as well as the claims: notes carry decisions (for example, Tim reserved the dwnd-01 GB10 for TTS/MOSS on
-2026-11-21; Whisper batch ASR runs on the reth5et WSL RTX 3070). Then claim what you will use. `claim` fails (exit 1) if someone else holds it — pick other work or wait; never
+2026-11-21; Whisper runs there only in the one-hour slots the owner allowed on 2026-12-20, see HANDOFF.md). Then claim what you will use. `claim` fails (exit 1) if someone else holds it — pick other work or wait; never
 work around a claim.
 
 ```sh
@@ -23,6 +25,7 @@ ssh dwnd 'cd ~/chika-curation && python3 agent_sync.py claim gpu:dwnd --agent an
 | --- | --- |
 | `gpu:dwnd` | run batch ASR, evaluations or anything else on the GB10 GPU |
 | `hub:sapinsapin/chika` | upload, register a card config, or change settings on the dataset |
+| `hub:sapinsapin/chika-drafts` | upload to the private draft dataset (only with `publish_private.py`, see START_HERE.md) |
 | `data:<output-dir>` | create or write a directory under `curation/outputs/` |
 | `lang:<code>` | select the next batch of a language's untranscribed audio (prevents two agents picking the same clips) |
 | `job:<name>` | anything else long-running |

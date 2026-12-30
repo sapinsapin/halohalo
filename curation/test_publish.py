@@ -150,6 +150,33 @@ class PublishTests(unittest.TestCase):
             self.call()
         self.api.dataset_info.assert_not_called()
 
+    def make_pseudo(self, **summary_extra):
+        row = json.loads((self.export/'manifest.jsonl').read_text())
+        row.update(sentence='Maayong aga.', num_words=2, split='train')
+        (self.export/'manifest.jsonl').write_text(json.dumps(row)+'\n')
+        self.artifact.unlink()
+        self.artifact = self.export/'asr_pseudo-train-00000-of-00001.parquet'
+        flat = {**self.row, 'sentence': 'Maayong aga.', 'num_words': 2, 'split': 'train'}
+        flat['provenance_json'] = json.dumps({**row,'export_sample_rate':16000,'original_sample_rate':16000})
+        pq.write_table(pa.Table.from_pylist([flat]), self.artifact)
+        self.summary.update(profile='asr_pseudo', artifacts=[dict(path=self.artifact.name,sha256=digest(self.artifact),rows=1)],
+                            **summary_extra)
+        self.write_summary()
+
+    def test_pseudo_profile_publishes_drafts_only_to_private(self):
+        self.make_pseudo(pseudo_label=True, private_only=True, reserved_manifests=[{'path':'gold.jsonl','sha256':'0'*64}])
+        self.assertTrue(self.call()['verified'])
+        self.receipt.unlink()
+        self.api.dataset_info.return_value.private = False
+        with self.assertRaisesRegex(ValueError,'private'):
+            self.call()
+
+    def test_pseudo_profile_requires_declarations(self):
+        self.make_pseudo(pseudo_label=True, private_only=True)
+        with self.assertRaisesRegex(ValueError,'reserved manifests'):
+            self.call()
+        self.api.dataset_info.assert_not_called()
+
     def test_race_not_retried(self):
         self.api.create_commit.side_effect = RuntimeError('parent conflict')
         with self.assertRaisesRegex(RuntimeError,'parent conflict'):

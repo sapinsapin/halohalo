@@ -1,6 +1,6 @@
 # Chika draft dataset snapshots
 
-These configurations are in the private [sapinsapin/chika dataset](https://huggingface.co/datasets/sapinsapin/chika). They follow the shared `sapinsapin.speech.v1` manifest and PLD-compatible embedded-FLAC Parquet format. They are curation drafts, not approved training splits.
+These configurations are in the [sapinsapin/chika dataset](https://huggingface.co/datasets/sapinsapin/chika). It was private when most of this page was written; it is now a public page with access on request. They follow the shared `sapinsapin.speech.v1` manifest and PLD-compatible embedded-FLAC Parquet format. They are curation drafts, not approved training splits.
 
 | Configuration | Rows | Text-reviewed | Padded audio seconds |
 | --- | ---: | ---: | ---: |

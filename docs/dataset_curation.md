@@ -70,9 +70,23 @@ curation/.venv/bin/python -m curation.cli export \
 
 `curation` exports private drafts at 16 kHz. `asr` exports 16 kHz and `tts` 24 kHz, requiring recorded training permission, audio verification and assigned splits. Upsampling does not improve original bandwidth; original rate is recorded. All profiles embed mono FLAC as `audio={bytes,path:null}` and keep the established core columns. Additive metadata lives in `provenance_json` and a full sidecar JSONL. Output directories are immutable; use a new version directory after correcting inputs. A summary.json is written only once all shards finish; its absence means incomplete export. Source-byte hashes are checked before export. Test reservations remain reserved, and known speakers/recordings/exact source files cannot straddle assigned splits. Unknown speakers are not proof of speaker-disjointness. Near-duplicate checks are still needed.
 
+### Private pseudo-label training exports (`asr_pseudo`)
+
+`asr_pseudo` is a separate 16 kHz profile for **private** ASR training on machine-labelled rows (maintainer decision, 23 November 2026). It does not relax `asr`: rows stay `draft` or `text_reviewed`, nothing becomes `audio_verified`, and every row needs a nonempty transcript, a `train` or `validation` split, and `rights.training` other than `denied`.
+
+```sh
+curation/.venv/bin/python -m curation.cli export --profile asr_pseudo \
+  --manifest selected-train.jsonl --output outputs/hil-pseudo-v1 \
+  --reserved-manifest gold/hil-test.jsonl --exclude-source held-out-show
+```
+
+`--reserved-manifest` is required and repeatable: it names the human-verified test sets. A row is refused if it shares a recording ID, original audio hash, decoded-recording hash or clip hash with any reserved row, so clips cut from a test recording with different window or VAD settings are still caught. `--exclude-source` holds out a whole source for unseen-source testing. Test rows are never exported by this profile. `summary.json` records `pseudo_label`, `private_only`, the reserved manifests and their hashes, and review-status counts.
+
+`curation.publish` accepts these exports only with those declarations, rechecks every row, and, like every profile, uploads only to a dataset whose Hub visibility is private. A gated public dataset does not qualify. Selecting which machine labels are good enough (for example, two-system agreement) happens before export and is not done by this profile. Never use pseudo-labelled rows as test data or report scores against them.
+
 ## Hub storage and restart
 
-Destination: **private `sapinsapin/chika`** until source-specific redistribution rights are resolved. Public availability is not a license for commercial training or redistribution. Keep rights `unknown` when evidence is absent; do not assign a blanket permissive license. Private backup is storage, not a rights determination.
+Destination: a **private** dataset, until source-specific redistribution rights are resolved. `sapinsapin/chika` was private when this was written; it is now a public page with access on request, so `curation.publish` refuses it. Name a private dataset with `--repo`. Public availability is not a license for commercial training or redistribution. Keep rights `unknown` when evidence is absent; do not assign a blanket permissive license. Private backup is storage, not a rights determination.
 
 ```sh
 curation/.venv/bin/python -m curation.hub --root curation/outputs/rss --namespace hiligaynon-rss
@@ -1069,3 +1083,19 @@ Each translation is bound to the SHA-256 of the exact sentence it translated; if
 rejects the stale translation. Status is `machine_draft` unless an attributable person reviewed it (`human_reviewed`
 with reviewer and time). Translations inherit transcript errors and are not verified English. Earlier exports have no
 `translation_en` column; new exports always include it (null where absent).
+
+## Audio-native language identification (LID) column
+
+Rows can carry an optional `lid` record (`primary_language`, `languages_spoken`, `code_switched`, `matches_expected`,
+`confidence`, `audio_type`, `status`, `model`, `audio_sha256`), exported as the nullable Parquet columns
+`lid_language` (string) and `lid_matches_expected` (bool) with the full record preserved in `provenance_json`.
+Each `lid` record is bound to the exact `audio_sha256`; stale records are rejected by `curation.schema.validate`.
+
+```sh
+python3 -m curation.gemini_transcribe job --manifest M.jsonl --output lid-job.jsonl
+python3 -m curation.gemini_transcribe attach --manifest M.jsonl --results done.jsonl --output M-with-lid.jsonl
+```
+
+When Gemini transcribes audio via `curation.gemini_transcribe` (or `eval_gold_gemini_api.py`), a single structured JSON
+request returns verbatim `hypothesis`, audio-native `lid`, and SHA-256-bound `translation_en`. Status stays
+`machine_draft` unless an attributable human reviewer approves it (`human_reviewed`).

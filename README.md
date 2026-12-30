@@ -7,7 +7,7 @@ A resumable workflow for Filipino/Taglish, Hiligaynon, Cebuano, Bikolano and Ilo
 
 ![Chika workflow from public audio and PLD inputs to private curated datasets, with separate contributor and training-promotion paths.](docs/diagrams/chika-workflow.svg)
 
-[Draft dataset releases](docs/dataset_releases.md) · [Architecture and boundaries](docs/workflow_architecture.md) · [Run the workflow](docs/dataset_curation.md) · [Download infographic](docs/diagrams/chika-workflow.png) · [Progress tracking](https://github.com/sapinsapin/halohalo/issues/8)
+**[Start here](START_HERE.md)** (what exists, what to do next) · [How to transcribe a clip](docs/transcription_guide.md) · [Draft dataset releases](docs/dataset_releases.md) · [Architecture and boundaries](docs/workflow_architecture.md) · [Run the workflow](docs/dataset_curation.md) · [Download infographic](docs/diagrams/chika-workflow.png) · [Progress tracking](https://github.com/sapinsapin/halohalo/issues/8)
 
 
 ## Setup

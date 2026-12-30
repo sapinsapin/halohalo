@@ -41,6 +41,8 @@ def validate(row):
             raise ValueError('stale audio review')
     if 'translation' in row:
         validate_translation(row)
+    if 'lid' in row:
+        validate_lid_record(row)
     for key in ('training', 'commercial', 'redistribution'):
         if row['rights'].get(key) not in {'allowed', 'denied', 'unknown'}:
             raise ValueError(f'invalid rights.{key}')
@@ -75,6 +77,98 @@ def translation_en(row):
     """Flat export value: the English text, or None when absent."""
     t = row.get('translation')
     return t['text'] if t else None
+
+
+LID_STATUSES = {'machine_draft', 'human_reviewed'}
+LID_LANG_CODES = {'fil', 'hil', 'ceb', 'bcl', 'bik', 'ilo', 'eng', 'war', 'pag', 'pam', 'tsg', 'other', 'none'}
+LID_SPOKEN_CODES = LID_LANG_CODES - {'none'}
+LID_CONFIDENCES = {'high', 'medium', 'low'}
+LID_AUDIO_TYPES = {'speech', 'music_or_singing', 'noisy_or_overlap', 'no_speech'}
+
+
+def validate_lid_record(row):
+    """Optional audio-grounded LID record bound to the exact audio bytes."""
+    lid = row['lid']
+    if not isinstance(lid, dict):
+        raise ValueError('lid must be a dict')
+    primary = lid.get('primary_language')
+    spoken = lid.get('languages_spoken')
+    if primary not in LID_LANG_CODES:
+        raise ValueError(f'invalid lid.primary_language: {primary}')
+    if not isinstance(spoken, list) or any(c not in LID_SPOKEN_CODES for c in spoken):
+        raise ValueError(f'invalid lid.languages_spoken: {spoken}')
+    if primary == 'none':
+        if spoken:
+            raise ValueError('lid.primary_language=none requires empty languages_spoken')
+    else:
+        if primary not in spoken:
+            raise ValueError('lid.languages_spoken must include primary_language')
+    if not isinstance(lid.get('code_switched'), bool) or not isinstance(lid.get('matches_expected'), bool):
+        raise ValueError('lid.code_switched and lid.matches_expected must be booleans')
+    if lid.get('confidence') not in LID_CONFIDENCES:
+        raise ValueError(f'invalid lid.confidence: {lid.get("confidence")}')
+    if lid.get('audio_type') not in LID_AUDIO_TYPES:
+        raise ValueError(f'invalid lid.audio_type: {lid.get("audio_type")}')
+    if lid.get('status') not in LID_STATUSES or not lid.get('model'):
+        raise ValueError('lid needs a status and the producing model or reviewer')
+    if lid['status'] == 'human_reviewed' and not (lid.get('reviewer') and lid.get('reviewed_at')):
+        raise ValueError('human-reviewed lid must be attributable')
+    if lid.get('audio_sha256') != row['audio_sha256']:
+        raise ValueError('stale lid: audio_sha256 does not match row')
+
+
+def lid_language(row):
+    """Flat export value: primary audio-native LID language, or None when absent."""
+    lid = row.get('lid')
+    return lid['primary_language'] if lid else None
+
+
+def lid_matches_expected(row):
+    """Flat export value: whether audio-native LID matches expected language, or None when absent."""
+    lid = row.get('lid')
+    return lid['matches_expected'] if lid else None
+
+
+PSEUDO_SPLITS = {'train', 'validation'}
+
+
+def validate_pseudo_row(row):
+    """Row rules for the private asr_pseudo profile: machine labels, never test, never denied.
+
+    Review status is kept as recorded; a pseudo-label is never treated as verified.
+    """
+    if not row['sentence'].strip():
+        raise ValueError(f'{row["id"]}: asr_pseudo needs a nonempty transcript')
+    if row['split'] not in PSEUDO_SPLITS:
+        raise ValueError(f'{row["id"]}: asr_pseudo rows must be train or validation; '
+                         'test sets must be human-verified and exported separately')
+    if row['rights']['training'] == 'denied':
+        raise ValueError(f'{row["id"]}: training is denied for this row')
+    return row
+
+
+def recording_keys(row):
+    """Keys that identify a row's parent recording, so held-out recordings exclude every clip cut from them."""
+    keys = {('recording', row['source_id'], row['recording_id']), ('audio', row['audio_sha256'])}
+    prov = row.get('provenance') or {}
+    for field in ('original_audio_sha256', 'recording_pcm_sha256'):
+        if prov.get(field):
+            keys.add((field, prov[field]))
+    return keys
+
+
+def check_pseudo_exclusions(rows, reserved_rows, excluded_sources=()):
+    """Refuse any row sharing a recording, original audio, decoded audio or clip with a reserved row, or from an excluded source."""
+    if not reserved_rows:
+        raise ValueError('asr_pseudo needs a nonempty reserved (held-out) manifest')
+    reserved = set().union(*(recording_keys(r) for r in reserved_rows))
+    excluded_sources = set(excluded_sources)
+    for row in rows:
+        if row['source_id'] in excluded_sources:
+            raise ValueError(f'{row["id"]}: source {row["source_id"]} is held out')
+        hit = recording_keys(row) & reserved
+        if hit:
+            raise ValueError(f'{row["id"]}: overlaps a held-out recording {sorted(hit)[0]}')
 
 
 def load_manifest(path):

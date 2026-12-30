@@ -6,7 +6,10 @@ import json
 import math
 from pathlib import Path
 
-from .schema import VERSION, check_splits, digest, load_manifest, translation_en, validate
+from .schema import (
+    VERSION, check_pseudo_exclusions, check_splits, digest, lid_language, lid_matches_expected,
+    load_manifest, translation_en, validate, validate_pseudo_row,
+)
 
 
 def write_jsonl(path, rows):
@@ -63,7 +66,17 @@ def export(args):
     from scipy.signal import resample_poly
     rows = load_manifest(args.manifest)
     check_splits(rows)
-    if args.profile != 'curation':
+    reserved_files = getattr(args, 'reserved_manifest', None) or []
+    excluded_sources = getattr(args, 'exclude_source', None) or []
+    if args.profile == 'asr_pseudo':
+        # Private machine-labelled training data (owner decision, 2026-11-23). Never verified, never test.
+        for row in rows:
+            validate_pseudo_row(row)
+        reserved_rows = [r for f in reserved_files for r in load_manifest(f)]
+        check_pseudo_exclusions(rows, reserved_rows, excluded_sources)
+    elif reserved_files or excluded_sources:
+        raise ValueError('--reserved-manifest/--exclude-source apply only to asr_pseudo')
+    elif args.profile != 'curation':
         for row in rows:
             if not row['sentence'].strip():
                 raise ValueError(f'{row["id"]}: training export needs a nonempty verified transcript')
@@ -90,6 +103,7 @@ def export(args):
         ('text_is_prompt', pa.bool_()), ('prompt', pa.string()),
         ('source_id', pa.string()), ('recording_id', pa.string()),
         ('translation_en', pa.string()),
+        ('lid_language', pa.string()), ('lid_matches_expected', pa.bool_()),
     ])
     hf = {'info': {'features': {k: {'dtype': str(t), '_type': 'Value'} for k, t in [
         ('sentence', 'string'), ('duration', 'float64'), ('speaker_id', 'string'),
@@ -97,7 +111,7 @@ def export(args):
         ('id', 'string'), ('split', 'string'), ('review_status', 'string'),
         ('schema_version', 'string'), ('provenance_json', 'string'),
         ('text_is_prompt', 'bool'), ('prompt', 'string'), ('source_id', 'string'), ('recording_id', 'string'),
-        ('translation_en', 'string')]}}}
+        ('translation_en', 'string'), ('lid_language', 'string'), ('lid_matches_expected', 'bool')]}}}
     hf['info']['features']['audio'] = {'sampling_rate': rate, '_type': 'Audio'}
     schema = schema.with_metadata({b'huggingface': json.dumps(hf).encode()})
     artifacts = []
@@ -117,8 +131,10 @@ def export(args):
                     mono = resample_poly(mono, rate // g, sr // g)
                 buffer = io.BytesIO()
                 sf.write(buffer, mono, rate, format='FLAC', subtype='PCM_16')
-                r = {k: row[k] for k in schema.names if k not in {'audio', 'provenance_json', 'translation_en'}}
+                r = {k: row[k] for k in schema.names if k not in {'audio', 'provenance_json', 'translation_en', 'lid_language', 'lid_matches_expected'}}
                 r['translation_en'] = translation_en(row)
+                r['lid_language'] = lid_language(row)
+                r['lid_matches_expected'] = lid_matches_expected(row)
                 r['audio'] = {'bytes': buffer.getvalue(), 'path': None}
                 r['provenance_json'] = json.dumps({**row, 'export_sample_rate': rate, 'original_sample_rate': sr}, ensure_ascii=False)
                 batch.append(r)
@@ -132,12 +148,26 @@ def export(args):
     summary = dict(schema_version=VERSION, profile=args.profile, rows=len(rows),
                    hours=sum(r['duration'] for r in rows) / 3600, sample_rate=rate,
                    input_manifest_sha256=digest(args.manifest), artifacts=artifacts)
+    pseudo_note = ''
+    if args.profile == 'asr_pseudo':
+        summary.update(pseudo_label=True, private_only=True,
+                       reserved_manifests=[{'path': str(f), 'sha256': digest(f)} for f in reserved_files],
+                       excluded_sources=sorted(excluded_sources),
+                       review_status_counts={s: sum(r['review_status'] == s for r in rows)
+                                             for s in sorted({r['review_status'] for r in rows})})
+        pseudo_note = ('**PRIVATE. Machine-labelled (pseudo-label) training data.** Transcripts are machine output, not '
+                       'human-verified; review_status is unchanged. Rights are mostly unknown: keep this export and '
+                       'any model trained on it private. No row shares a recording or source with the reserved '
+                       'manifests listed in summary.json. Never use these rows as test data.\n\n')
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     (out / 'README.md').write_text('# SapinSapin speech export\n\n'
         + f'Profile: {args.profile}. {len(rows)} rows. Sample rate: {rate} Hz.\n\n'
+        + pseudo_note
         + 'Curation rows are unverified drafts, not training-approved labels. Source questions remain in provenance, never in sentence. '
         + 'Hiligaynon–English code-switching is valid. translation_en, when present, is an English translation of sentence '
-        + '(a machine draft unless provenance_json marks it human_reviewed); it never changes the transcript. Rights are recorded per row; this export grants no new rights. '
+        + '(a machine draft unless provenance_json marks it human_reviewed); it never changes the transcript. '
+        + 'lid_language and lid_matches_expected, when present, record audio-grounded language identification bound to '
+        + 'audio_sha256 (machine_draft unless provenance_json marks it human_reviewed). Rights are recorded per row; this export grants no new rights. '
         + 'Reserved test rows must never be used for training. See manifest.jsonl for original metadata and source hashes.\n')
     print(json.dumps(summary))
 
@@ -161,7 +191,12 @@ def main():
     p.add_argument('--manifest', required=True)
     p.add_argument('--audio-root')
     p.add_argument('--output', required=True)
-    p.add_argument('--profile', choices=['curation', 'asr', 'tts'], default='curation')
+    p.add_argument('--profile', choices=['curation', 'asr', 'tts', 'asr_pseudo'], default='curation',
+                   help='asr_pseudo: private machine-labelled train/validation rows; needs --reserved-manifest')
+    p.add_argument('--reserved-manifest', action='append',
+                   help='asr_pseudo only: held-out (test) manifest; rows from any of its recordings are refused. Repeatable')
+    p.add_argument('--exclude-source', action='append',
+                   help='asr_pseudo only: source_id held out entirely (unseen-source test). Repeatable')
     p.add_argument('--shard-size', type=int, default=100)
     p.set_defaults(fn=export)
     args = parser.parse_args()

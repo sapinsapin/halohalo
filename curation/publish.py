@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from .schema import VERSION, check_splits, digest, load_manifest
+from .schema import VERSION, check_splits, digest, load_manifest, validate_pseudo_row
 
 
 def safe_name(value):
@@ -65,14 +65,20 @@ def stage_export(root, staging, max_files=100, max_bytes=2*1024**3):
     for name in ('summary.json', 'manifest.jsonl', 'README.md'):
         copy(name)
     summary = json.loads((staging/'summary.json').read_text())
-    if summary.get('schema_version') != VERSION or summary.get('profile') not in {'curation','asr','tts'}:
+    if summary.get('schema_version') != VERSION or summary.get('profile') not in {'curation','asr','tts','asr_pseudo'}:
         raise ValueError('invalid export summary schema/profile')
+    if summary['profile'] == 'asr_pseudo' and not (summary.get('pseudo_label') is True and summary.get('private_only') is True
+                                                   and summary.get('reserved_manifests')):
+        raise ValueError('asr_pseudo export must declare pseudo_label, private_only and its reserved manifests')
     rate = 24000 if summary['profile'] == 'tts' else 16000
     if summary.get('sample_rate') != rate:
         raise ValueError('export sample rate differs from profile')
     rows = load_manifest(staging/'manifest.jsonl')
     check_splits(rows)
-    if summary['profile'] != 'curation':
+    if summary['profile'] == 'asr_pseudo':
+        for row in rows:
+            validate_pseudo_row(row)
+    elif summary['profile'] != 'curation':
         for row in rows:
             if (not row['sentence'].strip() or row['review_status'] != 'audio_verified'
                     or row['rights']['training'] != 'allowed' or row['split'] == 'unassigned'):

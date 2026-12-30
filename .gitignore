@@ -20,3 +20,10 @@ splits/
 venv_*/
 third_party/
 node_modules/
+
+# listening work files: they hold transcripts or audio of rights-unknown clips
+/answers*.json
+/clips/
+/input.jsonl
+/queue.jsonl
+/results*.jsonl

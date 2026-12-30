@@ -4,6 +4,18 @@ Open work in this repo, written so a session on another desktop can pick it up. 
 only, never transcript text from rights-unknown audio, no keys or tokens. Tasks that involve partners or licensing
 are tracked privately by the maintainers and are not listed here.
 
+## Update, 2026-12-30 afternoon (read before the rest)
+
+- **[START_HERE.md](START_HERE.md) is the entry page now.** The work no longer needs an agent tool on one computer: the
+  listening rules are in [docs/transcription_guide.md](docs/transcription_guide.md) and the batch helper is
+  `curation/transcribe_batch.py`.
+- **All draft tables are in the private dataset `sapinsapin/chika-drafts`** (owner's OK, 2026-12-30): every
+  transcriber's version, six languages. The counts equal the ledger.
+- **The Bikol GPU queue has finished** (12:51 UTC, all three pools). Bikol stands at 287.8 h. The table and the lists
+  below were corrected for it.
+- Two uncommitted changes from the Mac were left out on purpose. They let `hub.py` back up raw audio to, and `evict.py`
+  delete raw audio on the strength of, a dataset that is public with access on request. Both still require a private one.
+
 ## Start here on a new desktop
 
 1. Check out `chika-curation-workflow` of `sapinsapin/halohalo` and read [AGENTS.md](AGENTS.md): the claim board,
@@ -30,7 +42,7 @@ ssh dwnd 'cd ~/chika-curation/repo && git pull -q --ff-only && python3 curation/
 
 Run the Gemini sync first (see "Things that bite"), or the Mac's newest drafts are missing from the count.
 
-### Ledger, 2026-12-30 05:48 UTC
+### Ledger, 2026-12-30 14:21 UTC
 
 | Language | Transcribed (h) | Gap to 500 h | Open in frozen pools (h) | Can reach 500 h from frozen pools? |
 | --- | ---: | ---: | ---: | --- |
@@ -38,7 +50,7 @@ Run the Gemini sync first (see "Things that bite"), or the Mac's newest drafts a
 | ilo | 695.9 | 0 | 16.6 | **done** (both CPU lanes, finished 2026-12-26) |
 | hil | 465.5 | 34.5 | 11.2 | no: pools are used up (the rest is clips under 1 s). The 200.5 h radio capture would take it past 500 h |
 | fil | 340.2 | 159.8 | 4.7 | no: pools used up. Needs the 60.8 h radio capture imported and more audio |
-| bik | 80.8 | 419.2 | 209.4 | no: GPU slots drafting its three pools since 2026-12-30 (up to about 290 h). Then the 181.6 h radio capture and more audio |
+| bik | 287.8 | 212.2 | 2.4 | no: pools used up (queue finished 2026-12-30). Even with the 181.6 h radio capture it needs more audio |
 | pam | 2.0 | 498.0 | 182.7 | no: the video pool (below) waits for a language check |
 
 GPU throughput (one-hour slots on the GB10, published fine-tunes, clips of 1 s and longer): Hiligaynon
@@ -51,14 +63,13 @@ No draft was empty.
 
 | Job | Where | Check | Stop | Restart |
 | --- | --- | --- | --- | --- |
-| Whisper GPU queue: Bikol `remote-bik-asr-rss-v1` (65,842 clips of 1 s or longer), then `-dzgb-v1`, then `-v5-v1` (about 124k clips in all); tag `pub-gpu-a`, model `sapinsapin/whisper-large-v3-pld-bcl-norm@a35847d1` | dwnd GB10, one-hour slots through `~/work/chika-moss/gpu/gpu_job.sh` (gpu.lock, declared 12 GiB), 120 s gap between slots so a queued TTS job runs next | `tail ~/chika-curation/curation/outputs/whisper-gpu-queue-2026-12-20/queue.log` | `touch` that folder's `STOP` | `cd ~/chika-curation/repo && GB10_OK=2026-12-20 setsid -f bash curation/job_scripts/2026-12-06/coord/whisper_gpu_plan.sh >> <queue dir>/queue.log 2>&1 < /dev/null` (finished steps are skipped) |
 | Gemini worker, Cebuano (free tier, 170 requests a Pacific day) | the control Mac only; it holds the Gemini key | `curation/outputs/remote-ceb-gemini-rss-v1/status.json` in the Mac checkout | stop the process | `restart_cmd` in `curation/status/ceb.json` |
 | Gemini worker, Ilocano (free tier, 240 a day) | the control Mac only | `remote-ilo-gemini-rss-v1/status.json` | stop the process | `restart_cmd` in `curation/status/ilo.json` |
 
-- The CPU lanes are idle: every step of [`coord/lane.sh`](curation/job_scripts/2026-12-06/coord/lane.sh) is done
+- Look at the board before using the CPU lanes; another agent may hold them. Every old step of [`coord/lane.sh`](curation/job_scripts/2026-12-06/coord/lane.sh) is done
   (slow lane 2026-12-26, fast lane 2026-12-28). `~/chika-curation/lane.sh fast|slow` would only skip finished steps;
   give them a new `STEPS` list first (see the headers of `lane.sh` and `whisper_cpu_plan.sh`).
-- Board claim: `job:whisper-gpu-slots` (until 2027-01-01 06:01 UTC); renew it while the queue runs. GPU and CPU must
+- The Whisper GPU queue has no steps left. A new one needs a claim on `job:whisper-gpu-slots`. GPU and CPU must
   never draft the same pool at once: a pool's run input is frozen when its run starts.
 - The Bikol model was downloaded to dwnd's Hugging Face cache on 2026-12-30 (Tim OK 2026-12-29). Its weights match
   the published SHA-256 (`015cf08d…`), and it loads offline. The scripts run with `HF_HUB_OFFLINE=1`.
@@ -67,8 +78,7 @@ No draft was empty.
 
 ### Next steps, in order
 
-1. **Let the Bikol GPU queue finish** (about half a day from 2026-12-30 06:01 UTC), then re-run the ledger. Bikol
-   should reach about 290 h.
+1. Done: the Bikol GPU queue (287.8 h).
 2. **Import the radio captures** with
    `curation/job_scripts/2026-11-29/pam/prepare_pipeline.py --kind radio --lang <code> --wait-loop` (example in its
    header; CPU only, nice 15; it also needs 45 GiB of free memory). Captures: `radio-hil-v1` 200.5 h (takes Hiligaynon
@@ -78,7 +88,7 @@ No draft was empty.
    needs roughly 25-30 GiB (the 261 h Kapampangan import used 30 GiB). Don't delete other sessions' files.
 3. **Kapampangan.** The 260.9 h of video audio is on dwnd (`acquire-pam-video-v2`). Import, VAD and freeze finished
    on 2026-12-15 into `remote-pam-asr-video-v1`: 169,005 clips, 182.7 h. Before drafting, check the language of each
-   source by sampling. Then draft with the published `whisper-large-v3-pld-pam-norm`, on the idle CPU lanes or the GPU
+   source by sampling (state per source: START_HERE.md). Then draft with the published `whisper-large-v3-pld-pam-norm`, on the CPU lanes or the GPU
    queue (the whisper-sota notes on dwnd, §3.22 in `~/work/whisper-sota`, settled on beam 5 for pam). Copy route and
    access record: `video_download_2026_11_30` in `curation/status/pam.json`.
 4. **Watch the disks.** dwnd 161 GiB free (2026-12-30 13:40 UTC, down from 167 GiB earlier the same day). The
