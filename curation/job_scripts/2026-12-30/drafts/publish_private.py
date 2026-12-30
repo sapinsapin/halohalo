@@ -7,12 +7,18 @@ compares the SHA-256 the Hub reports with the local file.
   P="python curation/job_scripts/2026-12-30/drafts/publish_private.py --repo ORG/NAME --token-file FILE"
   $P create                                   make the dataset, private; fails if it already exists
   $P look                                     visibility, files and sizes
-  $P tables --dir WORK/hf                     README.md, stats.json, drafts/ and clips/
-  $P audio  --dir WORK/hf --outputs OUTPUTS --language pam --max-gib 15 --scratch WORK/scratch
+  $P tables --dir WORK/hf PAUSE               README.md, stats.json, drafts/ and clips/
+  $P audio  --dir WORK/hf --outputs OUTPUTS --language pam --max-gib 15 --scratch WORK/scratch PAUSE
 
 `audio` packs clips into Parquet shards of about 450 MB, checks every clip's SHA-256 while reading it, uploads a shard and
-deletes the local copy, so it needs about 1 GB of free disk. Finished shards are skipped when it is run again. The shard name
+deletes the local copy, so it needs about 1 GB of free disk. Keep --scratch: checked.jsonl there says which shards were compared
+with the Hub, and those are skipped when it is run again. A shard on the Hub without such a line is built again and compared. The shard name
 carries a hash of the whole clip list; if the list has changed since the first run, it stops instead of mixing two sets.
+
+PAUSE is --pause-log FILE and/or --pause-lock FILE: `tables` and `audio` upload only while no timed run is on (see quiet.py).
+When one begins, the upload in progress is ended within seconds and started again afterwards. On a machine without timed runs
+use --no-pause. The upload also ends when the process that watches over it ends. After --max-wait-hours of waiting the
+job stops without uploading; start the same command again.
 Buying storage is the owner's decision: --max-gib is a hard stop, checked before the first byte is sent.
 """
 import argparse
@@ -20,12 +26,13 @@ import hashlib
 import json
 import os
 import re
+import signal
 import sys
 from pathlib import Path
 
 from huggingface_hub import CommitOperationAdd, HfApi
 
-from build_tables import wait_quiet
+from quiet import guard, tie_to_parent
 
 SHARD = 450 * 2**20
 
@@ -110,15 +117,24 @@ def audio(api, a):
                            'duration': {'dtype': 'float64', '_type': 'Value'},
                            'audio': {'sampling_rate': 16000, '_type': 'Audio'}}}}).encode()})
     os.makedirs(a.scratch, exist_ok=True)
+    must_be_private(api, a.repo)
     have = remote(api, a.repo)
     batch = hashlib.sha256('\n'.join(r['audio_sha256'] for r in clips).encode()).hexdigest()[:10]
     names = [f'audio/{a.language}/train-{batch}-{i:05d}-of-{len(shards):05d}.parquet' for i in range(len(shards))]
     if any(p.startswith(f'audio/{a.language}/') and p not in names for p in have):
         raise SystemExit(f'STOP: audio/{a.language}/ holds shards of another clip list')
+    checked = Path(a.scratch, 'checked.jsonl')  # shards whose hash on the Hub was compared with a local file
+    known = {}
+    if checked.is_file():
+        known = {(r['repo'], r['name']): r['sha256'] for r in map(json.loads, checked.read_text().splitlines())}
+    unchecked = []
     for i, (name, group) in enumerate(zip(names, shards)):
-        if name in have:
+        there = have.get(name)
+        if there is not None and (a.repo, name) in known:
+            if not there.lfs or there.lfs.sha256 != known[a.repo, name]:
+                raise SystemExit(f'STOP: {name} on the Hub is no longer the file that was checked')
             continue
-        wait_quiet(a.pause_log)
+        # A shard that is there without a record (an upload that was cut off after its commit) is built again and compared.
         out = []
         for r in group:
             data = Path(a.outputs, r['audio_path']).read_bytes()
@@ -129,8 +145,21 @@ def audio(api, a):
         local = Path(a.scratch, name.replace('/', '-'))
         pq.write_table(pa.Table.from_pylist(out, schema), local, compression='none', row_group_size=500)
         del out
-        upload(api, a.repo, [(local, name)], f'{a.language} audio {i + 1}/{len(shards)}')
+        if there is None:
+            upload(api, a.repo, [(local, name)], f'{a.language} audio {i + 1}/{len(shards)}')
+        elif same(local, there):
+            print('already there, hash checked:', name, flush=True)
+        else:  # other content, or written by another version of pyarrow
+            print('present, not checked:', name, 'is not the file that is built here now', flush=True)
+            unchecked.append(name)
+            local.unlink()
+            continue
+        with open(checked, 'a') as f:
+            f.write(json.dumps({'repo': a.repo, 'name': name, 'sha256': sha(local)}) + '\n')
         local.unlink()
+    must_be_private(api, a.repo)
+    if unchecked:
+        raise SystemExit(f'STOP: not done, {len(unchecked)} of {len(shards)} shards could not be checked')
     print('AUDIO-DONE', a.language, len(shards), 'shards', flush=True)
 
 
@@ -145,8 +174,20 @@ def main():
     p.add_argument('--max-gib', type=float, default=0)
     p.add_argument('--scratch')
     p.add_argument('--pause-log')
+    p.add_argument('--pause-lock')
+    p.add_argument('--max-wait-hours', type=float, default=6)
+    p.add_argument('--no-pause', action='store_true', help='upload without watching for timed runs')
     p.add_argument('--replace', action='store_true')
     a = p.parse_args()
+    if a.command in ('tables', 'audio'):
+        if bool(a.pause_log or a.pause_lock) == a.no_pause:
+            raise SystemExit('STOP: give --pause-log and/or --pause-lock, or --no-pause on a machine without timed runs')
+        if os.environ.get('UPLOAD_GUARD_PID') == str(os.getppid()):  # started by the guard below, a moment ago
+            tie_to_parent(os.getppid())
+        elif not a.no_pause:
+            signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+            return guard([sys.executable, *sys.argv], a.pause_log, a.pause_lock, a.max_wait_hours,
+                         env={**os.environ, 'UPLOAD_GUARD_PID': str(os.getpid())})
     found = re.search(r'hf_\w{20,}', Path(a.token_file).expanduser().read_text())
     if not found:
         raise SystemExit('no Hugging Face token in that file')

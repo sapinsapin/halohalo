@@ -7,7 +7,7 @@ curation.transcribe_batch. Prints counts only, never text. Needs pyarrow; about 
   python curation/job_scripts/2026-12-30/drafts/build_tables.py --outputs OUTPUTS --out WORK/hf --languages pam,ceb
 
 The tables hold transcripts of rights-unknown audio: never commit them, never publish them.
---pause-log FILE waits while a task in that shared log has a timed run that it has not reported as ended.
+--pause-log and --pause-lock wait while a timed run is on, at most --max-wait-hours: see quiet.py.
 """
 import argparse, glob, hashlib, json, os, re, sys, time
 from collections import Counter, defaultdict
@@ -16,6 +16,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026-12-06', 'coord'))
+from quiet import wait_quiet
 from transcribed_ledger import rows, whisper_engine  # same reader and engine names as the ledger
 
 DRAFT = pa.schema([
@@ -34,30 +35,6 @@ CLIP = pa.schema([
     ('recording_id', pa.string()), ('start', pa.float64()), ('end', pa.float64()), ('duration', pa.float64()),
     ('audio_bytes', pa.int64()), ('audio_path', pa.string()), ('pools', pa.list_(pa.string())),
     ('has_draft', pa.bool_()), ('attempted', pa.bool_()), ('in_local_publish_folder', pa.bool_())])
-
-
-def timed_runs(lines):
-    """The tasks whose own last line about a timed run, retest or check does not say it ended ('- HH:MM  TASK  timed run ...')."""
-    running = set()
-    for line in lines:
-        m = re.match(r'- \S+\s+(\S+)\s+timed (?:run|retest|check)s?\b(\s+ended\b)?', line, re.I)
-        if m:
-            (running.discard if m[2] else running.add)(m[1])
-    return running
-
-
-def wait_quiet(log):
-    """Wait while a timed run is on, according to the shared log. Without --pause-log it does not wait."""
-    told = False
-    while log:  # a wrong path stops the job
-        with open(log, encoding='utf-8') as f:
-            running = timed_runs(f)
-        if not running:
-            return
-        if not told:
-            print('waiting for a timed run of', ', '.join(sorted(running)), flush=True)
-            told = True
-        time.sleep(30)
 
 
 def rel(p):
@@ -94,7 +71,7 @@ def build(a, lang):
     o, t0 = a.outputs, time.time()
     clips, by_id, table, stats = {}, {}, {}, Counter()
     for path in sorted(glob.glob(f'{o}/remote-{lang}-asr-*/input.jsonl')):
-        wait_quiet(a.pause_log)
+        wait_quiet(a.pause_log, a.pause_lock, a.max_wait_hours)
         pool = path.split('/')[-2]
         for r in rows(path):
             c = clips.get(r['id'])
@@ -145,14 +122,14 @@ def build(a, lang):
                      glob.glob(f'{o}/remote-{lang}-asr-*/asr*/manifest.jsonl')))
     for i, p in enumerate(led):
         if i % 200 == 0 or p.endswith('manifest.jsonl'):
-            wait_quiet(a.pause_log)
+            wait_quiet(a.pause_log, a.pause_lock, a.max_wait_hours)
         add_asr(p, True)
     extra = [p for p in glob.glob(f'{o}/remote-{lang}-asr-*/manifest.jsonl') +
              glob.glob(f'{o}/remote-{lang}-asr-*/responses/manifest.jsonl') +
              glob.glob(f'{o}/remote-{lang}-asr-queue-*/*/manifest.jsonl') +
              glob.glob(f'{o}/remote-{lang}-asr-queue-*/*/responses/manifest.jsonl') if p not in set(led)]
     for p in sorted(set(extra)):
-        wait_quiet(a.pause_log)
+        wait_quiet(a.pause_log, a.pause_lock, a.max_wait_hours)
         add_asr(p, False)
     for p in sorted(glob.glob(f'{o}/antigravity-gemini-mac-pending-v1/chika_manifests/{lang}.jsonl')):
         for r in rows(p):
@@ -216,7 +193,7 @@ def build(a, lang):
             if r['ledger_source']:
                 led_h.add(r['audio_sha256'])
     H = lambda s: round(sum(hours[x] for x in s), 3)
-    wait_quiet(a.pause_log)
+    wait_quiet(a.pause_log, a.pause_lock, a.max_wait_hours)
     os.makedirs(f'{a.out}/drafts/{lang}', exist_ok=True)
     os.makedirs(f'{a.out}/clips/{lang}', exist_ok=True)
     srt = sorted(table.values(), key=lambda r: (r['source_id'] or '', r['recording_id'] or '', r['start'] or 0, r['transcriber'], r['model']))
@@ -250,6 +227,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--outputs', required=True); p.add_argument('--out', required=True)
     p.add_argument('--languages', default='pam'); p.add_argument('--pause-log')
+    p.add_argument('--pause-lock'); p.add_argument('--max-wait-hours', type=float, default=6)
     a = p.parse_args()
     for lang in a.languages.split(','):
         s = build(a, lang)

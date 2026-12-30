@@ -89,8 +89,8 @@ curation/.venv/bin/python -m curation.cli export --profile asr_pseudo \
 Destination: a **private** dataset, until source-specific redistribution rights are resolved. `sapinsapin/chika` was private when this was written; it is now a public page with access on request, so `curation.publish` refuses it. Name a private dataset with `--repo`. Public availability is not a license for commercial training or redistribution. Keep rights `unknown` when evidence is absent; do not assign a blanket permissive license. Private backup is storage, not a rights determination.
 
 ```sh
-curation/.venv/bin/python -m curation.hub --root curation/outputs/rss --namespace hiligaynon-rss
-curation/.venv/bin/python -m curation.hub --root curation/outputs/taglish/shared --namespace taglish-rss
+curation/.venv/bin/python -m curation.hub --root curation/outputs/rss --namespace hiligaynon-rss --repo OWNER/PRIVATE-DATASET
+curation/.venv/bin/python -m curation.hub --root curation/outputs/taglish/shared --namespace taglish-rss --repo OWNER/PRIVATE-DATASET
 ```
 
 Raw originals use content-addressed paths; each upload is verified against the remote LFS SHA256 and byte length at its returned commit. SQLite is backed up through the SQLite backup API, not by copying an active WAL database. Checkpoint receipts record immutable revisions. This command **does not evict** local audio. Do not remove a local original unless its remote object and acquisition metadata are verified and recoverable. Recovery and explicit verified eviction are available below; automatic storage supervision remains to be completed. At the floor workers pause safely.

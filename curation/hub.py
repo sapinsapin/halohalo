@@ -1,7 +1,7 @@
 """Content-addressed private Hub backup. Never deletes local files automatically.
 
 Back up completed RSS downloads and a consistent SQLite snapshot:
-python -m curation.hub --root curation/outputs/rss --namespace hiligaynon-rss
+python -m curation.hub --root curation/outputs/rss --namespace hiligaynon-rss --repo OWNER/PRIVATE-DATASET
 Only files whose remote LFS SHA256 and length match are checkpointed as backed up.
 """
 import argparse

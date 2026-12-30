@@ -7,7 +7,7 @@ Produces one structured JSON record per audio clip containing:
   - `translation_en` + `source_sentence_sha256`: faithful English translation bound to `hypothesis`
     following `curation.translations.RULES`
 
-Standard library only. Reads API key from ~/gemini-key when invoked as a CLI (never prints it).
+Standard library only. The caller passes the API key; this module does not read it from a file and never prints it.
 """
 import argparse
 import base64
