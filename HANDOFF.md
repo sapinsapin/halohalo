@@ -73,15 +73,16 @@ No draft was empty.
    `curation/job_scripts/2026-11-29/pam/prepare_pipeline.py --kind radio --lang <code> --wait-loop` (example in its
    header; CPU only, nice 15; it also needs 45 GiB of free memory). Captures: `radio-hil-v1` 200.5 h (takes Hiligaynon
    past 500 h), `radio-bik-v1` 181.6 h, `radio-fil-v1` 60.8 h, `radio-ilo-v1` 201.2 h (Ilocano is already done).
-   **Blocked on disk**: dwnd had 167 GiB free on 2026-12-30, and the pipeline's disk floor is 200 GiB. One import
+   **Blocked on disk**: dwnd had 167 GiB free early on 2026-12-30 and 161 GiB when re-checked at 13:40 UTC the same
+   day, against the pipeline's disk floor of 200 GiB. It is still falling, so waiting does not fix this. One import
    needs roughly 25-30 GiB (the 261 h Kapampangan import used 30 GiB). Don't delete other sessions' files.
 3. **Kapampangan.** The 260.9 h of video audio is on dwnd (`acquire-pam-video-v2`). Import, VAD and freeze finished
    on 2026-12-15 into `remote-pam-asr-video-v1`: 169,005 clips, 182.7 h. Before drafting, check the language of each
    source by sampling. Then draft with the published `whisper-large-v3-pld-pam-norm`, on the idle CPU lanes or the GPU
    queue (the whisper-sota notes on dwnd, §3.22 in `~/work/whisper-sota`, settled on beam 5 for pam). Copy route and
    access record: `video_download_2026_11_30` in `curation/status/pam.json`.
-4. **Watch the disks.** dwnd 167 GiB free (2026-12-30). The control Mac had 27 GiB free; the Mac download jobs stop
-   below 20 GiB.
+4. **Watch the disks.** dwnd 161 GiB free (2026-12-30 13:40 UTC, down from 167 GiB earlier the same day). The
+   control Mac had 27 GiB free; the Mac download jobs stop below 20 GiB.
 
 ### Waiting on Tim (decisions only Tim can make)
 
